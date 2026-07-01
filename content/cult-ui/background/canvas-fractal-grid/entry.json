@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/background/canvas-fractal-grid",
+  "slug": "canvas-fractal-grid",
+  "title": "Canvas Fractal Grid",
+  "aliases": ["interactive fractal grid", "canvas dot grid"],
+  "kind": "effect",
+  "category": "background",
+  "tags": ["background", "canvas", "interactive", "dot-grid", "mouse-tracking", "motion"],
+  "keywords": ["canvas getContext", "requestAnimationFrame", "mouse tracking", "wave effect", "animated gradients", "CanvasFractalGrid"],
+
+  "summary": "Grilla de puntos fractal interactiva basada en canvas, con tracking del mouse y efectos de onda (registry: 'Interactive canvas-based fractal dot grid with mouse tracking and wave effects').",
+  "visualDescription": "Grilla de puntos en <canvas> que reacciona al mouse (tracking con stiffness/damping) con efecto de onda; fondo con gradientes animados (radial-gradient), glow del puntero y overlay de ruido.",
+  "intent": "Fondo interactivo y generativo que responde al mouse.",
+  "useCases": ["hero interactivo", "fondo reactivo al puntero", "background generativo premium"],
+
+  "techniques": [
+    { "name": "Render en canvas 2D", "explanation": "Dibuja la grilla en <canvas> (getContext('2d')) animada con requestAnimationFrame." },
+    { "name": "Mouse tracking con resorte", "explanation": "Sigue el puntero con stiffness/damping (mouseTrackingStiffness/mouseTrackingDamping) y aplica una onda." },
+    { "name": "Gradientes animados + FPS", "explanation": "Fondo con gradientes (radial-gradient) animados (useAnimation) y medición de FPS para performance." }
+  ],
+  "keyConcepts": ["canvas 2D", "requestAnimationFrame", "mouse tracking", "wave effect", "animated gradients"],
+  "anatomy": [
+    { "part": "CanvasFractalGrid", "role": "componente raíz (export function) que monta canvas + interacción" },
+    { "part": "<canvas>", "role": "superficie de la grilla de puntos" }
+  ],
+  "implementationOutline": [
+    "Montar un <canvas> con ref y getContext('2d').",
+    "Dibujar la grilla (dotSize/dotSpacing/dotColor) y animar con requestAnimationFrame.",
+    "Trackear el mouse con stiffness/damping y aplicar efecto de onda (waveIntensity/waveRadius).",
+    "Si enableGradient, animar gradientes de fondo (radial-gradient) con gradientAnimationDuration.",
+    "Medir FPS y ajustar performance (initialPerformance); aplicar ruido/glow opcionales."
+  ],
+  "customizationPoints": [
+    { "name": "dotSize", "type": "number", "description": "Tamaño de cada punto en píxeles" },
+    { "name": "dotSpacing", "type": "number", "description": "Separación entre puntos en píxeles" },
+    { "name": "dotOpacity", "type": "number", "description": "Opacidad de los puntos (0-1)" },
+    { "name": "gradientAnimationDuration", "type": "number", "description": "Duración de la animación del gradiente (segundos)" },
+    { "name": "mouseTrackingStiffness", "type": "number", "description": "Rigidez del tracking del mouse" },
+    { "name": "mouseTrackingDamping", "type": "number", "description": "Amortiguación del tracking del mouse" },
+    { "name": "waveIntensity", "type": "number", "description": "Intensidad del efecto de onda en hover" },
+    { "name": "waveRadius", "type": "number", "description": "Radio del efecto de onda en píxeles" },
+    { "name": "gradients", "type": "GradientType[]", "description": "Configuración de gradientes del fondo" },
+    { "name": "dotColor", "type": "string", "description": "Color de los puntos" },
+    { "name": "glowColor", "type": "string", "description": "Color del glow de los puntos" },
+    { "name": "enableNoise", "type": "boolean", "description": "Activa el overlay de ruido" },
+    { "name": "noiseOpacity", "type": "number", "description": "Opacidad del ruido (0-1)" },
+    { "name": "enableMouseGlow", "type": "boolean", "description": "Activa el glow del mouse" },
+    { "name": "initialPerformance", "type": "\"low\" | \"medium\" | \"high\"", "description": "Nivel de performance inicial" },
+    { "name": "enableGradient", "type": "boolean", "description": "Activa la animación de gradientes" }
+  ],
+  "variations": [],
+  "gotchas": ["El source publicado incluye bloques de código comentado (preservados verbatim).", "Canvas + rAF + tracking: ajustar performance en dispositivos lentos."],
+  "performanceNotes": "Canvas + rAF + mouse tracking + gradientes animados; mide FPS y degrada para mantener fluidez.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "AnimatePresence/motion/useAnimation para gradientes y transiciones." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá una grilla de puntos fractal interactiva en <canvas> (getContext 2d, requestAnimationFrame) con tracking del mouse (stiffness/damping), efecto de onda, gradientes de fondo animados (radial-gradient) y medición de FPS. Props: dotSize/dotSpacing/gradients/waveIntensity/enableGradient/initialPerformance, etc." },
+    { "id": "variant", "intent": "variant", "text": "Hacé que la onda siga el click en vez del hover." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de mouse tracking con stiffness/damping." },
+    { "id": "convert", "intent": "convert", "text": "Portá el render de canvas a React + Vite sin Next." }
+  ],
+  "artifacts": [
+    { "path": "source/canvas-fractal-grid.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry; incluye bloques comentados publicados)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Canvas Fractal Grid", "url": "https://www.cult-ui.com/docs/components/canvas-fractal-grid" }
+  ],
+  "relations": {
+    "alternativeTo": ["cult-ui/background/bg-animated-fractal-dot-grid"],
+    "relatedEntries": [
+      "cult-ui/background/bg-media",
+      "cult-ui/background/bg-animated-gradient",
+      "cult-ui/background/bg-image-texture"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/canvas-fractal-grid",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/canvas-fractal-grid.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

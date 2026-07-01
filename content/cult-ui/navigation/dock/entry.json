@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/navigation/dock",
+  "slug": "dock",
+  "title": "Dock",
+  "aliases": ["macos dock", "magnify dock"],
+  "kind": "component",
+  "category": "navigation",
+  "tags": ["navigation", "dock", "macos", "hover", "magnify", "motion"],
+  "keywords": ["useSpring", "useTransform", "useMousePosition", "magnification", "dock", "DockCard"],
+
+  "summary": "Componente dock estilo macOS con efectos de hover y animaciones suaves (registry: 'macOS-style dock component with hover effects and smooth animations').",
+  "visualDescription": "Una fila de ítems (DockCard) que se magnifican según la cercanía del mouse (efecto lupa de macOS): el ancho de cada ítem se interpola por distancia (useTransform) con resorte (useSpring).",
+  "intent": "Dock estilo macOS con magnificación por proximidad del mouse.",
+  "useCases": ["dock de apps/acciones", "navegación tipo macOS", "barra de íconos animada"],
+
+  "techniques": [
+    { "name": "Magnificación por distancia", "explanation": "useMousePosition + useTransform interpolan el ancho según la distancia del mouse (ej. [-150,0,150] -> [40,80,40])." },
+    { "name": "Resortes con useSpring", "explanation": "useSpring suaviza el cambio de tamaño (mass/stiffness/damping)." }
+  ],
+  "keyConcepts": ["useMousePosition", "useTransform", "useSpring", "magnification"],
+  "anatomy": [
+    { "part": "Dock", "role": "contenedor de los ítems (children)" },
+    { "part": "DockCard", "role": "ítem del dock (id) que se magnifica" },
+    { "part": "DockCardInner", "role": "contenido del ítem (src/id)" },
+    { "part": "useMousePosition", "role": "hook que provee la posición del mouse" }
+  ],
+  "implementationOutline": [
+    "Renderizar Dock con sus DockCard (children).",
+    "Trackear la posición del mouse con useMousePosition.",
+    "Calcular la distancia de cada card al mouse y mapear a un ancho con useTransform.",
+    "Suavizar con useSpring (mass/stiffness/damping)."
+  ],
+  "customizationPoints": [
+    { "name": "children", "type": "ReactNode", "description": "Ítems del dock (DockCard)" },
+    { "name": "id (DockCard)", "type": "string", "description": "Identificador único del ítem" },
+    { "name": "src (DockCardInner)", "type": "string", "description": "URL de la imagen del ítem" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Tracking de mouse + springs por ítem; costo moderado con muchos ítems.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "useSpring/useTransform para la magnificación por distancia." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un Dock estilo macOS: una fila de DockCard que se magnifican según la cercanía del mouse. Trackeá el mouse (useMousePosition), mapeá la distancia a ancho con useTransform ([-150,0,150]->[40,80,40]) y suavizá con useSpring (mass/stiffness/damping)." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una etiqueta (tooltip) que aparezca sobre el ítem magnificado." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo useMousePosition y el cálculo de ancho por distancia (useTransform + useSpring)." },
+    { "id": "convert", "intent": "convert", "text": "Hacé un dock vertical magnificando la altura en vez del ancho." }
+  ],
+  "artifacts": [
+    { "path": "source/dock.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Dock", "url": "https://www.cult-ui.com/docs/components/dock" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/navigation/direction-aware-tabs",
+      "cult-ui/navigation/dynamic-island",
+      "cult-ui/navigation/toolbar-expandable"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/dock",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/dock.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

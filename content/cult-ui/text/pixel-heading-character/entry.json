@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/text/pixel-heading-character",
+  "slug": "pixel-heading-character",
+  "title": "Pixel Heading (Per-Character)",
+  "aliases": ["pixel heading character", "per-character pixel font heading"],
+  "kind": "component",
+  "category": "text",
+  "tags": ["text", "heading", "pixel-font", "geist", "animated", "typography"],
+  "keywords": ["PixelHeading", "PixelHeadingMode", "geist pixel font", "per-character", "uniform/multi/wave/random"],
+
+  "summary": "Heading con fuente pixel por carácter y cuatro modos de animación, usando las fuentes Geist pixel (registry: 'Per-character pixel-font heading with four animation modes using Geist pixel fonts').",
+  "visualDescription": "Un heading (h1) donde cada carácter se renderiza en una fuente pixel de Geist; al hover (o auto-play) los caracteres cambian de fuente según el modo: uniforme, distribución golden-ratio, onda o aleatorio.",
+  "intent": "Mostrar un título con tipografía pixel animada carácter por carácter.",
+  "useCases": ["hero/landing con título pixel", "encabezado lúdico/retro", "branding tipográfico"],
+
+  "techniques": [
+    { "name": "Modos de animación", "explanation": "PixelHeadingMode = 'uniform' | 'multi' | 'wave' | 'random'; controla cómo se distribuye/cicla la fuente por carácter." },
+    { "name": "Fuentes Geist pixel", "explanation": "Usa --font-geist-pixel-square/grid/circle/triangle/line vía CSS variables (PIXEL_FONTS, labels Square/Grid/Circle/Triangle/Line)." },
+    { "name": "Cascada con stagger", "explanation": "staggerDelay controla el retraso entre caracteres en modos multi/wave/random; autoPlay corre en mount." }
+  ],
+  "keyConcepts": ["per-character font", "animation modes", "golden-ratio distribution", "stagger", "Geist pixel fonts"],
+  "anatomy": [
+    { "part": "PixelHeading", "role": "componente h1 que renderiza cada carácter con su fuente pixel y orquesta la animación" }
+  ],
+  "implementationOutline": [
+    "Extraer el texto de children y mapear cada carácter.",
+    "Definir PIXEL_FONTS (square/grid/circle/triangle/line) con sus CSS variables.",
+    "Según mode (uniform/multi/wave/random) asignar fuentes por carácter en cada tick.",
+    "Disparar la animación por hover/focus o autoPlay; aplicar staggerDelay."
+  ],
+  "customizationPoints": [
+    { "name": "mode", "type": "uniform | multi | wave | random", "description": "Modo de distribución/animación de fuentes", "default": "multi" },
+    { "name": "cycleInterval", "type": "number (ms)", "description": "Intervalo de ciclo de fuente", "default": "150" },
+    { "name": "staggerDelay", "type": "number (ms)", "description": "Retraso entre caracteres (modos multi/wave/random)" },
+    { "name": "autoPlay", "type": "boolean", "description": "Corre la animación en mount sin hover" },
+    { "name": "defaultFontIndex", "type": "number (0–4)", "description": "Fuente inicial (solo significativa en modo uniform)" },
+    { "name": "onFontChange", "type": "callback", "description": "Se dispara al cambiar la fuente activa (solo modo uniform)" },
+    { "name": "prefix / prefixFont", "type": "string / font", "description": "Prefijo con su propia fuente pixel" }
+  ],
+  "variations": [
+    { "name": "uniform", "description": "Todos los caracteres comparten una fuente; cicla en hover" },
+    { "name": "multi", "description": "Distribución golden-ratio; cascada escalonada en hover" },
+    { "name": "wave", "description": "Animación tipo onda" },
+    { "name": "random", "description": "Distribución pseudoaleatoria por tick" }
+  ],
+  "gotchas": [
+    "Requiere configurar las fuentes Geist pixel (geist/font/pixel) y exponer sus CSS variables --font-geist-pixel-*.",
+    "Exporta 'PixelHeading' — mismo nombre que pixel-heading-word; usarlas juntas requiere alias en el import."
+  ],
+  "performanceNotes": "Re-render por tick (TICK_MS=50) con cálculos por carácter; costo moderado en textos largos.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "geist"],
+  "dependencies": [
+    { "name": "geist", "role": "styling", "why": "Fuentes Geist pixel (square/grid/circle/triangle/line) usadas por carácter." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un PixelHeading (h1) que renderice cada carácter con una fuente Geist pixel (square/grid/circle/triangle/line vía CSS variables) y soporte modos 'uniform'|'multi'|'wave'|'random' (PixelHeadingMode) con staggerDelay y autoPlay; cicla/distribuye fuentes en hover." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un modo 'typewriter' que revele carácter por carácter mientras cambia la fuente." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la distribución golden-ratio (modo multi) para asignar fuentes por índice." },
+    { "id": "convert", "intent": "convert", "text": "Reescribilo para usar tus propias fuentes pixel en vez de Geist." }
+  ],
+  "artifacts": [
+    { "path": "source/pixel-heading-character.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Pixel Heading (Character)", "url": "https://www.cult-ui.com/docs/components/pixel-heading-character" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/text/pixel-paragraph-words", "cult-ui/text/pixel-paragraph-words-inverse"],
+    "alternativeTo": ["cult-ui/text/pixel-heading-word"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/pixel-heading-character",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/pixel-heading-character.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

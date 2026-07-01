@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/button/bg-animate-button",
+  "slug": "bg-animate-button",
+  "title": "Bg Animate Button",
+  "aliases": ["animated background button", "gradient spin button"],
+  "kind": "component",
+  "category": "button",
+  "tags": ["button", "gradient", "animated", "conic-gradient", "cva"],
+  "keywords": ["conic-gradient", "rotating gradient", "class-variance-authority", "radix slot", "animated background"],
+
+  "summary": "Botón con fondo animado mediante un conic-gradient sobredimensionado (inset-[-1000%]) que rota detrás del contenido, con variantes de animación, color, tamaño, sombra y radio gestionadas con class-variance-authority.",
+  "visualDescription": "El contenido del botón se ve sobre una capa de conic-gradient gigante que gira de forma continua, creando un efecto shimmer/anillo de color. Paletas: sunrise, ocean, candy, forest (default), sunset, nebula, default.",
+  "intent": "CTA llamativo con un fondo de gradiente animado.",
+  "useCases": ["CTA destacado", "botón hero", "acciones premium"],
+
+  "techniques": [
+    { "name": "Conic-gradient rotatorio", "explanation": "Una capa con conic-gradient e inset-[-1000%] (sobredimensionada) se posiciona detrás del contenido y rota continuamente." },
+    { "name": "Variantes con CVA", "explanation": "class-variance-authority gestiona animación, color, tamaño, sombra y radio." },
+    { "name": "Composición asChild (Radix Slot)", "explanation": "Soporta renderizar como otro elemento vía @radix-ui/react-slot." }
+  ],
+  "keyConcepts": ["conic-gradient", "rotating background layer", "class-variance-authority", "radix slot"],
+  "anatomy": [
+    { "part": "Capa de gradiente", "role": "conic-gradient sobredimensionado que rota detrás" },
+    { "part": "Contenido del botón", "role": "label/ícono sobre la capa animada" }
+  ],
+  "implementationOutline": [
+    "Instalar @radix-ui/react-slot y class-variance-authority; usar la utilidad cn (@/lib/utils).",
+    "Crear una capa absoluta con conic-gradient e inset-[-1000%] detrás del contenido.",
+    "Aplicar una animación de rotación continua a esa capa (spin 4s por defecto; variantes spin-fast 2s, spin-slow 8s, pulse).",
+    "Definir variantes con CVA: animation, colors, size, shadow, rounded.",
+    "Posicionar el contenido por encima con overflow recortado por el radio."
+  ],
+  "customizationPoints": [
+    { "name": "animation", "type": "enum", "description": "pulse | spin-fast (2s) | spin-slow (8s) | spin (4s)", "default": "spin" },
+    { "name": "colors", "type": "enum", "description": "sunrise | ocean | candy | forest | sunset | nebula | default", "default": "forest" },
+    { "name": "size", "type": "enum", "description": "sm | default | lg", "default": "default" },
+    { "name": "shadow", "type": "enum", "description": "flat | soft | base | deep | deeper" },
+    { "name": "rounded", "type": "enum", "description": "full | xl | 2xl | 3xl | sm | xs | base" }
+  ],
+  "variations": [
+    { "name": "animaciones", "description": "pulse, spin-fast, spin-slow, spin" },
+    { "name": "paletas", "description": "sunrise, ocean, candy, forest, sunset, nebula, default" }
+  ],
+  "gotchas": ["El conic-gradient usa inset-[-1000%]: necesita overflow oculto en el contenedor para recortar la capa."],
+  "performanceNotes": "Animación CSS continua (rotación); sin JS de animación.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@radix-ui/react-slot", "role": "utility", "why": "Soporta la prop asChild para composición polimórfica." },
+    { "name": "class-variance-authority", "role": "styling", "why": "Gestiona las variantes (animation, colors, size, shadow, rounded)." }
+  ],
+  "externalDependencies": [
+    { "type": "internal", "source": "workspace", "name": "@/lib/utils" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un botón con un conic-gradient sobredimensionado (inset-[-1000%]) que rota detrás del contenido (spin 4s), con variantes de color (forest, ocean, sunset...), tamaño, sombra y radio gestionadas con class-variance-authority." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una paleta nueva 'aurora' y una animación 'spin-reverse'." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la capa del conic-gradient animado para reutilizarla como fondo." },
+    { "id": "convert", "intent": "convert", "text": "Convertí este botón para usarlo como link manteniendo el fondo animado (asChild con <a>)." }
+  ],
+  "artifacts": [
+    { "path": "source/bg-animate-button.tsx", "role": "component", "language": "tsx", "description": "Componente del botón (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Bg Animate Button", "url": "https://www.cult-ui.com/docs/components/bg-animate-button" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/button/texture-button",
+      "cult-ui/button/metal-button",
+      "cult-ui/button/neumorph-button",
+      "cult-ui/button/family-button"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/bg-animate-button",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-27",
+    "upstreamRef": "registry r/bg-animate-button.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

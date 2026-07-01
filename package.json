@@ -1,0 +1,19 @@
+{
+  "name": "cult-ui-knowledge-base",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Grounded, AI-native knowledge base of the Cult UI component registry — queryable by semantic search.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build-index": "node scripts/build-index.mjs",
+    "validate": "node scripts/validate.mjs",
+    "embed": "node scripts/embed.mjs --provider onnx",
+    "embed:mock": "node scripts/embed.mjs --provider mock",
+    "embed:force": "node scripts/embed.mjs --provider onnx --force",
+    "search": "node scripts/search.mjs --provider onnx"
+  }
+}

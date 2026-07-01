@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/background/bg-media",
+  "slug": "bg-media",
+  "title": "Bg Media",
+  "aliases": ["background media", "video background"],
+  "kind": "component",
+  "category": "background",
+  "tags": ["background", "media", "video", "image", "overlay"],
+  "keywords": ["video background", "image background", "overlay variant", "BackgroundMedia"],
+
+  "summary": "Componente de fondo con soporte de video/imagen y efectos de overlay (registry: 'Background media component with video/image support and overlay effects').",
+  "visualDescription": "Fondo a pantalla con un video o imagen (src), con un overlay configurable por variant; usa un <video> referenciado por ref.",
+  "intent": "Fondo multimedia (video o imagen) con overlay para secciones/hero.",
+  "useCases": ["hero con video de fondo", "sección con imagen de fondo", "overlay sobre media"],
+
+  "techniques": [
+    { "name": "Media de fondo (video/imagen)", "explanation": "Renderiza un <video> (ref) o imagen según type; src define la fuente." },
+    { "name": "Overlay configurable", "explanation": "variant (OverlayVariant) define el efecto de overlay sobre el media." }
+  ],
+  "keyConcepts": ["background media", "overlay variant", "video ref"],
+  "anatomy": [
+    { "part": "BackgroundMedia", "role": "componente raíz (React.FC) que renderiza el media + overlay" }
+  ],
+  "implementationOutline": [
+    "Recibir src (requerido), type (MediaType) y variant (OverlayVariant).",
+    "Renderizar un <video> (con ref) o imagen según type.",
+    "Aplicar la capa de overlay según variant.",
+    "Permitir alt para accesibilidad."
+  ],
+  "customizationPoints": [
+    { "name": "src", "type": "string", "description": "Fuente del media (requerido)" },
+    { "name": "type", "type": "MediaType", "description": "Tipo de media (valores definidos en el source)" },
+    { "name": "variant", "type": "OverlayVariant", "description": "Variante de overlay (valores definidos en el source)" },
+    { "name": "alt", "type": "string", "description": "Texto alternativo" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Reproducir video de fondo tiene costo; considerar poster/lazy según el caso.",
+  "difficulty": "beginner",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un componente de fondo (BackgroundMedia) que renderice un video o imagen según 'type', con 'src' requerido, 'alt' opcional y un overlay configurable por 'variant'." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una variante de overlay con gradiente oscuro de abajo hacia arriba." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica del <video> de fondo (autoplay/muted/loop) con su ref." },
+    { "id": "convert", "intent": "convert", "text": "Adaptá el componente para usar next/image en el modo imagen." }
+  ],
+  "artifacts": [
+    { "path": "source/bg-media.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Bg Media", "url": "https://www.cult-ui.com/docs/components/bg-media" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/background/bg-animated-gradient",
+      "cult-ui/background/bg-animated-fractal-dot-grid",
+      "cult-ui/background/bg-image-texture",
+      "cult-ui/background/canvas-fractal-grid"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/bg-media",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/bg-media.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

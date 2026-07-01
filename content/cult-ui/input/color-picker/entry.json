@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/input/color-picker",
+  "slug": "color-picker",
+  "title": "Color Picker",
+  "aliases": ["hsl color picker", "color selector"],
+  "kind": "component",
+  "category": "input",
+  "tags": ["input", "color", "picker", "hsl", "motion"],
+  "keywords": ["ColorPicker", "HSL", "hue slider", "color presets", "hex/hsl input", "onChange"],
+
+  "summary": "Selector de color interactivo con soporte HSL y colores preset (registry: 'Interactive color picker component with HSL support and preset colors').",
+  "visualDescription": "Un área de saturación/luminosidad con un puntero, un slider de tono (hue), un input de texto que acepta '#RRGGBB' o 'hsl(h, s%, l%)', y una fila de colores preset.",
+  "intent": "Elegir un color por HSL, hex o preset y notificarlo vía onChange.",
+  "useCases": ["selector de color en un editor", "personalización de tema", "input de color en un formulario"],
+
+  "techniques": [
+    { "name": "Modelo HSL", "explanation": "Estado hsl: [h, s, l]; el área maneja saturación/luminosidad y el slider maneja el tono." },
+    { "name": "Conversión y parsing", "explanation": "hslToHex y parsing de '#RRGGBB'/'hsl(...)' desde el input de texto." },
+    { "name": "Presets", "explanation": "colorPresets clickeables que setean el color." }
+  ],
+  "keyConcepts": ["HSL model", "hue slider", "presets", "hex/hsl parsing"],
+  "anatomy": [
+    { "part": "ColorPicker", "role": "componente controlado que expone el color vía onChange" }
+  ],
+  "implementationOutline": [
+    "Mantener el estado hsl: [h, s, l].",
+    "Área de saturación/luminosidad con puntero posicionado por s (left) y l (top).",
+    "Slider de tono (hue 0–360).",
+    "Input de texto que acepta '#RRGGBB' o 'hsl(h, s%, l%)'.",
+    "Fila de colorPresets; en cada cambio llamar onChange con el string hsl."
+  ],
+  "customizationPoints": [
+    { "name": "color", "type": "string", "description": "Color inicial (hex o hsl)" },
+    { "name": "onChange", "type": "(color: string) => void", "description": "Callback con el color seleccionado (formato hsl(...))" }
+  ],
+  "variations": [],
+  "gotchas": ["onChange emite el color como string 'hsl(h, s%, l%)'."],
+  "performanceNotes": "Cálculos HSL↔hex ligeros; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Interacción/animación del picker." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un ColorPicker controlado (props color, onChange(color:string)) con estado hsl [h,s,l]: área de saturación/luminosidad con puntero, slider de tono (0–360), input de texto que acepte '#RRGGBB' o 'hsl(h, s%, l%)', y una fila de presets. Emití el color como 'hsl(...)' en onChange." },
+    { "id": "variant", "intent": "variant", "text": "Agregá soporte de alpha (HSLA) y un input de opacidad." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo hslToHex y el parsing de color." },
+    { "id": "convert", "intent": "convert", "text": "Convertí la salida a hex en vez de hsl." }
+  ],
+  "artifacts": [
+    { "path": "source/color-picker.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Color Picker", "url": "https://www.cult-ui.com/docs/components/color-picker" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/input/popover-form"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/color-picker",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/color-picker.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

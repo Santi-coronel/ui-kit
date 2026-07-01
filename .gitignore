@@ -1,0 +1,29 @@
+# === ui-kb: derived & regenerable artifacts (NEVER the source of truth) ===
+# Local embedding model weights (fetched on demand, large, never committed)
+/embeddings/models/
+*.onnx
+*.ort
+
+# Generated vectors and vector-store / HNSW index (rebuildable from content/)
+/embeddings/vectors/
+/index/hnsw/
+/index/*.bin
+
+# NOTE: index/catalog.json and index/relations.json are tracked ON PURPOSE
+# (small, human-readable, useful for non-semantic queries and diffing).
+
+# === Tooling runtime (the only runtime in this repo) ===
+node_modules/
+*.log
+.env
+.env.*
+
+# ruflo / claude-flow tooling & runtime state — NOT part of the ui-kb knowledge base
+# (keep the KB repo agnostic of the ruflo agent environment)
+.claude-flow/
+.claude/
+CLAUDE.md
+
+# === OS ===
+.DS_Store
+Thumbs.db

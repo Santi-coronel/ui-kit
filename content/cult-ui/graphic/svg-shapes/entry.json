@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/graphic/svg-shapes",
+  "slug": "svg-shapes",
+  "title": "SVG Shapes",
+  "aliases": ["svg shape panels", "decorative svg shapes"],
+  "kind": "component",
+  "category": "graphic",
+  "tags": ["graphic", "svg", "shapes", "panels", "hero", "decoration", "collection"],
+  "keywords": ["ShapeSvgProps", "flip", "sacred geometry", "wireshapes", "panel shapes", "background decoration"],
+
+  "summary": "Componentes de formas y paneles SVG de aspecto ancho para fondos y decoraciones de hero (registry: 'Wide-aspect SVG shape and panel components for backgrounds and hero decorations').",
+  "visualDescription": "Un conjunto de formas SVG de aspecto ancho: básicas (triángulo, círculo, elipse, semicírculo, kite, pennant, squircle), paneles (arco gótico, cuarto de círculo, bracket), geometría sagrada (vesica piscis, semilla/flor de la vida, cubo de Metatrón, Sri Yantra) y wireshapes 3D (tetraedro, cubo, octaedro, icosaedro, dodecaedro, espiral áurea, toro).",
+  "intent": "Decorar fondos/hero con formas y paneles SVG anchos.",
+  "useCases": ["formas de fondo", "paneles decorativos de hero", "geometría ornamental"],
+
+  "techniques": [
+    { "name": "Props comunes con flip", "explanation": "ShapeSvgProps (con ShapeShapeFlip = keyof flipClasses) da className y flip a cada forma; CrosshairReticleSvgProps extiende ShapeSvgProps." },
+    { "name": "Formas paramétricas/geométricas", "explanation": "Incluye geometría sagrada y wireshapes 3D construidas con paths SVG." }
+  ],
+  "keyConcepts": ["shape collection", "flip", "sacred geometry", "3D wireshapes", "panels"],
+  "anatomy": [
+    { "part": "ShapeSvgProps", "role": "props compartidas (className, flip)" },
+    { "part": "*ShapeSvg / *PanelSvg / *Wireshape", "role": "componentes de forma individuales (export por nombre)" }
+  ],
+  "implementationOutline": [
+    "Definir flipClasses y ShapeSvgProps (className, flip) compartidos.",
+    "Exportar cada forma/panel como un componente SVG nombrado que recibe esas props.",
+    "Construir geometría sagrada y wireshapes 3D con paths SVG."
+  ],
+  "customizationPoints": [
+    { "name": "className", "type": "string", "description": "Clases para color/tamaño del SVG" },
+    { "name": "flip", "type": "ShapeShapeFlip", "description": "Volteo del shape (keyof flipClasses)", "default": "none" }
+  ],
+  "variations": [
+    { "name": "formas", "description": "Básicas, paneles, geometría sagrada y wireshapes 3D (múltiples exports)" }
+  ],
+  "gotchas": ["Es una colección de muchos componentes exportados; se importa el que se necesita por nombre."],
+  "performanceNotes": "SVG estático; costo nulo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá una colección de formas/paneles SVG anchos con props compartidas ShapeSvgProps (className, flip 'none'); incluí básicas (triángulo/círculo/elipse/squircle), paneles (arco gótico, bracket) y geometría sagrada/wireshapes 3D; cada forma es un componente nombrado." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una forma 'blob' orgánica paramétrica." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo FlowerOfLifeSvg y sus paths." },
+    { "id": "remix", "intent": "remix", "text": "Combiná varias formas como capas de fondo de un hero." }
+  ],
+  "artifacts": [
+    { "path": "source/svg-shapes.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — SVG Shapes", "url": "https://www.cult-ui.com/docs/components/svg-shapes" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/graphic/svg-bands", "cult-ui/graphic/squiggle-arrow"],
+    "alternativeTo": ["cult-ui/graphic/svg-shapes-animated"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/svg-shapes",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/svg-shapes.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

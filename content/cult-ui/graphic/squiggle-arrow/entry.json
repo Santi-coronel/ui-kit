@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/graphic/squiggle-arrow",
+  "slug": "squiggle-arrow",
+  "title": "Squiggle Arrow",
+  "aliases": ["squiggly arrow", "hand-drawn arrow"],
+  "kind": "component",
+  "category": "graphic",
+  "tags": ["graphic", "svg", "arrow", "decoration", "hand-drawn"],
+  "keywords": ["SquigglyArrow", "direction", "variant wavy/bouncy/smooth", "svg path", "decorative arrow"],
+
+  "summary": "Flecha ondulada dibujada a mano, con variantes, direcciones y tamaños configurables (registry: 'A playful, hand-drawn squiggly arrow component with customizable variants, directions, and sizes').",
+  "visualDescription": "Una flecha SVG con trazo ondulado/garabateado; se puede orientar (right/left/up/down) y elegir el estilo de ondulado (wavy/bouncy/smooth).",
+  "intent": "Decorar/señalar con una flecha informal y lúdica.",
+  "useCases": ["señalar un CTA", "anotación tipo sketch", "decoración de landing"],
+
+  "techniques": [
+    { "name": "Path SVG por variante", "explanation": "paths[variant] selecciona el trazo (wavy/bouncy/smooth); rotations[direction] aplica la rotación." }
+  ],
+  "keyConcepts": ["svg path", "variant", "direction rotation"],
+  "anatomy": [
+    { "part": "SquigglyArrow", "role": "componente SVG (export default) que renderiza el path elegido y lo rota según la dirección" }
+  ],
+  "implementationOutline": [
+    "Definir paths para cada variant (wavy/bouncy/smooth).",
+    "Definir rotations para cada direction (right/left/up/down).",
+    "Renderizar el SVG con selectedPath = paths[variant] y la rotación rotations[direction]."
+  ],
+  "customizationPoints": [
+    { "name": "direction", "type": "right | left | up | down", "description": "Orientación de la flecha", "default": "right" },
+    { "name": "variant", "type": "wavy | bouncy | smooth", "description": "Estilo del trazo ondulado", "default": "wavy" },
+    { "name": "size", "type": "number/string", "description": "Tamaño de la flecha" }
+  ],
+  "variations": [
+    { "name": "wavy / bouncy / smooth", "description": "Tres estilos de ondulado" }
+  ],
+  "gotchas": [],
+  "performanceNotes": "SVG estático; costo nulo.",
+  "difficulty": "beginner",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un SquigglyArrow SVG con variant (wavy/bouncy/smooth) que seleccione el path y direction (right/left/up/down) que aplique la rotación; soportá size." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una variante 'dashed' y color configurable por prop." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo los paths SVG de cada variante." },
+    { "id": "convert", "intent": "convert", "text": "Animá el trazo con un stroke-dashoffset de dibujo." }
+  ],
+  "artifacts": [
+    { "path": "source/squiggle-arrow.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Squiggle Arrow", "url": "https://www.cult-ui.com/docs/components/squiggle-arrow" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/graphic/svg-bands", "cult-ui/graphic/svg-shapes"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/squiggle-arrow",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/squiggle-arrow.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

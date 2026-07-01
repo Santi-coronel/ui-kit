@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/background/bg-animated-gradient",
+  "slug": "bg-animated-gradient",
+  "title": "Bg Animated Gradient",
+  "aliases": ["animated gradient background", "gradient animation"],
+  "kind": "effect",
+  "category": "background",
+  "tags": ["background", "gradient", "animated", "motion"],
+  "keywords": ["animated gradient", "GradientType", "motion", "color transitions"],
+
+  "summary": "Fondo de gradiente animado con transiciones de color configurables (registry: 'Animated gradient background component with customizable color transitions').",
+  "visualDescription": "Fondo con uno o más gradientes (radial) que transicionan/animan de color a lo largo de una duración configurable.",
+  "intent": "Fondo animado por gradientes para secciones/hero.",
+  "useCases": ["fondo animado de sección", "hero con gradiente vivo", "background decorativo"],
+
+  "techniques": [
+    { "name": "Animación de gradientes con motion", "explanation": "GradientAnimation (motion/react) anima un array de gradientes con animationDuration." }
+  ],
+  "keyConcepts": ["animated gradient", "GradientType[]", "motion"],
+  "anatomy": [
+    { "part": "GradientAnimation", "role": "componente (React.FC) que anima los gradientes" }
+  ],
+  "implementationOutline": [
+    "Recibir gradients (GradientType[]) y animationDuration.",
+    "Animar los gradientes con motion/react a lo largo de la duración.",
+    "Permitir className para posicionar/estilar el contenedor."
+  ],
+  "customizationPoints": [
+    { "name": "gradients", "type": "GradientType[]", "description": "Configuración de gradientes (requerido)" },
+    { "name": "animationDuration", "type": "number", "description": "Duración de la animación (requerido)" },
+    { "name": "className", "type": "string", "description": "Clases del contenedor" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Animación de gradientes vía motion; costo moderado según cantidad de gradientes.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Anima las transiciones de los gradientes (GradientAnimation)." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un fondo de gradiente animado (GradientAnimation) con motion/react que reciba un array de gradientes (GradientType[]) y un animationDuration, animando las transiciones de color." },
+    { "id": "variant", "intent": "variant", "text": "Hacé que los gradientes roten además de transicionar de color." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la definición de GradientType y el array de gradientes por defecto." },
+    { "id": "convert", "intent": "convert", "text": "Reescribí la animación con CSS @keyframes en vez de motion." }
+  ],
+  "artifacts": [
+    { "path": "source/bg-animated-gradient.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Bg Animated Gradient", "url": "https://www.cult-ui.com/docs/components/bg-animated-gradient" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/background/bg-media",
+      "cult-ui/background/bg-animated-fractal-dot-grid",
+      "cult-ui/background/bg-image-texture",
+      "cult-ui/background/canvas-fractal-grid"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/bg-animated-gradient",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/bg-animated-gradient.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

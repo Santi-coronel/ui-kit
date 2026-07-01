@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ui-kb.local/schema/source.schema.json",
+  "title": "Knowledge Source",
+  "description": "Registers a knowledge source (e.g. Cult UI). Provenance and classification only. Lives at content/<source>/source.json. Contains NO distribution concepts. Reusable enums are referenced from enums.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "type", "license", "attribution"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Kebab-case source id. MUST equal the source folder name and entry provenance.source."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-facing source name (e.g. 'Cult UI')."
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "description": "Canonical site for the source."
+    },
+    "type": {
+      "$ref": "enums.json#/$defs/sourceTypes",
+      "description": "Classification of the source."
+    },
+    "attribution": {
+      "type": "string",
+      "description": "Required credit text. Never to be removed."
+    },
+    "license": {
+      "type": "string",
+      "description": "License governing the source's material (e.g. 'MIT')."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional free-text notes about the source."
+    }
+  }
+}

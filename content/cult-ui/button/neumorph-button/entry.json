@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/button/neumorph-button",
+  "slug": "neumorph-button",
+  "title": "Neumorph Button",
+  "aliases": ["neumorphic button", "soft ui button"],
+  "kind": "component",
+  "category": "button",
+  "tags": ["button", "neumorphism", "shadow", "soft-ui", "tactile"],
+  "keywords": ["neumorphism", "inset shadows", "soft ui", "class-variance-authority", "motion/react spring"],
+
+  "summary": "Botón neumórfico con profundidad táctil mediante sombras inset de doble capa más drop shadows, con transiciones por spring (motion/react); intents, tamaños y estados loading/disabled.",
+  "visualDescription": "Botón con aspecto embozado/suave: sombras inset en el borde (profundidad presionada) + drop shadows externas (luz desde arriba). En hover la sombra se intensifica; en active colapsa (efecto de presión). Intents: default (marrón oscuro), primary (azul), secondary (blanco), danger (rojo-naranja).",
+  "intent": "Botón con estética neumórfica suave y feedback táctil.",
+  "useCases": ["UI soft/neumórfica", "paneles de control", "CTAs con feedback táctil"],
+
+  "techniques": [
+    { "name": "Sombras inset de doble capa", "explanation": "Combina sombras inset en el borde (profundidad) con drop shadows externas (fuente de luz superior)." },
+    { "name": "Estados por sombra", "explanation": "Hover amplifica la sombra; active la colapsa para simular presión." },
+    { "name": "Animación spring", "explanation": "Transiciones de color/sombra con motion/react (spring) para feedback táctil." }
+  ],
+  "keyConcepts": ["neumorphism", "inset shadows", "soft ui", "spring motion"],
+  "anatomy": [
+    { "part": "Cuerpo del botón", "role": "superficie con sombras inset + drop shadow" },
+    { "part": "Spinner (loading)", "role": "indicador cuando loading=true" }
+  ],
+  "implementationOutline": [
+    "Instalar class-variance-authority, lucide-react y motion/react.",
+    "Definir la superficie con sombras inset (borde) + drop shadows externas.",
+    "Ajustar sombras por estado: hover intensifica, active colapsa.",
+    "Gestionar intents (default/primary/secondary/danger) y sizes (small/medium/large) con CVA.",
+    "Agregar props fullWidth, loading (spinner) y disabled; animar con motion/react (spring)."
+  ],
+  "customizationPoints": [
+    { "name": "intent", "type": "enum", "description": "default | primary | secondary | danger", "default": "default" },
+    { "name": "size", "type": "enum", "description": "small (h-9) | medium (h-11, uppercase) | large (h-14)", "default": "medium" },
+    { "name": "fullWidth", "type": "boolean", "description": "Ocupa todo el ancho", "default": "false" },
+    { "name": "loading", "type": "boolean", "description": "Muestra spinner", "default": "false" },
+    { "name": "disabled", "type": "boolean", "description": "Deshabilita el botón", "default": "false" }
+  ],
+  "variations": [
+    { "name": "intents", "description": "default, primary, secondary, danger" },
+    { "name": "tamaños", "description": "small, medium (uppercase), large" }
+  ],
+  "gotchas": ["El efecto neumórfico depende del contraste fondo/sombra: funciona mejor sobre fondos neutros."],
+  "performanceNotes": "Sombras CSS + spring de motion/react; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "class-variance-authority", "role": "styling", "why": "Gestiona intents y sizes." },
+    { "name": "lucide-react", "role": "utility", "why": "Íconos (incl. spinner de loading)." },
+    { "name": "motion/react", "role": "animation", "why": "Transiciones spring para feedback táctil." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un botón neumórfico con sombras inset de doble capa + drop shadows; hover intensifica la sombra y active la colapsa. Intents default/primary/secondary/danger, sizes small/medium(uppercase)/large, props fullWidth/loading/disabled, animado con motion/react (spring)." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un intent 'success' verde manteniendo el estilo neumórfico." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo las clases/box-shadows que producen el efecto neumórfico (reposo, hover, active)." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá motion/react por transiciones CSS puras manteniendo el look." }
+  ],
+  "artifacts": [
+    { "path": "source/neumorph-button.tsx", "role": "component", "language": "tsx", "description": "Componente del botón (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Neumorph Button", "url": "https://www.cult-ui.com/docs/components/neumorph-button" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/button/texture-button",
+      "cult-ui/button/bg-animate-button",
+      "cult-ui/button/metal-button",
+      "cult-ui/button/family-button"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/neumorph-button",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-27",
+    "upstreamRef": "registry r/neumorph-button.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

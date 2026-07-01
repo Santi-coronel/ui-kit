@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/hero/hero-liquid-metal",
+  "slug": "hero-liquid-metal",
+  "title": "Hero Liquid Metal",
+  "aliases": ["liquid metal hero", "metal shader hero"],
+  "kind": "section",
+  "category": "hero",
+  "tags": ["hero", "shader", "liquid-metal", "metal", "background", "animated", "paper-design"],
+  "keywords": ["paper design shaders", "LiquidMetal shader", "image-driven shader", "split-layout hero", "metal tint"],
+
+  "summary": "Hero de layout dividido con un visual de metal líquido animado derivado de una imagen, generado por el shader LiquidMetal de @paper-design/shaders-react; contenido a la izquierda y visual a la derecha.",
+  "visualDescription": "Efecto de metal líquido animado a partir de la imagen /cult-icon.svg, con tinte teal (#2c5d72), repetition 6, softness 0.8, distortion 0.4, contour 0.4 y fit 'contain' sobre fondo transparente.",
+  "intent": "Hero premium con un acabado metálico generativo derivado de un logo/ícono.",
+  "useCases": ["landing de producto", "hero de sitio premium", "portada con marca/ícono"],
+
+  "techniques": [
+    { "name": "Shader visual vía librería", "explanation": "Renderiza el componente <LiquidMetal> de @paper-design/shaders-react como visual del hero." },
+    { "name": "Shader derivado de imagen", "explanation": "El visual se genera a partir de una imagen (image: /cult-icon.svg) con tinte y distorsión." },
+    { "name": "Layout responsivo desktop/mobile", "explanation": "Visual a la derecha en desktop; fondo en mobile (style 100%)." }
+  ],
+  "keyConcepts": ["paper design shaders", "LiquidMetal shader", "image-driven shader", "split-layout hero", "color tint"],
+  "anatomy": [
+    { "part": "Panel de contenido (izquierda)", "role": "título, subtítulo, descripción, CTA y tech badges" },
+    { "part": "Visual de shader (derecha, desktop)", "role": "<LiquidMetal> animado derivado de imagen" },
+    { "part": "Fondo mobile", "role": "shader full-height/width bajo el contenido" }
+  ],
+  "implementationOutline": [
+    "Instalar @paper-design/shaders-react y los registry deps badge y button.",
+    "Construir el layout split con Tailwind.",
+    "Renderizar <LiquidMetal> en el panel derecho (desktop), con image apuntando a un asset.",
+    "En mobile, usar el shader como fondo con style height/width 100%.",
+    "Pasar props vía desktopShaderProps / mobileShaderProps.",
+    "Componer CTA y tech badges."
+  ],
+  "customizationPoints": [
+    { "name": "desktopShaderProps", "type": "object", "description": "Props del shader en desktop", "default": "image /cult-icon.svg, colorBack transparente, colorTint #2c5d72, repetition 6, softness 0.8, shiftRed 1, shiftBlue -1, distortion 0.4, contour 0.4, angle 0, speed 1, scale 0.6, fit contain" },
+    { "name": "mobileShaderProps", "type": "object", "description": "Props del shader en mobile", "default": "mismos valores, scale 0.68, style 100%" },
+    { "name": "colorTint", "type": "color", "description": "Tinte del metal", "default": "#2c5d72" },
+    { "name": "image", "type": "string", "description": "Imagen base del efecto", "default": "/cult-icon.svg" }
+  ],
+  "variations": [
+    { "name": "otros shaders del set", "description": "Misma estructura con un shader distinto: Dithering, ColorPanels, StaticRadialGradient o Heatmap (ver alternativeTo)." }
+  ],
+  "gotchas": [
+    "Requiere una imagen base (image); el tinte y la distorsión cambian mucho el resultado.",
+    "Requiere los componentes shadcn badge y button (registryDependencies)."
+  ],
+  "performanceNotes": "Visual GPU-bound; mobile sube scale a 0.68 y usa style 100%.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@paper-design/shaders-react", "role": "rendering", "why": "Provee el componente <LiquidMetal> que renderiza el visual del hero." }
+  ],
+  "externalDependencies": [
+    { "type": "registry", "source": "shadcn", "name": "badge" },
+    { "type": "registry", "source": "shadcn", "name": "button" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un hero de layout dividido con el shader <LiquidMetal> de @paper-design/shaders-react a la derecha (image /cult-icon.svg, colorTint #2c5d72, fit contain) y contenido + CTA + tech badges a la izquierda." },
+    { "id": "variant", "intent": "variant", "text": "Cambiá el colorTint del metal a dorado y subí la distortion." },
+    { "id": "convert", "intent": "convert", "text": "Adaptá este hero a React + Vite manteniendo @paper-design/shaders-react." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el visual <LiquidMetal> con sus props e image." },
+    { "id": "remix", "intent": "remix", "text": "Reemplazá LiquidMetal por Heatmap usando la misma imagen base." }
+  ],
+  "artifacts": [
+    { "path": "source/hero-liquid-metal.tsx", "role": "component", "language": "tsx", "description": "Componente del hero (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Hero Liquid Metal", "url": "https://www.cult-ui.com/docs/components/hero-liquid-metal" },
+    { "title": "Paper Design — shaders-react", "url": "https://github.com/paper-design/shaders" }
+  ],
+  "relations": {
+    "alternativeTo": [
+      "cult-ui/hero/hero-dithering",
+      "cult-ui/hero/hero-color-panel",
+      "cult-ui/hero/hero-static-radial-gradient",
+      "cult-ui/hero/hero-heatmap"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/hero-liquid-metal",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-27",
+    "upstreamRef": "registry r/hero-liquid-metal.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

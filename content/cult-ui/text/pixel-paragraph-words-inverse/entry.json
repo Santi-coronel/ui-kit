@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/text/pixel-paragraph-words-inverse",
+  "slug": "pixel-paragraph-words-inverse",
+  "title": "Pixel Paragraph (Inverse — Plain Words)",
+  "aliases": ["pixel paragraph words inverse", "plain words escaping pixel paragraph"],
+  "kind": "component",
+  "category": "text",
+  "tags": ["text", "paragraph", "pixel-font", "geist", "hover", "typography", "inverse"],
+  "keywords": ["PixelParagraphInverse", "PlainFont sans/mono", "Segment pixel/plain", "geist pixel font", "inverse highlight"],
+
+  "summary": "Párrafo en fuente pixel donde palabras específicas escapan a sans/mono interactivo con swap o cycle en hover (registry: 'Paragraph in pixel font where specific words escape into interactive sans/mono with hover swap or cycle').",
+  "visualDescription": "Un párrafo (p) renderizado en fuente pixel de Geist donde ciertas palabras/frases 'escapan' a una fuente plana (sans o mono); al hover esas palabras intercambian o ciclan.",
+  "intent": "Inverso de pixel-paragraph-words: el cuerpo es pixel y las palabras destacadas son sans/mono.",
+  "useCases": ["estética retro con palabras legibles destacadas", "contraste tipográfico invertido", "énfasis por legibilidad"],
+
+  "techniques": [
+    { "name": "Segmentación inversa", "explanation": "El texto se parte en segmentos { type: 'pixel' | 'plain' }; el cuerpo es pixel y los 'plain' usan sans/mono." },
+    { "name": "Plain font", "explanation": "PlainFont = 'sans' | 'mono' (font-sans / font-mono); plainFont por defecto 'sans'." },
+    { "name": "Fuentes Geist", "explanation": "Cuerpo en fuente pixel Geist; palabras destacadas en --font-geist-sans / --font-geist-mono." }
+  ],
+  "keyConcepts": ["inverse highlight", "plain font (sans/mono)", "text segmentation", "Geist fonts"],
+  "anatomy": [
+    { "part": "PixelParagraphInverse", "role": "componente p en fuente pixel que renderiza palabras marcadas en sans/mono" }
+  ],
+  "implementationOutline": [
+    "Recibir el texto y la lista de palabras/frases a 'escapar'.",
+    "Segmentar en { type: 'pixel' } (cuerpo) y { type: 'plain' } (destacadas).",
+    "Renderizar el cuerpo con fuente pixel y los segmentos plain con plainFont (sans/mono).",
+    "Aplicar swap/cycle en hover sobre los segmentos destacados."
+  ],
+  "customizationPoints": [
+    { "name": "plainFont", "type": "sans | mono", "description": "Fuente plana para las palabras destacadas", "default": "sans" },
+    { "name": "(palabras a escapar)", "type": "string[] / texto", "description": "Palabras o frases que se renderizan en sans/mono (props exactas en el source)" }
+  ],
+  "variations": [],
+  "gotchas": ["Requiere configurar las fuentes Geist (pixel + sans/mono) y mapear --font-sans/--font-mono a las variables de Geist."],
+  "performanceNotes": "Segmentación + render por palabra; costo bajo-moderado.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "geist"],
+  "dependencies": [
+    { "name": "geist", "role": "styling", "why": "Fuentes Geist (pixel para el cuerpo, sans/mono para las palabras destacadas)." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un PixelParagraphInverse (p) en fuente Geist pixel que segmente el texto en { type: 'pixel' | 'plain' } y renderice las palabras marcadas en sans/mono (PlainFont, default 'sans'), con swap/cycle en hover." },
+    { "id": "variant", "intent": "variant", "text": "Permití alternar plainFont por palabra (algunas sans, otras mono)." },
+    { "id": "extract", "intent": "extract", "text": "Extraé el segmentador pixel/plain reutilizable." },
+    { "id": "convert", "intent": "convert", "text": "Convertilo en la versión no inversa (cuerpo plano, palabras pixel)." }
+  ],
+  "artifacts": [
+    { "path": "source/pixel-paragraph-words-inverse.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Pixel Paragraph (Words Inverse)", "url": "https://www.cult-ui.com/docs/components/pixel-paragraph-words-inverse" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/text/pixel-heading-character", "cult-ui/text/pixel-heading-word"],
+    "alternativeTo": ["cult-ui/text/pixel-paragraph-words"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/pixel-paragraph-words-inverse",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/pixel-paragraph-words-inverse.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

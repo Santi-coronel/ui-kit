@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/carousel/three-d-carousel",
+  "slug": "three-d-carousel",
+  "title": "Three D Carousel",
+  "aliases": ["3d carousel", "perspective carousel"],
+  "kind": "component",
+  "category": "carousel",
+  "tags": ["carousel", "3d", "perspective", "drag", "motion"],
+  "keywords": ["perspective", "rotateY", "drag velocity", "useMediaQuery", "3D carousel"],
+
+  "summary": "Carousel 3D con efectos de perspectiva y transiciones suaves entre ítems (registry: '3D carousel component with perspective effects and smooth item transitions').",
+  "visualDescription": "Ítems dispuestos en 3D (perspective: 1000px) que rotan en el eje Y (rotateY); se arrastra con el mouse y la rotación responde a la velocidad del drag.",
+  "intent": "Mostrar una colección de ítems/fotos en un carrusel tridimensional arrastrable.",
+  "useCases": ["galería 3D", "showcase de fotos", "carrusel interactivo"],
+
+  "techniques": [
+    { "name": "Perspectiva 3D + rotateY", "explanation": "Usa perspective: 1000px y transform rotateY para distribuir/rotar los ítems en 3D." },
+    { "name": "Drag con velocidad", "explanation": "El arrastre actualiza la rotación según info.velocity (motion/react)." },
+    { "name": "Responsive con useMediaQuery", "explanation": "Hooks useMediaQuery / useIsomorphicLayoutEffect para adaptar el layout." }
+  ],
+  "keyConcepts": ["perspective", "rotateY", "drag velocity", "useMediaQuery"],
+  "anatomy": [
+    { "part": "componente carousel 3D", "role": "contenedor con perspective que rota los ítems" },
+    { "part": "useMediaQuery / useIsomorphicLayoutEffect", "role": "hooks exportados para responsive/SSR" }
+  ],
+  "implementationOutline": [
+    "Disponer los ítems en un contenedor con perspective: 1000px.",
+    "Aplicar transform rotateY(rotation) a cada ítem según su índice.",
+    "Manejar el drag y actualizar rotation según info.velocity.x (motion/react).",
+    "Adaptar el layout con useMediaQuery."
+  ],
+  "customizationPoints": [
+    { "name": "(layout/ítems)", "type": "desconocido", "description": "No se observa un *Props explícito en el source; los ítems/imágenes se manejan internamente (ver source)." }
+  ],
+  "variations": [],
+  "gotchas": ["Depende de transforms 3D (perspective/rotateY)."],
+  "performanceNotes": "Transforms 3D + drag; costo moderado.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un carrusel 3D con perspective: 1000px y transform rotateY para distribuir los ítems en un cilindro; permití arrastrar y actualizá la rotación según la velocidad del drag (motion/react). Adaptá con useMediaQuery." },
+    { "id": "variant", "intent": "variant", "text": "Agregá autorotación cuando no hay interacción." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de rotateY por índice y el manejo de drag/velocity." },
+    { "id": "convert", "intent": "convert", "text": "Portá el carrusel a CSS 3D transforms sin motion." }
+  ],
+  "artifacts": [
+    { "path": "source/three-d-carousel.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Three D Carousel", "url": "https://www.cult-ui.com/docs/components/three-d-carousel" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/carousel/loading-carousel",
+      "cult-ui/carousel/feature-carousel",
+      "cult-ui/carousel/logo-carousel"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/three-d-carousel",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/three-d-carousel.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

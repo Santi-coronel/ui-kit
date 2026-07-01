@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/ai/prompt-library",
+  "slug": "prompt-library",
+  "title": "Prompt Library",
+  "aliases": ["prompt templates", "prompt manager"],
+  "kind": "component",
+  "category": "ai",
+  "tags": ["ai", "prompts", "templates", "popover", "command", "search", "compound"],
+  "keywords": ["PromptLibrary", "usePromptLibrary", "PromptLibraryItem", "prompt templates", "categories", "custom prompts"],
+
+  "summary": "Explorar, insertar y gestionar plantillas de prompts con categorías y prompts personalizados (registry: 'Browse, insert, and manage prompt templates with categories and custom prompts').",
+  "visualDescription": "Un botón (trigger) que abre un popover con un command (búsqueda + lista) de plantillas de prompts agrupadas por categoría; se pueden insertar y crear prompts propios.",
+  "intent": "Navegar e insertar plantillas de prompts (con categorías y prompts custom) desde un popover.",
+  "useCases": ["biblioteca de prompts reutilizables", "inserción rápida de plantillas", "gestión de prompts propios"],
+
+  "techniques": [
+    { "name": "Compound + Context", "explanation": "PromptLibraryContext (usePromptLibrary) comparte estado; root PromptLibrary y subcomponentes Trigger/Content/Search/List/Empty/Group/Separator/Item." },
+    { "name": "Command en popover", "explanation": "Se construye sobre un popover con un command (búsqueda, lista, grupos por categoría, empty)." }
+  ],
+  "keyConcepts": ["compound components", "context state", "command search", "categories", "custom prompts"],
+  "anatomy": [
+    { "part": "PromptLibrary", "role": "root que provee el contexto" },
+    { "part": "PromptLibraryTrigger", "role": "botón que abre el popover" },
+    { "part": "PromptLibraryContent / Search / List / Empty / Group / Separator", "role": "estructura del command dentro del popover" },
+    { "part": "PromptLibraryItem / ItemTitle / ItemDescription", "role": "plantilla de prompt y sus partes" },
+    { "part": "usePromptLibrary", "role": "hook del contexto" }
+  ],
+  "implementationOutline": [
+    "Definir Prompt y PromptLibraryContext (usePromptLibrary).",
+    "Root PromptLibrary provee el estado (plantillas, categorías, custom).",
+    "Trigger abre un popover; dentro, un command con Search/List/Group/Item.",
+    "Cada PromptLibraryItem se inserta; soportar creación de prompts propios."
+  ],
+  "customizationPoints": [
+    { "name": "(children compound)", "type": "componentes", "description": "Se compone con Trigger/Content/Search/List/Group/Item" },
+    { "name": "Prompt", "type": "modelo", "description": "Forma de cada plantilla de prompt (definida en el source)" }
+  ],
+  "variations": [],
+  "gotchas": ["Es un sistema compound: requiere componer varios subcomponentes."],
+  "performanceNotes": "Command + popover; costo bajo.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@hugeicons/core-free-icons", "role": "utility", "why": "Set de íconos usados en la UI." },
+    { "name": "@hugeicons/react", "role": "utility", "why": "Componente de íconos Hugeicons para React." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un sistema compound PromptLibrary (con PromptLibraryContext + usePromptLibrary): root PromptLibrary, PromptLibraryTrigger (abre popover), y dentro un command con Search/List/Empty/Group/Separator y PromptLibraryItem (title/description) para explorar, insertar y crear plantillas de prompts agrupadas por categoría. Íconos con @hugeicons/react." },
+    { "id": "variant", "intent": "variant", "text": "Agregá favoritos y orden por uso reciente." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo PromptLibraryContext + usePromptLibrary." },
+    { "id": "convert", "intent": "convert", "text": "Convertí el popover en un modal de pantalla completa." }
+  ],
+  "artifacts": [
+    { "path": "source/prompt-library.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Prompt Library", "url": "https://www.cult-ui.com/docs/components/prompt-library" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/ai/ai-instructions"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/prompt-library",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/prompt-library.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

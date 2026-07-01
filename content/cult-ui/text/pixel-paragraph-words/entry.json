@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/text/pixel-paragraph-words",
+  "slug": "pixel-paragraph-words",
+  "title": "Pixel Paragraph (Pixel Words)",
+  "aliases": ["pixel paragraph words", "interactive pixel words in paragraph"],
+  "kind": "component",
+  "category": "text",
+  "tags": ["text", "paragraph", "pixel-font", "geist", "hover", "typography"],
+  "keywords": ["PixelParagraph", "Segment plain/pixel", "geist pixel font", "highlighted words", "swap/cycle"],
+
+  "summary": "Párrafo donde palabras específicas se renderizan en una fuente pixel interactiva que intercambia o cicla en hover (registry: 'Paragraph where specific words render in an interactive pixel font that swaps or cycles on hover').",
+  "visualDescription": "Un párrafo (p) en fuente normal donde ciertas palabras/frases aparecen en fuente pixel de Geist; al hover esas palabras intercambian o ciclan de fuente.",
+  "intent": "Resaltar palabras dentro de un párrafo con tipografía pixel interactiva.",
+  "useCases": ["copy con palabras destacadas", "texto editorial lúdico", "énfasis tipográfico interactivo"],
+
+  "techniques": [
+    { "name": "Segmentación de texto", "explanation": "El texto se parte en segmentos { type: 'plain' | 'pixel' }; los 'pixel' se renderizan con fuente Geist pixel." },
+    { "name": "Hover swap/cycle", "explanation": "Las palabras pixel intercambian o ciclan de fuente en hover." },
+    { "name": "Fuentes Geist pixel", "explanation": "PixelFont = 'square' | 'grid' | 'circle' | 'triangle' | 'line'; pixelFont por defecto 'square'." }
+  ],
+  "keyConcepts": ["text segmentation", "highlighted words", "Geist pixel fonts", "hover interaction"],
+  "anatomy": [
+    { "part": "PixelParagraph", "role": "componente p que segmenta el texto y aplica fuente pixel a las palabras marcadas" }
+  ],
+  "implementationOutline": [
+    "Recibir el texto y la lista de palabras/frases a resaltar.",
+    "Segmentar en { type: 'plain' } y { type: 'pixel' }.",
+    "Renderizar segmentos pixel con la fuente pixelFont (CSS variable Geist).",
+    "Aplicar swap/cycle de fuente en hover sobre los segmentos pixel."
+  ],
+  "customizationPoints": [
+    { "name": "pixelFont", "type": "square | grid | circle | triangle | line", "description": "Fuente pixel para las palabras resaltadas", "default": "square" },
+    { "name": "(palabras a resaltar)", "type": "string[] / texto", "description": "Palabras o frases que se renderizan en pixel (props exactas en el source)" }
+  ],
+  "variations": [],
+  "gotchas": ["Requiere configurar las fuentes Geist pixel (geist/font/pixel) y sus CSS variables --font-geist-pixel-*."],
+  "performanceNotes": "Segmentación + render por palabra; costo bajo-moderado.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "geist"],
+  "dependencies": [
+    { "name": "geist", "role": "styling", "why": "Fuentes Geist pixel para las palabras resaltadas." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un PixelParagraph (p) que segmente el texto en { type: 'plain' | 'pixel' } y renderice las palabras marcadas en una fuente Geist pixel (pixelFont 'square' por defecto), con swap/cycle de fuente en hover." },
+    { "id": "variant", "intent": "variant", "text": "Permití distintas fuentes pixel por palabra resaltada." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el segmentador de texto plain/pixel." },
+    { "id": "convert", "intent": "convert", "text": "Reescribilo para resaltar con un <mark> animado en vez de fuente pixel." }
+  ],
+  "artifacts": [
+    { "path": "source/pixel-paragraph-words.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Pixel Paragraph (Words)", "url": "https://www.cult-ui.com/docs/components/pixel-paragraph-words" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/text/pixel-heading-character", "cult-ui/text/pixel-heading-word"],
+    "alternativeTo": ["cult-ui/text/pixel-paragraph-words-inverse"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/pixel-paragraph-words",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/pixel-paragraph-words.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

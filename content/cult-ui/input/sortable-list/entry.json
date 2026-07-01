@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/input/sortable-list",
+  "slug": "sortable-list",
+  "title": "Sortable List",
+  "aliases": ["drag and drop list", "reorderable list"],
+  "kind": "component",
+  "category": "input",
+  "tags": ["input", "list", "drag-and-drop", "reorder", "animated", "motion"],
+  "keywords": ["SortableList", "Reorder.Group", "Reorder.Item", "Item", "onReorder", "renderItem"],
+
+  "summary": "Lista ordenable con drag-and-drop, animaciones suaves y reordenamiento (registry: 'Drag-and-drop sortable list component with smooth animations and reordering').",
+  "visualDescription": "Una lista vertical cuyos ítems se arrastran para reordenar; cada ítem tiene checkbox de completado, descripción y botón de eliminar, con animaciones de layout.",
+  "intent": "Reordenar una lista por drag-and-drop y gestionar completar/eliminar ítems.",
+  "useCases": ["lista de tareas reordenable", "gestión de prioridades", "orden manual de elementos"],
+
+  "techniques": [
+    { "name": "Reorder de Motion", "explanation": "Reorder.Group (axis 'y', values=items, onReorder=setItems) + Reorder.Item por elemento; LayoutGroup + AnimatePresence para el layout animado." },
+    { "name": "Render-prop", "explanation": "renderItem(item, index, onCompleteItem, onRemoveItem) define cómo se pinta cada ítem; onRemoveItem filtra por id vía setItems." }
+  ],
+  "keyConcepts": ["Reorder drag-and-drop", "controlled items", "render-prop", "layout animation"],
+  "anatomy": [
+    { "part": "SortableList", "role": "Reorder.Group controlado (items/setItems) que mapea renderItem" },
+    { "part": "SortableListItem", "role": "ítem individual (Reorder.Item) con completar/eliminar" },
+    { "part": "Item", "role": "modelo { text, checked, id, description }" }
+  ],
+  "implementationOutline": [
+    "Definir Item = { text, checked, id, description }.",
+    "SortableList recibe items, setItems, onCompleteItem, renderItem.",
+    "Envolver en LayoutGroup + Reorder.Group (axis 'y', onReorder=setItems).",
+    "Mapear items con renderItem(item, index, onCompleteItem, onRemoveItem); onRemoveItem = setItems(filter por id).",
+    "Cada SortableListItem es un Reorder.Item con checkbox y botón de eliminar."
+  ],
+  "customizationPoints": [
+    { "name": "items", "type": "Item[]", "description": "Ítems (text, checked, id, description)" },
+    { "name": "setItems", "type": "Dispatch<SetStateAction<Item[]>>", "description": "Setter que recibe el nuevo orden (onReorder)" },
+    { "name": "onCompleteItem", "type": "(id: number) => void", "description": "Marca un ítem como completado" },
+    { "name": "renderItem", "type": "(item, index, onCompleteItem, onRemoveItem) => ReactNode", "description": "Render-prop de cada ítem" }
+  ],
+  "variations": [],
+  "gotchas": ["items es controlado por el consumidor; el reordenamiento llama setItems (onReorder)."],
+  "performanceNotes": "Reorder + layout animation con Motion y medición (react-use-measure); costo moderado en listas largas.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Reorder.Group/Item + LayoutGroup/AnimatePresence para drag-and-drop animado." },
+    { "name": "react-use-measure", "role": "utility", "why": "Medir dimensiones para la animación de layout." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un SortableList con Item = { text, checked, id, description }; props items, setItems (Dispatch<SetStateAction<Item[]>>), onCompleteItem(id), renderItem(item, index, onCompleteItem, onRemoveItem). Usá LayoutGroup + Reorder.Group (axis 'y', onReorder=setItems) y Reorder.Item por ítem; onRemoveItem filtra por id con setItems." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un handle de arrastre explícito por ítem." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el Reorder.Group controlado con renderItem." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá Motion Reorder por dnd-kit." }
+  ],
+  "artifacts": [
+    { "path": "source/sortable-list.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Sortable List", "url": "https://www.cult-ui.com/docs/components/sortable-list" }
+  ],
+  "relations": {},
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/sortable-list",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/sortable-list.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

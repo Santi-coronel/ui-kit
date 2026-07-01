@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/navigation/direction-aware-tabs",
+  "slug": "direction-aware-tabs",
+  "title": "Direction Aware Tabs",
+  "aliases": ["direction aware tabs", "animated tabs"],
+  "kind": "component",
+  "category": "navigation",
+  "tags": ["navigation", "tabs", "animated", "direction-aware", "motion"],
+  "keywords": ["direction-aware animation", "active bubble", "react-use-measure", "tabs", "Tab[]"],
+
+  "summary": "Componente de tabs con animaciones conscientes de la dirección y transiciones suaves (registry: 'Tab component with direction-aware animations and smooth transitions').",
+  "visualDescription": "Tabs con una 'burbuja' activa que se mueve y anima en la dirección de la navegación (izquierda/derecha); el contenido transiciona según el sentido del cambio.",
+  "intent": "Tabs animados cuya transición refleja la dirección del cambio.",
+  "useCases": ["tabs de contenido", "secciones animadas", "switch entre vistas"],
+
+  "techniques": [
+    { "name": "Animación direccional", "explanation": "El contenido/burbuja anima en el sentido (izq/der) del cambio de tab." },
+    { "name": "Medición con react-use-measure", "explanation": "Mide el tamaño para animar la burbuja activa." }
+  ],
+  "keyConcepts": ["direction-aware animation", "active bubble", "react-use-measure"],
+  "anatomy": [
+    { "part": "componente de tabs", "role": "renderiza Tab[] con la burbuja activa animada" }
+  ],
+  "implementationOutline": [
+    "Recibir tabs (Tab[]).",
+    "Detectar la dirección del cambio (índice nuevo vs anterior).",
+    "Animar la burbuja activa y el contenido con motion en ese sentido.",
+    "Medir tamaños con react-use-measure; permitir rounded/roundedInner."
+  ],
+  "customizationPoints": [
+    { "name": "tabs", "type": "Tab[]", "description": "Lista de tabs" },
+    { "name": "rounded", "type": "string", "description": "Radio del contenedor externo (ej. rounded-lg)" },
+    { "name": "roundedInner", "type": "string", "description": "Radio de la burbuja interna (≈ rounded - padding)" },
+    { "name": "onChange", "type": "() => void", "description": "Callback al cambiar de tab" }
+  ],
+  "variations": [],
+  "gotchas": ["roundedInner debe ser el radio externo menos el padding (~3px) para alinear la burbuja."],
+  "performanceNotes": "Animación con motion + measure; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Anima la burbuja activa y el contenido según la dirección." },
+    { "name": "react-use-measure", "role": "utility", "why": "Mide tamaños para posicionar/animar la burbuja." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá tabs direction-aware: recibí tabs (Tab[]), detectá la dirección del cambio (índice nuevo vs anterior) y animá la burbuja activa + el contenido en ese sentido con motion; medí tamaños con react-use-measure. Props rounded/roundedInner/onChange." },
+    { "id": "variant", "intent": "variant", "text": "Agregá orientación vertical con animación arriba/abajo." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de detección de dirección y la animación de la burbuja." },
+    { "id": "convert", "intent": "convert", "text": "Reescribí la burbuja activa con layoutId de motion." }
+  ],
+  "artifacts": [
+    { "path": "source/direction-aware-tabs.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Direction Aware Tabs", "url": "https://www.cult-ui.com/docs/components/direction-aware-tabs" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/navigation/dynamic-island",
+      "cult-ui/navigation/toolbar-expandable",
+      "cult-ui/navigation/dock"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/direction-aware-tabs",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/direction-aware-tabs.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

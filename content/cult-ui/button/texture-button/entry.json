@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/button/texture-button",
+  "slug": "texture-button",
+  "title": "Texture Button",
+  "aliases": ["textured button", "botón con textura"],
+  "kind": "component",
+  "category": "button",
+  "tags": ["button", "texture", "gradient", "depth"],
+  "keywords": ["radix slot", "asChild", "gradient overlay", "two-layer button", "variants"],
+
+  "summary": "Botón con efecto de textura mediante capas de gradiente superpuestas; arquitectura de dos capas (wrapper externo con borde/gradiente + contenido interno), con seis variantes y soporte asChild vía Radix Slot.",
+  "visualDescription": "Botón con overlay de gradiente/textura y tratamiento distinto en light/dark, con transiciones en hover y active. Variantes: primary, secondary, accent, destructive, minimal, icon. Tamaños: sm, default, lg, icon.",
+  "intent": "Botón estilizado con sensación de profundidad/textura para CTAs y acciones.",
+  "useCases": ["CTA primario o secundario", "acciones destacadas", "botón de ícono"],
+
+  "techniques": [
+    { "name": "Arquitectura de dos capas", "explanation": "Wrapper externo con borde y capa de gradiente/textura + div interno con el contenido." },
+    { "name": "Estados hover/active light-dark", "explanation": "Tratamientos visuales distintos según modo y estado." },
+    { "name": "Composición asChild (Radix Slot)", "explanation": "Permite renderizar como otro elemento vía @radix-ui/react-slot." }
+  ],
+  "keyConcepts": ["radix slot", "asChild", "gradient overlay", "two-layer button"],
+  "anatomy": [
+    { "part": "Wrapper externo", "role": "borde + capa de gradiente/textura" },
+    { "part": "Contenido interno", "role": "label/ícono del botón" }
+  ],
+  "implementationOutline": [
+    "Definir un wrapper externo con borde y capa de gradiente/textura.",
+    "Anidar un div interno con el contenido del botón.",
+    "Aplicar estados hover/active diferenciados para light/dark.",
+    "Exponer variant (primary|secondary|accent|destructive|minimal|icon) y size (sm|default|lg|icon).",
+    "Soportar asChild con Radix Slot para composición polimórfica."
+  ],
+  "customizationPoints": [
+    { "name": "variant", "type": "enum", "description": "primary | secondary | accent | destructive | minimal | icon", "default": "primary" },
+    { "name": "size", "type": "enum", "description": "sm | default | lg | icon", "default": "default" },
+    { "name": "asChild", "type": "boolean", "description": "Renderiza como el hijo (Radix Slot)", "default": "false" }
+  ],
+  "variations": [
+    { "name": "variantes", "description": "primary, secondary, accent, destructive, minimal, icon" },
+    { "name": "tamaños", "description": "sm, default, lg, icon" }
+  ],
+  "gotchas": ["Las clases de textura/gradiente difieren entre light y dark."],
+  "performanceNotes": "Solo CSS; sin costo de runtime relevante.",
+  "difficulty": "beginner",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@radix-ui/react-slot", "role": "utility", "why": "Habilita la prop asChild para composición polimórfica." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un botón con textura de dos capas (wrapper externo con borde/gradiente + contenido interno), con variantes primary/secondary/accent/destructive/minimal/icon y tamaños sm/default/lg/icon, soportando asChild via Radix Slot." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una variante 'ghost' con borde sutil y sin relleno." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo las clases de la capa de gradiente/textura del wrapper externo." },
+    { "id": "convert", "intent": "convert", "text": "Convertí el botón para usarlo como link (asChild con un <a>)." }
+  ],
+  "artifacts": [
+    { "path": "source/texture-button.tsx", "role": "component", "language": "tsx", "description": "Componente del botón (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Texture Button", "url": "https://www.cult-ui.com/docs/components/texture-button" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/button/bg-animate-button",
+      "cult-ui/button/metal-button",
+      "cult-ui/button/neumorph-button",
+      "cult-ui/button/family-button"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/texture-button",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-27",
+    "upstreamRef": "registry r/texture-button.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

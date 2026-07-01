@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/hero/hero-dithering",
+  "slug": "hero-dithering",
+  "title": "Hero Dithering",
+  "aliases": ["dithering hero", "dither shader hero"],
+  "kind": "section",
+  "category": "hero",
+  "tags": ["hero", "shader", "dithering", "background", "animated", "paper-design"],
+  "keywords": ["paper design shaders", "Dithering shader", "split-layout hero", "responsive shader", "tech stack badges"],
+
+  "summary": "Hero de layout dividido: contenido a la izquierda (título, subtítulo, descripción, CTA y badges de stack) y un visual de shader de dithering animado a la derecha, generado con el componente Dithering de @paper-design/shaders-react.",
+  "visualDescription": "Layout split. Panel derecho (solo desktop) con un dithering animado (patrón de puntos ordenados, shape 'swirl', matriz '4x4') en colorFront cian (#00b3ff) sobre fondo negro. En mobile el shader pasa a fondo absoluto con un overlay de gradiente. Tipografías pixeladas (font-pixel-square / font-pixel-circle).",
+  "intent": "Hero técnico y llamativo para landing de producto, con un fondo generativo por shader.",
+  "useCases": ["landing de producto", "hero de sitio", "portada de sección con stack técnico"],
+
+  "techniques": [
+    { "name": "Shader visual vía librería", "explanation": "Renderiza el componente <Dithering> de @paper-design/shaders-react como visual del hero (sin GLSL propio)." },
+    { "name": "Memoización del shader", "explanation": "Envuelve el shader en React.memo (MemoizedDithering) para evitar re-renders costosos." },
+    { "name": "Layout responsivo desktop/mobile", "explanation": "Shader a la derecha en desktop; en mobile como fondo absoluto con overlay de gradiente." },
+    { "name": "Composición por contexto", "explanation": "Sistema basado en contexto para componer CTA y tech badges." }
+  ],
+  "keyConcepts": ["paper design shaders", "Dithering shader", "split-layout hero", "responsive shader", "React.memo"],
+  "anatomy": [
+    { "part": "Panel de contenido (izquierda)", "role": "título, subtítulo, descripción, CTA y tech badges" },
+    { "part": "Visual de shader (derecha, desktop)", "role": "<Dithering> animado como elemento visual" },
+    { "part": "Fondo mobile", "role": "shader absoluto + overlay de gradiente full-width" },
+    { "part": "Tech badges", "role": "badges con ícono opcional y label de versión" }
+  ],
+  "implementationOutline": [
+    "Instalar @paper-design/shaders-react y los registry deps badge y button.",
+    "Construir el layout split (contenido izquierda / visual derecha) con Tailwind.",
+    "Renderizar <Dithering> memoizado (React.memo) en el panel derecho para desktop.",
+    "En mobile, posicionar el shader como fondo absoluto bajo el contenido con overlay de gradiente.",
+    "Pasar los props del shader vía desktopShaderProps / mobileShaderProps.",
+    "Componer CTA y tech badges mediante el sistema de contexto."
+  ],
+  "customizationPoints": [
+    { "name": "desktopShaderProps", "type": "object", "description": "Props del shader en desktop", "default": "colorBack #000000, colorFront #00b3ff, shape swirl, type 4x4, size 2, speed 1, scale 0.6" },
+    { "name": "mobileShaderProps", "type": "object", "description": "Props del shader en mobile", "default": "colorBack transparente, colorFront #00b3ff, shape swirl, size 2, speed 0.85, scale 0.52, type 4x4" },
+    { "name": "CTA", "type": "slot", "description": "Botón de call-to-action configurable" },
+    { "name": "techBadges", "type": "array", "description": "Badges de stack con ícono y versión opcionales" }
+  ],
+  "variations": [
+    { "name": "otros shaders del set", "description": "Misma estructura con un shader distinto: ColorPanels, StaticRadialGradient, Heatmap o LiquidMetal (ver alternativeTo)." }
+  ],
+  "gotchas": [
+    "El shader corre en GPU; mobile usa scale/speed reducidos por rendimiento.",
+    "Requiere los componentes shadcn badge y button (registryDependencies)."
+  ],
+  "performanceNotes": "Visual GPU-bound; el shader se memoiza con React.memo y mobile reduce scale/speed.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@paper-design/shaders-react", "role": "rendering", "why": "Provee el componente <Dithering> que renderiza el visual del hero." }
+  ],
+  "externalDependencies": [
+    { "type": "registry", "source": "shadcn", "name": "badge" },
+    { "type": "registry", "source": "shadcn", "name": "button" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un hero de layout dividido con contenido a la izquierda (título, subtítulo, descripción, CTA, tech badges) y a la derecha el shader <Dithering> de @paper-design/shaders-react (shape 'swirl', type '4x4', colorFront #00b3ff)." },
+    { "id": "variant", "intent": "variant", "text": "Cambiá la paleta del dithering: colorFront a magenta y colorBack transparente, manteniendo shape 'swirl'." },
+    { "id": "convert", "intent": "convert", "text": "Adaptá este hero a React + Vite (sin Next), manteniendo @paper-design/shaders-react." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el panel del shader <Dithering> con sus props desktop/mobile, sin el contenido." },
+    { "id": "remix", "intent": "remix", "text": "Reemplazá Dithering por otro shader del set (ColorPanels / Heatmap / LiquidMetal) manteniendo el layout." }
+  ],
+  "artifacts": [
+    { "path": "source/hero-dithering.tsx", "role": "component", "language": "tsx", "description": "Componente del hero (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Hero Dithering", "url": "https://www.cult-ui.com/docs/components/hero-dithering" },
+    { "title": "Paper Design — shaders-react", "url": "https://github.com/paper-design/shaders" }
+  ],
+  "relations": {
+    "alternativeTo": [
+      "cult-ui/hero/hero-color-panel",
+      "cult-ui/hero/hero-static-radial-gradient",
+      "cult-ui/hero/hero-heatmap",
+      "cult-ui/hero/hero-liquid-metal"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/hero-dithering",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-27",
+    "upstreamRef": "registry r/hero-dithering.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

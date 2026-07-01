@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/hero/hero-static-radial-gradient",
+  "slug": "hero-static-radial-gradient",
+  "title": "Hero Static Radial Gradient",
+  "aliases": ["static radial gradient hero", "radial gradient hero"],
+  "kind": "section",
+  "category": "hero",
+  "tags": ["hero", "shader", "gradient", "radial", "background", "paper-design"],
+  "keywords": ["paper design shaders", "StaticRadialGradient shader", "split-layout hero", "grain", "static gradient"],
+
+  "summary": "Hero de layout dividido con un gradiente radial estático con grano generado por el shader StaticRadialGradient de @paper-design/shaders-react; contenido a la izquierda y visual a la derecha.",
+  "visualDescription": "Gradiente radial estático en paleta magenta/lima/teal (#ed40b3, #adfa1e, #6ef7cc) sobre fondo transparente, con grano (grainMixer 1, grainOverlay 0.5) y falloff 0.9. No animado.",
+  "intent": "Hero elegante y de bajo costo (estático) para landing de producto.",
+  "useCases": ["landing de producto", "hero de sitio", "fondo sobrio con grano"],
+
+  "techniques": [
+    { "name": "Shader visual vía librería", "explanation": "Renderiza el componente <StaticRadialGradient> de @paper-design/shaders-react como visual del hero." },
+    { "name": "Gradiente estático con grano", "explanation": "El visual es estático (sin animación), con grano superpuesto vía grainMixer/grainOverlay." },
+    { "name": "Layout responsivo desktop/mobile", "explanation": "Visual a la derecha en desktop; fondo en mobile (style 100%)." }
+  ],
+  "keyConcepts": ["paper design shaders", "StaticRadialGradient shader", "split-layout hero", "grain overlay", "static gradient"],
+  "anatomy": [
+    { "part": "Panel de contenido (izquierda)", "role": "título, subtítulo, descripción, CTA y tech badges" },
+    { "part": "Visual de shader (derecha, desktop)", "role": "<StaticRadialGradient> como elemento visual estático" },
+    { "part": "Fondo mobile", "role": "shader full-height/width bajo el contenido" }
+  ],
+  "implementationOutline": [
+    "Instalar @paper-design/shaders-react y los registry deps badge y button.",
+    "Construir el layout split con Tailwind.",
+    "Renderizar <StaticRadialGradient> en el panel derecho (desktop).",
+    "En mobile, usar el visual como fondo con style height/width 100%.",
+    "Pasar props vía desktopShaderProps / mobileShaderProps.",
+    "Componer CTA y tech badges."
+  ],
+  "customizationPoints": [
+    { "name": "desktopShaderProps", "type": "object", "description": "Props del visual en desktop", "default": "colors [#ed40b3,#adfa1e,#6ef7cc], colorBack transparente, radius 0.98, focalDistance 0, focalAngle 0, falloff 0.9, mixing 0.7, distortion 0, distortionShift 0, distortionFreq 12, grainMixer 1, grainOverlay 0.5" },
+    { "name": "mobileShaderProps", "type": "object", "description": "Props del visual en mobile", "default": "mismos valores + style height/width 100%" },
+    { "name": "CTA", "type": "slot", "description": "Botón de call-to-action configurable" },
+    { "name": "techBadges", "type": "array", "description": "Badges de stack con ícono y versión opcionales" }
+  ],
+  "variations": [
+    { "name": "otros shaders del set", "description": "Misma estructura con un shader distinto: Dithering, ColorPanels, Heatmap o LiquidMetal (ver alternativeTo)." }
+  ],
+  "gotchas": [
+    "Es estático: no esperar animación de movimiento.",
+    "Requiere los componentes shadcn badge y button (registryDependencies)."
+  ],
+  "performanceNotes": "Visual estático: más barato que los heroes animados del set.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@paper-design/shaders-react", "role": "rendering", "why": "Provee el componente <StaticRadialGradient> que renderiza el visual del hero." }
+  ],
+  "externalDependencies": [
+    { "type": "registry", "source": "shadcn", "name": "badge" },
+    { "type": "registry", "source": "shadcn", "name": "button" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un hero de layout dividido con el shader <StaticRadialGradient> de @paper-design/shaders-react a la derecha (paleta #ed40b3/#adfa1e/#6ef7cc, grano activado) y contenido + CTA + tech badges a la izquierda." },
+    { "id": "variant", "intent": "variant", "text": "Cambiá la paleta del gradiente a azules y subí el grain overlay." },
+    { "id": "convert", "intent": "convert", "text": "Adaptá este hero a React + Vite manteniendo @paper-design/shaders-react." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el visual <StaticRadialGradient> con sus props." },
+    { "id": "remix", "intent": "remix", "text": "Reemplazá StaticRadialGradient por un shader animado del set (p. ej. Heatmap)." }
+  ],
+  "artifacts": [
+    { "path": "source/hero-static-radial-gradient.tsx", "role": "component", "language": "tsx", "description": "Componente del hero (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Hero Static Radial Gradient", "url": "https://www.cult-ui.com/docs/components/hero-static-radial-gradient" },
+    { "title": "Paper Design — shaders-react", "url": "https://github.com/paper-design/shaders" }
+  ],
+  "relations": {
+    "alternativeTo": [
+      "cult-ui/hero/hero-dithering",
+      "cult-ui/hero/hero-color-panel",
+      "cult-ui/hero/hero-heatmap",
+      "cult-ui/hero/hero-liquid-metal"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/hero-static-radial-gradient",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-27",
+    "upstreamRef": "registry r/hero-static-radial-gradient.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

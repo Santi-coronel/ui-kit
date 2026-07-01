@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/button/gradient-button-group",
+  "slug": "gradient-button-group",
+  "title": "Gradient Button Group",
+  "aliases": ["segmented button group", "gradient toggle group"],
+  "kind": "component",
+  "category": "button",
+  "tags": ["button", "group", "segmented", "animated", "gradient", "theme-toggle"],
+  "keywords": ["layoutId active state", "gradient ring", "theme toggle", "useTheme", "GradientButtonGroup"],
+
+  "summary": "Grupo de botones premium en capas con estado activo animado, acentos de anillo de gradiente y un underlay de toggle de tema (registry: 'Premium layered button group with animated active state, gradient ring accents, and theme toggle underlay').",
+  "visualDescription": "Un control segmentado con varios ítems; el ítem activo tiene un 'well' hundido animado con anillos de gradiente (gold-ring / inner-ring) que se mueven con layoutId; incluye un toggle de tema (claro/oscuro) integrado.",
+  "intent": "Control segmentado/toggle group premium con estado activo animado.",
+  "useCases": ["navegación segmentada", "selector de vista (dashboard/…)", "toggle group con tema"],
+
+  "techniques": [
+    { "name": "Estado activo con layoutId", "explanation": "El 'well' y los anillos (active-well / active-gold-ring / active-inner-ring) animan entre ítems con layoutId de motion." },
+    { "name": "Acentos de anillo de gradiente", "explanation": "Anillos de gradiente resaltan el ítem activo (efecto en capas)." },
+    { "name": "Toggle de tema integrado", "explanation": "Usa useTheme (next-themes) para alternar claro/oscuro con paletas (themes.dark / themes.light)." }
+  ],
+  "keyConcepts": ["layoutId animation", "gradient ring", "theme toggle", "segmented control"],
+  "anatomy": [
+    { "part": "GradientButtonGroup", "role": "control segmentado con estado activo (activeId) y toggle de tema" },
+    { "part": "active-well / active-gold-ring / active-inner-ring", "role": "capas animadas del ítem activo (layoutId)" }
+  ],
+  "implementationOutline": [
+    "Mantener un activeId (useState) para el ítem seleccionado.",
+    "Renderizar los ítems en una bandeja (tray) en capas.",
+    "Animar el 'well' y los anillos del activo con layoutId (motion).",
+    "Integrar un toggle de tema con useTheme (next-themes) y paletas themes.dark/light."
+  ],
+  "customizationPoints": [
+    { "name": "(items / activeId)", "type": "interno", "description": "Los ítems y el estado activo se manejan internamente (ver source); no expone un *Props explícito." }
+  ],
+  "variations": [
+    { "name": "dark / light", "description": "Paletas de tema (themes.dark / themes.light) vía useTheme" }
+  ],
+  "gotchas": ["Usa next-themes (useTheme) para el tema."],
+  "performanceNotes": "Animaciones de layout (layoutId) con motion; costo bajo-moderado.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "animate/useMotionValue + layoutId para el estado activo animado." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un GradientButtonGroup (control segmentado): mantené un activeId, renderizá los ítems en una bandeja en capas, y animá el 'well' + anillos del activo (active-well/active-gold-ring/active-inner-ring) con layoutId de motion; integrá un toggle de tema con useTheme (next-themes) y paletas claro/oscuro." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un ítem deshabilitado y un indicador de hover." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la animación del activo con layoutId (well + rings)." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá next-themes por un toggle de tema propio." }
+  ],
+  "artifacts": [
+    { "path": "source/gradient-button-group.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Gradient Button Group", "url": "https://www.cult-ui.com/docs/components/gradient-button-group" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/button/cosmic-button",
+      "cult-ui/button/border-beam-button",
+      "cult-ui/button/neumorph-button"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/gradient-button-group",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/gradient-button-group.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

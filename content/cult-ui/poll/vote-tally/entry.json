@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/poll/vote-tally",
+  "slug": "vote-tally",
+  "title": "Vote Tally",
+  "aliases": ["upvote list", "items voting"],
+  "kind": "component",
+  "category": "poll",
+  "tags": ["poll", "voting", "upvote", "sorting", "compound"],
+  "keywords": ["useControllableState", "up-vote", "sort by votes", "controlled/uncontrolled", "VoteTally"],
+
+  "summary": "Lista de items con soporte de up-vote, ordenamiento opcional por conteo de votos, y estado controlado o no controlado (registry: 'List of items with up-vote support, optional sorting by vote count, and controlled or uncontrolled state').",
+  "visualDescription": "Una lista de items con botón de up-vote y contador; opcionalmente ordenada por cantidad de votos.",
+  "intent": "Lista de items votables con up-votes y orden por popularidad.",
+  "useCases": ["ranking votable", "lista de items con up-votes", "tally de opiniones"],
+
+  "techniques": [
+    { "name": "Up-vote con estado controlable", "explanation": "useControllableState maneja los votos y los items votados, controlado o no controlado." },
+    { "name": "Ordenamiento por votos", "explanation": "Soporta ordenar los items por conteo de votos." }
+  ],
+  "keyConcepts": ["useControllableState", "up-vote", "sort by votes", "controlled/uncontrolled"],
+  "anatomy": [
+    { "part": "VoteTally.Root", "role": "estado de votos e items votados, disabled" },
+    { "part": "VoteTally.Item", "role": "item votable" },
+    { "part": "Trigger/Count", "role": "up-vote y contador" },
+    { "part": "Group", "role": "ordenamiento por votos" }
+  ],
+  "implementationOutline": [
+    "VoteTally.Root maneja los conteos de votos y los items votados con useControllableState (controlado/no controlado).",
+    "Renderizar cada item con su Trigger (up-vote) y Count.",
+    "Ordenar por conteo de votos cuando corresponde."
+  ],
+  "customizationPoints": [
+    { "name": "value / defaultValue / onValueChange", "type": "Record<string, number>", "description": "Conteo de votos controlado/no controlado" },
+    { "name": "voted items (controlado/no controlado)", "type": "Set<string>", "description": "Items votados por el usuario" },
+    { "name": "disabled", "type": "boolean", "description": "Deshabilita la votación" },
+    { "name": "sortBy", "type": "ordenamiento por votos", "description": "Ordenar por conteo (valores definidos en el source)" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Solo estado + render; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@radix-ui/react-use-controllable-state", "role": "state", "why": "Maneja votos e items votados controlado/no controlado." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un VoteTally: lista de items con up-vote (Root/Item/Trigger/Count/Group), votos y items votados manejados con useControllableState (controlado/no controlado), con ordenamiento opcional por conteo de votos." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un tope de votos por usuario." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de tally + sort por votos." },
+    { "id": "convert", "intent": "convert", "text": "Conectá los votos a un backend (optimistic update)." }
+  ],
+  "artifacts": [
+    { "path": "source/vote-tally.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Vote Tally", "url": "https://www.cult-ui.com/docs/components/vote-tally" }
+  ],
+  "relations": {
+    "alternativeTo": ["cult-ui/poll/feature-voting"],
+    "relatedEntries": [
+      "cult-ui/poll/choice-poll",
+      "cult-ui/poll/feature-poll",
+      "cult-ui/poll/poll-widget"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/vote-tally",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/vote-tally.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

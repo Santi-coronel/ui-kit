@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/navigation/dynamic-island",
+  "slug": "dynamic-island",
+  "title": "Dynamic Island",
+  "aliases": ["ios dynamic island", "expandable island"],
+  "kind": "component",
+  "category": "navigation",
+  "tags": ["navigation", "dynamic-island", "ios", "expandable", "motion"],
+  "keywords": ["SizePresets", "DynamicIslandProvider", "expandable content", "size presets", "motion"],
+
+  "summary": "Componente estilo 'dynamic island' de iOS con contenido expandible y animaciones suaves (registry: 'iOS-style dynamic island component with expandable content and smooth animations').",
+  "visualDescription": "Una píldora que cambia de tamaño entre presets (SizePresets), expandiéndose para mostrar contenido, con animaciones de morphing tipo iOS.",
+  "intent": "UI tipo dynamic island que morfea entre tamaños/estados.",
+  "useCases": ["notificaciones expandibles", "mini-player", "status pill animado"],
+
+  "techniques": [
+    { "name": "Tamaños por preset", "explanation": "SizePresets define los estados de tamaño; el provider anima entre ellos." },
+    { "name": "Provider + contexto", "explanation": "DynamicIslandProvider maneja el tamaño actual; DynamicContainer/DynamicChildren renderizan el contenido." },
+    { "name": "Animación de morphing", "explanation": "motion anima el cambio de tamaño/forma." }
+  ],
+  "keyConcepts": ["SizePresets", "provider pattern", "expandable content", "morphing"],
+  "anatomy": [
+    { "part": "DynamicIslandProvider", "role": "maneja el tamaño (initialSize, initialAnimation)" },
+    { "part": "DynamicContainer", "role": "contenedor de la isla" },
+    { "part": "DynamicChildren", "role": "contenido renderizado dentro" }
+  ],
+  "implementationOutline": [
+    "Definir SizePresets (estados de tamaño).",
+    "DynamicIslandProvider maneja el tamaño actual (initialSize, initialAnimation: [{size, delay}]).",
+    "DynamicContainer/DynamicChildren renderizan y animan el contenido con motion.",
+    "Cambiar de preset para expandir/colapsar."
+  ],
+  "customizationPoints": [
+    { "name": "initialSize", "type": "SizePresets", "description": "Tamaño inicial de la isla" },
+    { "name": "initialAnimation", "type": "Array<{ size: SizePresets; delay: number }>", "description": "Secuencia de animación inicial" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Animación de morphing con motion; costo bajo-moderado.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Anima el morphing entre tamaños/estados." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un Dynamic Island estilo iOS: definí SizePresets, un DynamicIslandProvider que maneje el tamaño (initialSize, initialAnimation: [{size, delay}]) y DynamicContainer/DynamicChildren que animen el morphing entre tamaños con motion." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un preset 'tall' para contenido vertical." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo SizePresets y la lógica de animación entre tamaños." },
+    { "id": "convert", "intent": "convert", "text": "Exponé un hook useDynamicIslandSize para controlar el tamaño externamente." }
+  ],
+  "artifacts": [
+    { "path": "source/dynamic-island.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Dynamic Island", "url": "https://www.cult-ui.com/docs/components/dynamic-island" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/navigation/direction-aware-tabs",
+      "cult-ui/navigation/toolbar-expandable",
+      "cult-ui/navigation/dock"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/dynamic-island",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/dynamic-island.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

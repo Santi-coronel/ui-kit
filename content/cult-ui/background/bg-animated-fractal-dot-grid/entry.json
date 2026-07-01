@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/background/bg-animated-fractal-dot-grid",
+  "slug": "bg-animated-fractal-dot-grid",
+  "title": "Bg Animated Fractal Dot Grid",
+  "aliases": ["fractal dot grid background", "animated dot grid"],
+  "kind": "effect",
+  "category": "background",
+  "tags": ["background", "canvas", "dot-grid", "animated", "motion", "noise"],
+  "keywords": ["canvas getContext", "requestAnimationFrame", "FPS measurement", "mouse glow", "fractal dot grid", "FractalDotGrid"],
+
+  "summary": "Fondo animado de grilla de puntos fractal renderizado en canvas, con optimización de performance y diseño responsivo (registry: 'Background animated fractal dot grid with performance optimization and responsive design').",
+  "visualDescription": "Grilla de puntos en un <canvas> que se anima; soporta glow del mouse (radial-gradient), overlay de ruido y mide FPS para ajustar la performance.",
+  "intent": "Fondo generativo de puntos animados para secciones/hero.",
+  "useCases": ["fondo animado de hero", "sección decorativa", "background generativo"],
+
+  "techniques": [
+    { "name": "Render en canvas 2D", "explanation": "Dibuja la grilla en un <canvas> (getContext('2d')) animado con requestAnimationFrame." },
+    { "name": "Optimización por FPS", "explanation": "Mide FPS (measureFps) y ajusta el nivel de performance (low/medium/high)." },
+    { "name": "Mouse glow + ruido", "explanation": "Glow del puntero con radial-gradient y un overlay de ruido opcional." }
+  ],
+  "keyConcepts": ["canvas 2D", "requestAnimationFrame", "FPS measurement", "mouse glow", "noise overlay"],
+  "anatomy": [
+    { "part": "FractalDotGrid", "role": "componente raíz (export function) que monta el canvas y la animación" },
+    { "part": "<canvas>", "role": "superficie donde se dibuja la grilla de puntos" }
+  ],
+  "implementationOutline": [
+    "Montar un <canvas> con ref y obtener getContext('2d').",
+    "Dibujar la grilla de puntos (dotSize/dotSpacing/dotColor/dotOpacity).",
+    "Animar con requestAnimationFrame; medir FPS y ajustar performance (initialPerformance).",
+    "Aplicar mouse glow (radial-gradient) si enableMouseGlow, y overlay de ruido si enableNoise.",
+    "Aplicar el efecto de onda (waveIntensity/waveRadius) al interactuar."
+  ],
+  "customizationPoints": [
+    { "name": "dotSize", "type": "number", "description": "Tamaño de cada punto en píxeles" },
+    { "name": "dotSpacing", "type": "number", "description": "Separación entre puntos en píxeles" },
+    { "name": "dotOpacity", "type": "number", "description": "Opacidad de los puntos (0-1)" },
+    { "name": "waveIntensity", "type": "number", "description": "Intensidad del efecto de onda en hover" },
+    { "name": "waveRadius", "type": "number", "description": "Radio del efecto de onda en píxeles" },
+    { "name": "dotColor", "type": "string", "description": "Color de los puntos (cualquier color CSS)" },
+    { "name": "glowColor", "type": "string", "description": "Color del glow de los puntos" },
+    { "name": "enableNoise", "type": "boolean", "description": "Activa el overlay de ruido" },
+    { "name": "noiseOpacity", "type": "number", "description": "Opacidad del ruido (0-1)" },
+    { "name": "enableMouseGlow", "type": "boolean", "description": "Activa el glow del mouse" },
+    { "name": "initialPerformance", "type": "\"low\" | \"medium\" | \"high\"", "description": "Nivel de performance inicial" }
+  ],
+  "variations": [],
+  "gotchas": ["Render en canvas con requestAnimationFrame: ajustar initialPerformance en dispositivos lentos."],
+  "performanceNotes": "Canvas + rAF; mide FPS y degrada calidad para mantener fluidez (optimización de performance).",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "AnimatePresence/motion para transiciones del overlay/contenedor." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un fondo de grilla de puntos fractal en <canvas> (getContext 2d, requestAnimationFrame) con props dotSize/dotSpacing/dotOpacity/dotColor/glowColor, mouse glow (radial-gradient), overlay de ruido y medición de FPS para ajustar performance (initialPerformance low/medium/high)." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un modo de color que cicle el dotColor con el tiempo." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de medición de FPS y degradación de performance." },
+    { "id": "convert", "intent": "convert", "text": "Portá el render de canvas a un proyecto React + Vite sin Next." }
+  ],
+  "artifacts": [
+    { "path": "source/bg-animated-fractal-dot-grid.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Bg Animated Fractal Dot Grid", "url": "https://www.cult-ui.com/docs/components/bg-animated-fractal-dot-grid" }
+  ],
+  "relations": {
+    "alternativeTo": ["cult-ui/background/canvas-fractal-grid"],
+    "relatedEntries": [
+      "cult-ui/background/bg-media",
+      "cult-ui/background/bg-animated-gradient",
+      "cult-ui/background/bg-image-texture"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/bg-animated-fractal-dot-grid",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/bg-animated-fractal-dot-grid.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/graphic/svg-bands",
+  "slug": "svg-bands",
+  "title": "SVG Bands",
+  "aliases": ["svg section bands", "ornamental svg frames"],
+  "kind": "component",
+  "category": "graphic",
+  "tags": ["graphic", "svg", "bands", "frames", "hero", "decoration", "collection"],
+  "keywords": ["BandShape", "section bands", "battlement", "zigzag", "ornamental frames", "svg path helpers"],
+
+  "summary": "Colección de bandas de sección SVG anchas: almenas y zigzags, bordes de hero inclinados y marcos ornamentales (registry: 'Wide SVG section bands, battlement and zigzag trims, steep hero edges, and ornamental frames').",
+  "visualDescription": "Un conjunto de componentes SVG de aspecto ancho que actúan como bandas decorativas, bordes y marcos: almenas (castle wall), dientes de sierra (zigzag/sawtooth), bordes inclinados/steep, escaleras, marcos con muescas, etc.",
+  "intent": "Decorar secciones/hero con bordes y marcos SVG ornamentales.",
+  "useCases": ["separadores de sección", "bordes de hero", "marcos decorativos", "trims ornamentales"],
+
+  "techniques": [
+    { "name": "Helper BandShape", "explanation": "BandShape (BandShapeProps, BandShapeFlip = keyof flipClasses) envuelve/voltea las bandas." },
+    { "name": "Generadores de path", "explanation": "Funciones como castleWallBandPath(toothCount) y zigzagSawtoothBandPath(teeth) construyen los paths paramétricos." },
+    { "name": "Variantes nombradas", "explanation": "Cada banda es un componente exportado (FlatSingleAngleBandSvg, CastleWallBandSvg, ZigzagSawtoothBandSvg, StaircaseBandSvg, …)." }
+  ],
+  "keyConcepts": ["band/frame collection", "parametric svg paths", "flip", "ornamental trims"],
+  "anatomy": [
+    { "part": "BandShape", "role": "wrapper con soporte de flip" },
+    { "part": "*BandSvg / *FrameSvg / *PanelSvg", "role": "componentes de banda/marco individuales (export por nombre)" },
+    { "part": "castleWallBandPath / zigzagSawtoothBandPath", "role": "helpers que generan paths paramétricos" }
+  ],
+  "implementationOutline": [
+    "Definir flipClasses y BandShape (BandShapeProps) para envolver/voltear.",
+    "Implementar generadores de path paramétricos (castleWallBandPath, zigzagSawtoothBandPath).",
+    "Exportar cada banda/marco como un componente SVG nombrado que recibe className."
+  ],
+  "customizationPoints": [
+    { "name": "className", "type": "string", "description": "Clases para color/tamaño del SVG" },
+    { "name": "flip", "type": "BandShapeFlip", "description": "Volteo del shape (keyof flipClasses)" },
+    { "name": "toothCount / teeth", "type": "number", "description": "Parámetros de los helpers de path (almenas/zigzag)" }
+  ],
+  "variations": [
+    { "name": "bandas", "description": "Almenas, zigzag/sawtooth, bordes steep, escaleras, marcos con muescas, etc. (múltiples exports)" }
+  ],
+  "gotchas": ["Es una colección de muchos componentes exportados; se importa el que se necesita por nombre."],
+  "performanceNotes": "SVG estático; costo nulo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá una colección de bandas SVG anchas (almenas, zigzag/sawtooth, bordes steep, marcos) con un wrapper BandShape (con flip) y helpers paramétricos de path como castleWallBandPath(toothCount) y zigzagSawtoothBandPath(teeth); cada banda es un componente nombrado que recibe className." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una banda 'wave' paramétrica con amplitud configurable." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo zigzagSawtoothBandPath y su componente." },
+    { "id": "explain", "intent": "explain", "text": "Explicá cómo castleWallBandPath construye el path de almenas según toothCount." }
+  ],
+  "artifacts": [
+    { "path": "source/svg-bands.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — SVG Bands", "url": "https://www.cult-ui.com/docs/components/svg-bands" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/graphic/svg-shapes", "cult-ui/graphic/svg-shapes-animated", "cult-ui/graphic/squiggle-arrow"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/svg-bands",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/svg-bands.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

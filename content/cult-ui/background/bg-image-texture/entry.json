@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/background/bg-image-texture",
+  "slug": "bg-image-texture",
+  "title": "Bg Image Texture",
+  "aliases": ["background texture", "image texture background"],
+  "kind": "component",
+  "category": "background",
+  "tags": ["background", "texture", "image", "opacity"],
+  "keywords": ["texture variant", "backgroundImage", "opacity", "TextureVariant"],
+
+  "summary": "Componente de textura de fondo con múltiples variantes de textura y opacidad configurable (registry: 'Background texture component with multiple texture variants and customizable opacity').",
+  "visualDescription": "Aplica una textura como background-image (url) sobre el contenido (children), con una variante (TextureVariant) y opacidad ajustable.",
+  "intent": "Agregar una textura sutil de fondo a una sección o contenedor.",
+  "useCases": ["textura de fondo en secciones", "overlay sutil de grano/patrón", "fondo decorativo"],
+
+  "techniques": [
+    { "name": "Textura por background-image", "explanation": "Aplica backgroundImage: url(textureUrl) según la variante seleccionada." },
+    { "name": "Opacidad configurable", "explanation": "La prop opacity ajusta la intensidad de la textura." }
+  ],
+  "keyConcepts": ["texture variant", "backgroundImage", "opacity overlay"],
+  "anatomy": [
+    { "part": "BackgroundImageTexture", "role": "wrapper que aplica la textura detrás de children" }
+  ],
+  "implementationOutline": [
+    "Definir TextureVariant (tipo exportado) con las variantes disponibles.",
+    "Mapear cada variante a una URL de textura.",
+    "Aplicar backgroundImage: url(textureUrl) con la opacidad indicada.",
+    "Renderizar children por encima."
+  ],
+  "customizationPoints": [
+    { "name": "variant", "type": "TextureVariant", "description": "Variante de textura (tipo exportado; valores en el source)" },
+    { "name": "opacity", "type": "number", "description": "Opacidad de la textura" },
+    { "name": "className", "type": "string", "description": "Clases del contenedor" },
+    { "name": "children", "type": "React.ReactNode", "description": "Contenido sobre la textura" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Solo CSS (background-image); sin costo de runtime relevante.",
+  "difficulty": "beginner",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un componente BackgroundImageTexture que aplique una textura como background-image según una variante (TextureVariant exportado) con opacidad configurable, renderizando children por encima." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una nueva TextureVariant 'grid' con un patrón de cuadrícula." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el type TextureVariant y el mapeo variante -> URL de textura." },
+    { "id": "convert", "intent": "convert", "text": "Convertilo en un hook useTextureBackground que devuelva el estilo." }
+  ],
+  "artifacts": [
+    { "path": "source/bg-image-texture.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Bg Image Texture", "url": "https://www.cult-ui.com/docs/components/bg-image-texture" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/background/bg-media",
+      "cult-ui/background/bg-animated-gradient",
+      "cult-ui/background/bg-animated-fractal-dot-grid",
+      "cult-ui/background/canvas-fractal-grid"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/bg-image-texture",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/bg-image-texture.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

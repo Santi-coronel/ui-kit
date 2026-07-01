@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/graphic/svg-shapes-animated",
+  "slug": "svg-shapes-animated",
+  "title": "SVG Shapes (Animated)",
+  "aliases": ["animated svg shapes", "scroll stroke-draw shapes"],
+  "kind": "component",
+  "category": "graphic",
+  "tags": ["graphic", "svg", "shapes", "animated", "scroll", "motion", "collection"],
+  "keywords": ["ShapeSvgProps", "stroke-draw", "scroll-triggered", "motion", "wireframe shapes", "panels"],
+
+  "summary": "Animaciones de dibujo de trazo (stroke-draw) activadas por scroll para formas y paneles SVG anchos, usando Motion (registry: 'Scroll-triggered stroke-draw animations for wide SVG shapes and panels using Motion').",
+  "visualDescription": "El mismo conjunto de formas/paneles SVG anchos que svg-shapes, pero cuyos trazos se 'dibujan' (stroke-draw) al entrar en viewport por scroll, animados con Motion.",
+  "intent": "Animar el dibujado de formas SVG decorativas al hacer scroll.",
+  "useCases": ["decoraciones de hero animadas al scroll", "reveal de formas SVG", "fondos animados sutiles"],
+
+  "techniques": [
+    { "name": "Stroke-draw por scroll", "explanation": "Anima el trazo (stroke) de los paths al entrar en viewport, disparado por scroll, con Motion." },
+    { "name": "Props comunes con flip", "explanation": "ShapeSvgProps (ShapeShapeFlip = keyof flipClasses) da className y flip; CrosshairReticleSvgProps extiende ShapeSvgProps." }
+  ],
+  "keyConcepts": ["scroll-triggered", "stroke-draw animation", "motion", "shape collection", "flip"],
+  "anatomy": [
+    { "part": "ShapeSvgProps", "role": "props compartidas (className, flip)" },
+    { "part": "*ShapeSvg / *PanelSvg / *WireframeSvg", "role": "componentes de forma animados (export por nombre)" }
+  ],
+  "implementationOutline": [
+    "Reutilizar las formas/paneles SVG anchos y sus props (ShapeSvgProps, flip).",
+    "Animar el stroke de cada path con Motion al entrar en viewport (scroll).",
+    "Exportar cada forma animada como componente nombrado."
+  ],
+  "customizationPoints": [
+    { "name": "className", "type": "string", "description": "Clases para color/tamaño del SVG" },
+    { "name": "flip", "type": "ShapeShapeFlip", "description": "Volteo del shape (keyof flipClasses)", "default": "none" }
+  ],
+  "variations": [
+    { "name": "formas animadas", "description": "Básicas, paneles, geometría sagrada y wireframes 3D con stroke-draw (múltiples exports)" }
+  ],
+  "gotchas": ["Es una colección de muchos componentes exportados; la animación depende de scroll/viewport."],
+  "performanceNotes": "Animación de stroke por scroll con Motion; costo moderado según cantidad de formas en pantalla.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Stroke-draw animado activado por scroll." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá una colección de formas/paneles SVG anchos cuyo trazo se dibuje (stroke-draw) al entrar en viewport por scroll, con Motion; reutilizá props compartidas ShapeSvgProps (className, flip) y exportá cada forma animada por nombre." },
+    { "id": "variant", "intent": "variant", "text": "Permití disparar la animación en hover en vez de scroll." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de stroke-draw por scroll para reutilizarla en cualquier path." },
+    { "id": "convert", "intent": "convert", "text": "Convertilo a la versión estática (sin Motion)." }
+  ],
+  "artifacts": [
+    { "path": "source/svg-shapes-animated.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — SVG Shapes (Animated)", "url": "https://www.cult-ui.com/docs/components/svg-shapes-animated" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/graphic/svg-bands"],
+    "alternativeTo": ["cult-ui/graphic/svg-shapes"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/svg-shapes-animated",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/svg-shapes-animated.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

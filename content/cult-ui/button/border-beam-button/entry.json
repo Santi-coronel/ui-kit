@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/button/border-beam-button",
+  "slug": "border-beam-button",
+  "title": "Border Beam Button",
+  "aliases": ["border beam button", "beam glow button"],
+  "kind": "component",
+  "category": "button",
+  "tags": ["button", "border-beam", "glow", "animated", "shadcn"],
+  "keywords": ["border-beam", "animated border glow", "shadcn button wrapper", "icon button", "BorderBeamButton"],
+
+  "summary": "Button de shadcn envuelto en Border Beam: glow de borde animado, con variantes compactas de ícono y texto (registry: 'Shadcn Button wrapped in Border Beam: animated border glow with compact icon and text variants').",
+  "visualDescription": "Un Button de shadcn con un haz/glow animado recorriendo su borde (Border Beam); incluye una variante de botón de ícono (BorderBeamIconButton, size 'icon-sm').",
+  "intent": "Botón con borde animado tipo 'beam' para CTAs destacados.",
+  "useCases": ["CTA premium", "botón con glow animado", "botón de ícono destacado"],
+
+  "techniques": [
+    { "name": "Wrapper de Border Beam", "explanation": "Envuelve un Button de shadcn dentro del efecto Border Beam (lib 'border-beam')." },
+    { "name": "Variantes icon/text", "explanation": "BorderBeamButton (texto) y BorderBeamIconButton (size 'icon-sm') con forwardRef." }
+  ],
+  "keyConcepts": ["border-beam", "animated border glow", "shadcn button wrapper"],
+  "anatomy": [
+    { "part": "BorderBeamButton", "role": "Button de shadcn con Border Beam (forwardRef)" },
+    { "part": "BorderBeamIconButton", "role": "variante de ícono (size icon-sm)" }
+  ],
+  "implementationOutline": [
+    "Importar BorderBeam (lib 'border-beam') y el Button de shadcn (registryDependency).",
+    "Envolver el Button con el efecto Border Beam.",
+    "Exponer BorderBeamButton (texto) y BorderBeamIconButton (size 'icon-sm'), ambos con forwardRef.",
+    "Aceptar las props del Button (ComponentProps<typeof Button>) + props del beam."
+  ],
+  "customizationPoints": [
+    { "name": "(Button props)", "type": "ComponentProps<typeof Button>", "description": "Props del Button de shadcn (variant/size/etc.)" },
+    { "name": "(BorderBeam props)", "type": "BorderBeamProps", "description": "Configuración del efecto beam (definida por la lib border-beam)" },
+    { "name": "size (IconButton)", "type": "string", "description": "Tamaño del botón de ícono", "default": "icon-sm" }
+  ],
+  "variations": [
+    { "name": "icon / text", "description": "BorderBeamButton (texto) y BorderBeamIconButton (ícono)" }
+  ],
+  "gotchas": ["Requiere el componente shadcn 'button' (registryDependency)."],
+  "performanceNotes": "Efecto de beam animado; costo bajo-moderado.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "border-beam", "role": "animation", "why": "Provee el efecto Border Beam (glow de borde animado)." }
+  ],
+  "externalDependencies": [
+    { "type": "registry", "source": "shadcn", "name": "button" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un BorderBeamButton: envolvé un Button de shadcn dentro del efecto Border Beam (lib 'border-beam') para un glow de borde animado; exponé BorderBeamButton (texto) y BorderBeamIconButton (size 'icon-sm'), ambos forwardRef, aceptando ComponentProps<typeof Button> + props del beam." },
+    { "id": "variant", "intent": "variant", "text": "Ajustá la velocidad y el color del beam." },
+    { "id": "extract", "intent": "extract", "text": "Mostrá solo la configuración del BorderBeam (props) sin el Button." },
+    { "id": "convert", "intent": "convert", "text": "Adaptalo a un proyecto que ya tiene el Button de shadcn." }
+  ],
+  "artifacts": [
+    { "path": "source/border-beam-button.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Border Beam Button", "url": "https://www.cult-ui.com/docs/components/border-beam-button" }
+  ],
+  "relations": {
+    "alternativeTo": ["cult-ui/button/metal-button"],
+    "relatedEntries": [
+      "cult-ui/button/cosmic-button",
+      "cult-ui/button/bg-animate-button",
+      "cult-ui/button/gradient-button-group"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/border-beam-button",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/border-beam-button.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

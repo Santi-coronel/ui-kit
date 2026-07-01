@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/background/texture-overlay",
+  "slug": "texture-overlay",
+  "title": "Texture Overlay",
+  "aliases": ["texture", "css texture overlay"],
+  "kind": "component",
+  "category": "background",
+  "tags": ["background", "texture", "overlay", "css-gradient", "pattern"],
+  "keywords": ["TextureOverlay", "TextureType", "css gradient patterns", "dots/grid/noise/crosshatch", "opacity"],
+
+  "summary": "Overlay de textura con varios patrones de gradiente CSS para agregar textura visual a los fondos (registry: 'Texture overlay component with various CSS gradient patterns for adding visual texture to backgrounds').",
+  "visualDescription": "Una capa superpuesta que aplica una textura (puntos, grilla, ruido, crosshatch, diagonal, halftone, chevron, líneas, etc.) sobre un fondo, generada únicamente con gradientes CSS y opacidad configurable.",
+  "intent": "Agregar textura visual a un fondo mediante patrones de gradiente CSS.",
+  "useCases": ["textura sobre tarjetas/secciones", "fondo con patrón sutil", "capa decorativa encima de un color/imagen"],
+
+  "techniques": [
+    { "name": "Patrones por gradiente CSS", "explanation": "texturePatterns: Record<TextureType, string> mapea cada textura a clases bg-[…] con radial/linear/conic gradients; sin JS de render." },
+    { "name": "Opacidad por textura", "explanation": "defaultOpacities por TextureType; opacity configurable." }
+  ],
+  "keyConcepts": ["css gradient patterns", "texture types", "opacity", "overlay"],
+  "anatomy": [
+    { "part": "TextureOverlay", "role": "div superpuesto que aplica la clase de textura y la opacidad" }
+  ],
+  "implementationOutline": [
+    "Definir TextureType (dots, grid, noise, crosshatch, diagonal, scatteredDots, halftone, triangular, chevron, paperGrain, horizontalLines, verticalLines, none).",
+    "Mapear cada textura a clases bg-[…] con gradientes CSS (texturePatterns).",
+    "Renderizar un overlay con la textura elegida y la opacity (default por textura)."
+  ],
+  "customizationPoints": [
+    { "name": "texture", "type": "TextureType", "description": "Patrón de textura (dots, grid, noise, crosshatch, diagonal, scatteredDots, halftone, triangular, chevron, paperGrain, horizontalLines, verticalLines, none)" },
+    { "name": "opacity", "type": "number", "description": "Opacidad de la textura (hay default por TextureType)" },
+    { "name": "className", "type": "string", "description": "Clases adicionales del overlay" }
+  ],
+  "variations": [
+    { "name": "texturas", "description": "13 valores de TextureType (incluido 'none')" }
+  ],
+  "gotchas": [],
+  "performanceNotes": "Solo CSS (gradientes); costo nulo en runtime.",
+  "difficulty": "beginner",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un TextureOverlay con un type TextureType (dots/grid/noise/crosshatch/diagonal/scatteredDots/halftone/triangular/chevron/paperGrain/horizontalLines/verticalLines/none) mapeado a clases bg-[…] de gradientes CSS (texturePatterns) y opacity configurable (con default por textura); renderizá un overlay absoluto." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una textura 'dots-large' y permití color configurable del patrón." },
+    { "id": "extract", "intent": "extract", "text": "Extraé el mapa texturePatterns para usarlo como utilidades de clase." },
+    { "id": "explain", "intent": "explain", "text": "Explicá cómo el gradiente radial genera el patrón de puntos." }
+  ],
+  "artifacts": [
+    { "path": "source/texture-overlay.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Texture Overlay", "url": "https://www.cult-ui.com/docs/components/texture-overlay" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/background/stripe-bg-guides", "cult-ui/display/mock-browser-window"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/texture-overlay",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/texture-overlay.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

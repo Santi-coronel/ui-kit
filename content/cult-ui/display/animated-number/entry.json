@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/display/animated-number",
+  "slug": "animated-number",
+  "title": "Animated Number",
+  "aliases": ["counting number", "spring number"],
+  "kind": "component",
+  "category": "display",
+  "tags": ["display", "number", "animated", "counter", "motion"],
+  "keywords": ["useSpring", "useTransform", "MotionValue", "counting animation", "AnimatedNumber"],
+
+  "summary": "Componente de número con animaciones de conteo suaves y formato configurable (registry: 'Number component with smooth counting animations and customizable formatting').",
+  "visualDescription": "Un número que transiciona suavemente hacia un valor objetivo (efecto de conteo) usando un resorte (useSpring) y formato configurable.",
+  "intent": "Mostrar números que animan al cambiar (contadores, métricas).",
+  "useCases": ["contador de métricas", "stats animadas", "precio/total animado"],
+
+  "techniques": [
+    { "name": "Conteo con resorte", "explanation": "useSpring(value, { mass, stiffness, damping }) anima hacia el valor; useTransform deriva el string formateado." }
+  ],
+  "keyConcepts": ["useSpring", "useTransform", "MotionValue", "counting animation"],
+  "anatomy": [
+    { "part": "AnimatedNumber", "role": "componente que anima el número con un MotionValue derivado" }
+  ],
+  "implementationOutline": [
+    "Recibir value y la config del resorte (mass/stiffness/damping).",
+    "Crear un spring = useSpring(value, { mass, stiffness, damping }).",
+    "Derivar el texto con useTransform(spring, current => formato(current)).",
+    "Renderizar el MotionValue."
+  ],
+  "customizationPoints": [
+    { "name": "value", "type": "number", "description": "Valor objetivo a animar" },
+    { "name": "mass / stiffness / damping", "type": "number", "description": "Configuración del resorte (useSpring)" },
+    { "name": "(formato)", "type": "función/opciones", "description": "Formato del número (configurable; definido en el source)" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Un MotionValue + spring; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "useSpring/useTransform para el conteo animado." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un AnimatedNumber que anime hacia 'value' con useSpring (mass/stiffness/damping) y derive el texto formateado con useTransform (motion). Soportá formato configurable." },
+    { "id": "variant", "intent": "variant", "text": "Agregá separadores de miles y decimales configurables." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de useSpring + useTransform para el conteo." },
+    { "id": "convert", "intent": "convert", "text": "Reescribí el conteo con requestAnimationFrame sin motion." }
+  ],
+  "artifacts": [
+    { "path": "source/animated-number.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Animated Number", "url": "https://www.cult-ui.com/docs/components/animated-number" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/display/timer"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/animated-number",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/animated-number.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

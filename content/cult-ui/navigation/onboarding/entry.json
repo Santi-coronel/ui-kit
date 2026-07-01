@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/navigation/onboarding",
+  "slug": "onboarding",
+  "title": "Onboarding",
+  "aliases": ["onboarding flow", "multi-step onboarding"],
+  "kind": "component",
+  "category": "navigation",
+  "tags": ["navigation", "onboarding", "steps", "compound", "carousel", "cva"],
+  "keywords": ["Onboarding", "StepIndicator", "FeatureCarousel", "ChoiceGroup", "TipsList", "useOnboarding", "dots/pills"],
+
+  "summary": "Primitivas composables de onboarding multi-paso: Onboarding root con navegación por pasos, FeatureCarousel, ChoiceGroup (selector tipo radio), TipsList y StepIndicator con variantes dots y pills (registry: 'Composable multi-step onboarding primitives: Onboarding root with step navigation, FeatureCarousel, ChoiceGroup radio selector, TipsList, and StepIndicator with dots and pills variants').",
+  "visualDescription": "Un flujo de onboarding por pasos con indicador (puntos o píldoras), navegación (anterior/siguiente), un carrusel de features, un selector de opciones tipo radio y una lista de tips.",
+  "intent": "Construir un flujo de onboarding multi-paso componiendo primitivas.",
+  "useCases": ["onboarding de bienvenida", "wizard de configuración", "recorrido de features al primer uso"],
+
+  "techniques": [
+    { "name": "Compound con Object.assign", "explanation": "Onboarding = Object.assign(OnboardingRoot, {...}); igual para ChoiceGroup, FeatureCarousel, TipsList (root + .Item)." },
+    { "name": "Estado controlable", "explanation": "useOnboarding + @radix-ui/react-use-controllable-state para el paso actual (controlado/no controlado)." },
+    { "name": "Variantes con CVA", "explanation": "stepIndicatorVariants/stepDotVariants (cva) con variantes dots y pills." }
+  ],
+  "keyConcepts": ["multi-step flow", "compound primitives", "controllable state", "cva variants"],
+  "anatomy": [
+    { "part": "Onboarding (OnboardingRoot)", "role": "root del flujo con contexto (useOnboarding)" },
+    { "part": "OnboardingStep / OnboardingHeader / OnboardingNavigation / OnboardingStepIndicator", "role": "estructura de cada paso" },
+    { "part": "StepIndicator", "role": "indicador de pasos (variantes dots / pills)" },
+    { "part": "FeatureCarousel (+ .Item)", "role": "carrusel de features" },
+    { "part": "ChoiceGroup (+ .Item)", "role": "selector de opciones tipo radio" },
+    { "part": "TipsList (+ .Item)", "role": "lista de tips" }
+  ],
+  "implementationOutline": [
+    "OnboardingRoot maneja el paso actual con useControllableState y provee useOnboarding.",
+    "Componer OnboardingHeader/Step/Navigation/StepIndicator por paso.",
+    "StepIndicator usa cva (dots/pills).",
+    "Ofrecer primitivas FeatureCarousel, ChoiceGroup (radio) y TipsList, cada una root + .Item."
+  ],
+  "customizationPoints": [
+    { "name": "StepIndicator variant", "type": "dots | pills", "description": "Estilo del indicador de pasos" },
+    { "name": "(estado del paso)", "type": "controlado/no controlado", "description": "useControllableState (@radix-ui/react-use-controllable-state)" },
+    { "name": "ChoiceGroup", "type": "radio selector", "description": "Selección única entre opciones (ChoiceGroup.Item)" }
+  ],
+  "variations": [
+    { "name": "StepIndicator", "description": "dots, pills" }
+  ],
+  "gotchas": [
+    "Es un conjunto de primitivas composables (Object.assign root + subpartes).",
+    "Depende del componente shadcn button (registryDependency)."
+  ],
+  "performanceNotes": "Flujo por pasos; costo bajo.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@radix-ui/react-use-controllable-state", "role": "state", "why": "Estado controlado/no controlado del paso actual." },
+    { "name": "class-variance-authority", "role": "styling", "why": "Variantes del StepIndicator (dots/pills)." }
+  ],
+  "externalDependencies": [
+    { "type": "registry", "source": "shadcn", "name": "button" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá primitivas de onboarding composables: Onboarding = Object.assign(OnboardingRoot, { Step, Header, Navigation, StepIndicator }) con estado del paso vía @radix-ui/react-use-controllable-state (useOnboarding); StepIndicator con cva (variantes dots/pills); y primitivas FeatureCarousel, ChoiceGroup (radio) y TipsList, cada una root + .Item. Usá el button de shadcn." },
+    { "id": "variant", "intent": "variant", "text": "Agregá persistencia del paso alcanzado en localStorage." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo StepIndicator con sus variantes dots/pills." },
+    { "id": "remix", "intent": "remix", "text": "Combiná Onboarding con un ChoiceGroup para ramificar el flujo según la elección." }
+  ],
+  "artifacts": [
+    { "path": "source/onboarding.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Onboarding", "url": "https://www.cult-ui.com/docs/components/onboarding" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/disclosure/intro-disclosure"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/onboarding",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/onboarding.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

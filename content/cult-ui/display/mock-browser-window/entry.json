@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/display/mock-browser-window",
+  "slug": "mock-browser-window",
+  "title": "Mock Browser Window",
+  "aliases": ["browser mockup", "browser frame"],
+  "kind": "component",
+  "category": "display",
+  "tags": ["display", "browser", "mockup", "frame", "chrome", "safari"],
+  "keywords": ["browser mockup", "chrome/safari/generic", "sidebars", "themes", "BrowserWindow", "texture-overlay"],
+
+  "summary": "Mockup de ventana de navegador configurable con soporte de estilos Chrome, Safari y genérico, sidebars configurables y temas (registry: 'A customizable browser window mockup component with support for Chrome, Safari, and generic styles, customizable sidebars, and themes').",
+  "visualDescription": "Un marco que simula una ventana de navegador (estilo Chrome / Safari / genérico) con barra superior, sidebars opcionales y temas; envuelve contenido arbitrario.",
+  "intent": "Encuadrar contenido (screenshot/app) dentro de un mockup de navegador.",
+  "useCases": ["mockup de producto en landing", "screenshot enmarcado", "demo de app en ventana"],
+
+  "techniques": [
+    { "name": "Estilos de navegador", "explanation": "Variantes de chrome del navegador: Chrome, Safari o genérico." },
+    { "name": "Sidebars y temas", "explanation": "Sidebars configurables y temas; usa el componente texture-overlay (Cult UI) para textura." }
+  ],
+  "keyConcepts": ["browser mockup", "chrome/safari/generic", "sidebars", "themes"],
+  "anatomy": [
+    { "part": "BrowserWindow", "role": "marco de la ventana (toolbar + contenido + sidebars)" }
+  ],
+  "implementationOutline": [
+    "Renderizar una toolbar de navegador según el estilo (Chrome/Safari/genérico).",
+    "Permitir sidebars configurables y temas.",
+    "Envolver children como contenido de la ventana.",
+    "Aplicar textura con el componente texture-overlay (registryDependency)."
+  ],
+  "customizationPoints": [
+    { "name": "(estilo de navegador)", "type": "Chrome | Safari | genérico", "description": "Estilo del chrome (valores exactos en el source)" },
+    { "name": "(sidebars / theme)", "type": "según el source", "description": "Sidebars configurables y tema; props exactas definidas en el source." }
+  ],
+  "variations": [
+    { "name": "estilos", "description": "Chrome, Safari, genérico" }
+  ],
+  "gotchas": ["Requiere el componente Cult UI texture-overlay (registryDependency)."],
+  "performanceNotes": "Solo layout/estilos; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+  "externalDependencies": [
+    { "type": "registry", "source": "cult-ui", "name": "texture-overlay" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un BrowserWindow (mockup de navegador) con estilos Chrome/Safari/genérico, sidebars configurables y temas, que envuelva children; usá el componente texture-overlay para la textura." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un estilo 'Firefox' y una tab adicional en la toolbar." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la toolbar estilo Safari (semáforo + barra de URL)." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá texture-overlay por una textura propia." }
+  ],
+  "artifacts": [
+    { "path": "source/mock-browser-window.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Mock Browser Window", "url": "https://www.cult-ui.com/docs/components/mock-browser-window" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/display/code-block"],
+    "composesWith": ["cult-ui/background/texture-overlay"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/mock-browser-window",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/mock-browser-window.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/poll/choice-poll",
+  "slug": "choice-poll",
+  "title": "Choice Poll",
+  "aliases": ["poll", "single multiple choice poll"],
+  "kind": "component",
+  "category": "poll",
+  "tags": ["poll", "vote", "selection", "results", "compound"],
+  "keywords": ["useControllableState", "single/multiple selection", "results", "keyboard navigation", "ChoicePoll"],
+
+  "summary": "Componente de poll con selección simple o múltiple, resultados opcionales y navegación por teclado (registry: 'Poll component with single or multiple selection, optional results, and keyboard navigation').",
+  "visualDescription": "Una lista de opciones seleccionables (botones); tras votar puede mostrar resultados con barras de progreso y porcentaje. Soporta single/multiple y navegación con teclado.",
+  "intent": "Encuesta/poll con opciones y resultados.",
+  "useCases": ["encuesta de opción única/múltiple", "quiz simple", "feedback con resultados"],
+
+  "techniques": [
+    { "name": "Estado controlado/no controlado", "explanation": "useControllableState (@radix-ui/react-use-controllable-state) maneja value/defaultValue/onValueChange." },
+    { "name": "Resultados con progreso", "explanation": "Con showResults + votes (Record<string,number>) muestra barras de progreso y porcentaje." },
+    { "name": "Variantes con CVA", "explanation": "optionVariants/indicatorVariants/progressVariants (class-variance-authority)." }
+  ],
+  "keyConcepts": ["useControllableState", "single/multiple selection", "results progress", "keyboard navigation", "compound components"],
+  "anatomy": [
+    { "part": "ChoicePoll.Root", "role": "estado del poll (value/multiple/showResults/votes/hasVoted)" },
+    { "part": "ChoicePoll.Option", "role": "opción seleccionable (value, disabled)" },
+    { "part": "Header/Title/Description/Options", "role": "estructura" },
+    { "part": "Label/Indicator/Progress/Percentage", "role": "resultados por opción" },
+    { "part": "Footer", "role": "totalVotes" },
+    { "part": "useChoicePoll", "role": "hook de contexto" }
+  ],
+  "implementationOutline": [
+    "ChoicePoll.Root maneja la selección con useControllableState (value/defaultValue/onValueChange, multiple).",
+    "Renderizar ChoicePoll.Option por cada opción (value, disabled).",
+    "Soportar navegación por teclado entre opciones.",
+    "Con showResults + votes, mostrar Indicator/Progress/Percentage y Footer (totalVotes).",
+    "Estilar variantes con cva (optionVariants/indicatorVariants/progressVariants)."
+  ],
+  "customizationPoints": [
+    { "name": "value / defaultValue / onValueChange", "type": "string | string[]", "description": "Selección controlada/no controlada" },
+    { "name": "multiple", "type": "boolean", "description": "Permite selección múltiple" },
+    { "name": "disabled", "type": "boolean", "description": "Deshabilita el poll" },
+    { "name": "showResults", "type": "boolean", "description": "Muestra resultados tras votar" },
+    { "name": "votes", "type": "Record<string, number>", "description": "Conteo de votos por opción" },
+    { "name": "hasVoted", "type": "boolean", "description": "Si el usuario ya votó" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Solo estado + CSS; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@radix-ui/react-use-controllable-state", "role": "state", "why": "Maneja value/votedFeatures controlado o no controlado." },
+    { "name": "lucide-react", "role": "utility", "why": "Íconos." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un ChoicePoll compound (Root/Option/Header/Title/Options/Indicator/Progress/Percentage/Footer) con selección single/multiple vía useControllableState (value/defaultValue/onValueChange), navegación por teclado, y resultados (showResults + votes Record<string,number>) con barras de progreso; variantes con cva." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un modo 'anónimo' que oculte conteos hasta votar." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de selección single/multiple con useControllableState." },
+    { "id": "convert", "intent": "convert", "text": "Convertí el estado controlado a useState propio sin Radix." }
+  ],
+  "artifacts": [
+    { "path": "source/choice-poll.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Choice Poll", "url": "https://www.cult-ui.com/docs/components/choice-poll" }
+  ],
+  "relations": {
+    "alternativeTo": ["cult-ui/poll/feature-poll"],
+    "relatedEntries": [
+      "cult-ui/poll/feature-voting",
+      "cult-ui/poll/vote-tally",
+      "cult-ui/poll/poll-widget"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/choice-poll",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/choice-poll.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

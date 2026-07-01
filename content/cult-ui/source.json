@@ -1,0 +1,9 @@
+{
+  "id": "cult-ui",
+  "name": "Cult UI",
+  "homepage": "https://www.cult-ui.com/",
+  "type": "component-library",
+  "attribution": "Cult UI",
+  "license": "MIT",
+  "notes": "Colección de componentes y secciones React con efectos visuales avanzados (shaders, animaciones, profundidad)."
+}

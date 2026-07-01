@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/text/text-gif",
+  "slug": "text-gif",
+  "title": "Text Gif",
+  "aliases": ["gif text", "gif-masked text"],
+  "kind": "component",
+  "category": "text",
+  "tags": ["text", "gif", "mask", "animated", "typography"],
+  "keywords": ["background-clip: text", "gif mask", "fallback color", "CVA variants"],
+
+  "summary": "Texto con un GIF como relleno (background-clip: text) creando un efecto de texto 'animado' por el gif; muestra un color de fallback durante la carga; variantes de tamaño, peso y fuente.",
+  "visualDescription": "Caracteres rellenados por un GIF de fondo (mask vía background-clip: text); antes de cargar el GIF se muestra fallbackColor.",
+  "intent": "Texto decorativo con relleno animado por un GIF.",
+  "useCases": ["títulos llamativos", "branding animado", "hero text decorativo"],
+
+  "techniques": [
+    { "name": "GIF-masked text", "explanation": "background-clip: text enmascara un GIF detrás del texto (text-transparent)." },
+    { "name": "Fallback de carga", "explanation": "fallbackColor se muestra hasta que el GIF carga (transitionDuration ms)." },
+    { "name": "Variantes con CVA", "explanation": "size / weight / font con class-variance-authority." }
+  ],
+  "keyConcepts": ["background-clip: text", "gif mask", "CVA variants", "fallback color"],
+  "anatomy": [
+    { "part": "texto enmascarado", "role": "caracteres con el GIF como relleno" }
+  ],
+  "implementationOutline": [
+    "Aplicar background-clip: text + text-transparent.",
+    "Colocar el GIF (gifUrl) como background detrás del texto.",
+    "Mostrar fallbackColor hasta que el GIF cargue (transitionDuration ms).",
+    "Exponer variantes size / weight / font."
+  ],
+  "customizationPoints": [
+    { "name": "gifUrl", "type": "string", "description": "URL del GIF de relleno" },
+    { "name": "text", "type": "string", "description": "Texto a mostrar" },
+    { "name": "size", "type": "enum", "description": "xxs … xxxl" },
+    { "name": "weight", "type": "enum", "description": "thin | base | semibold | bold | black" },
+    { "name": "font", "type": "enum", "description": "default | serif | mono" },
+    { "name": "fallbackColor", "type": "string", "description": "Color antes de cargar el GIF", "default": "black" },
+    { "name": "transitionDuration", "type": "number", "description": "Milisegundos de transición", "default": "300" }
+  ],
+  "variations": [],
+  "gotchas": ["El soporte de background-clip: text varía entre navegadores."],
+  "performanceNotes": "El GIF se carga como imagen de fondo; usar fallbackColor evita flash durante la carga.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un texto cuyo relleno sea un GIF usando background-clip: text + text-transparent, con un fallbackColor mientras carga y variantes de size/weight/font. Props: gifUrl, text, size, weight, font, fallbackColor, transitionDuration." },
+    { "id": "variant", "intent": "variant", "text": "Permití usar un video (mp4) en vez de un GIF como relleno." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo las clases CSS que hacen el background-clip: text con el GIF." },
+    { "id": "convert", "intent": "convert", "text": "Convertilo a componente framework-agnóstico (HTML + CSS puro)." }
+  ],
+  "artifacts": [
+    { "path": "source/text-gif.tsx", "role": "component", "language": "tsx", "description": "Código fuente real del componente (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Text Gif", "url": "https://www.cult-ui.com/docs/components/text-gif" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/text/text-animate",
+      "cult-ui/text/gradient-heading",
+      "cult-ui/text/typewriter"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/text-gif",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/text-gif.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

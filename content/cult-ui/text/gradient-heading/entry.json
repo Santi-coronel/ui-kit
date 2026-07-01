@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/text/gradient-heading",
+  "slug": "gradient-heading",
+  "title": "Gradient Heading",
+  "aliases": ["gradient text heading", "gradient title"],
+  "kind": "component",
+  "category": "text",
+  "tags": ["text", "heading", "gradient", "typography", "cva"],
+  "keywords": ["bg-clip-text", "text-transparent", "CVA variants", "radix slot", "asChild"],
+
+  "summary": "Heading con texto en gradiente (bg-clip-text + text-transparent), render polimórfico vía Radix Slot (asChild, default <h3>), con variantes de color, tamaño y peso gestionadas con CVA.",
+  "visualDescription": "Título con relleno de gradiente (gris neutro / pink / light / secondary), múltiples tamaños (xxs→xxxl) y pesos (thin→black).",
+  "intent": "Título con efecto de texto en gradiente.",
+  "useCases": ["títulos de sección", "hero headings", "encabezados destacados"],
+
+  "techniques": [
+    { "name": "Texto en gradiente", "explanation": "bg-clip-text + text-transparent sobre un fondo de gradiente." },
+    { "name": "Variantes con CVA", "explanation": "headingVariants (class-variance-authority) para variant/size/weight." },
+    { "name": "Polimorfismo con Slot", "explanation": "asChild vía @radix-ui/react-slot; por defecto renderiza <h3>." }
+  ],
+  "keyConcepts": ["bg-clip-text", "CVA variants", "radix slot", "asChild"],
+  "anatomy": [
+    { "part": "heading (h3 o asChild)", "role": "texto con relleno de gradiente" }
+  ],
+  "implementationOutline": [
+    "Definir headingVariants con CVA (variant / size / weight).",
+    "Aplicar bg-clip-text text-transparent sobre un gradiente.",
+    "Usar Slot para soportar asChild (default <h3>).",
+    "Exponer variant / size / weight / className."
+  ],
+  "customizationPoints": [
+    { "name": "variant", "type": "enum", "description": "default | pink | light | secondary", "default": "default" },
+    { "name": "size", "type": "enum", "description": "default | xxs | xs | sm | md | lg | xl | xll | xxl | xxxl" },
+    { "name": "weight", "type": "enum", "description": "default | thin | base | semi | bold | black" },
+    { "name": "asChild", "type": "boolean", "description": "Render polimórfico vía Slot", "default": "false" }
+  ],
+  "variations": [
+    { "name": "gradient variants", "description": "default, pink, light, secondary" }
+  ],
+  "gotchas": [],
+  "performanceNotes": "Solo CSS (gradiente + clip); sin costo de runtime relevante.",
+  "difficulty": "beginner",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@radix-ui/react-slot", "role": "utility", "why": "Habilita asChild (render polimórfico)." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un heading con texto en gradiente (bg-clip-text + text-transparent), variantes de color/tamaño/peso con class-variance-authority, y soporte asChild (Radix Slot, default <h3>)." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una variante de gradiente 'ocean' (azul a cian)." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el objeto headingVariants (CVA) con variant/size/weight." },
+    { "id": "convert", "intent": "convert", "text": "Usalo como <h1> mediante asChild." }
+  ],
+  "artifacts": [
+    { "path": "source/gradient-heading.tsx", "role": "component", "language": "tsx", "description": "Código fuente real del componente (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Gradient Heading", "url": "https://www.cult-ui.com/docs/components/gradient-heading" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/text/text-animate",
+      "cult-ui/text/typewriter",
+      "cult-ui/text/text-gif"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/gradient-heading",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/gradient-heading.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

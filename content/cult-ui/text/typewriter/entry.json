@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/text/typewriter",
+  "slug": "typewriter",
+  "title": "Typewriter",
+  "aliases": ["typewriter effect", "typing animation"],
+  "kind": "animation",
+  "category": "text",
+  "tags": ["text", "typewriter", "typing", "animation", "motion", "cursor"],
+  "keywords": ["useMotionValue", "useTransform", "animate tween", "blinking cursor", "text cycling"],
+
+  "summary": "Efecto typewriter: anima texto que se escribe, cicla por varios strings y muestra un cursor parpadeante; usa motion/react (useMotionValue, useTransform, animate).",
+  "visualDescription": "Texto que se 'tipea' carácter a carácter, alternando entre múltiples frases, con una línea-cursor inline que parpadea.",
+  "intent": "Mostrar texto con efecto de máquina de escribir.",
+  "useCases": ["hero con texto dinámico", "subtítulos rotativos", "demos / landings"],
+
+  "techniques": [
+    { "name": "Typewriter con motion", "explanation": "useMotionValue/useTransform + animate (tween) para revelar caracteres progresivamente." },
+    { "name": "Ciclo de strings", "explanation": "RepeatedTextAnimation cicla por un array de textos." },
+    { "name": "Cursor parpadeante", "explanation": "BlinkingCursor: variants de motion con keyframes de opacity en loop infinito." }
+  ],
+  "keyConcepts": ["useMotionValue", "useTransform", "animate tween", "blinking cursor"],
+  "anatomy": [
+    { "part": "texto animado principal", "role": "anima baseText" },
+    { "part": "RepeatedTextAnimation", "role": "cicla texts[]" },
+    { "part": "BlinkingCursor", "role": "línea vertical inline que parpadea" }
+  ],
+  "implementationOutline": [
+    "Animar la longitud visible del texto con useMotionValue + animate (tween).",
+    "Derivar el substring visible con useTransform.",
+    "Ciclar por texts[] (RepeatedTextAnimation).",
+    "Renderizar BlinkingCursor con keyframes de opacity en loop infinito."
+  ],
+  "customizationPoints": [
+    { "name": "texts", "type": "string[]", "description": "Frases que cicla" },
+    { "name": "baseText", "type": "string", "description": "Texto inicial a animar", "default": "''" },
+    { "name": "delay", "type": "number", "description": "Delay inicial de la animación" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Animación con motion (tween); el cursor parpadea vía keyframes en loop.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "useMotionValue/useTransform/animate y el cursor parpadeante." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un efecto typewriter con motion/react: animá el texto escribiéndose con useMotionValue + animate, ciclá por un array texts[], y mostrá un cursor inline que parpadea (opacity keyframes en loop). Props: texts, baseText, delay." },
+    { "id": "variant", "intent": "variant", "text": "Hacé que borre el texto (backspace) antes de pasar al siguiente string." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el BlinkingCursor con sus keyframes de opacity." },
+    { "id": "convert", "intent": "convert", "text": "Reescribí el efecto con CSS steps() en vez de motion." }
+  ],
+  "artifacts": [
+    { "path": "source/typewriter.tsx", "role": "component", "language": "tsx", "description": "Código fuente real del componente (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Typewriter", "url": "https://www.cult-ui.com/docs/components/typewriter" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/text/text-animate",
+      "cult-ui/text/gradient-heading",
+      "cult-ui/text/text-gif"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/typewriter",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/typewriter.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

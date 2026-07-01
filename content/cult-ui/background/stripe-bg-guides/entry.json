@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/background/stripe-bg-guides",
+  "slug": "stripe-bg-guides",
+  "title": "Stripe Background Guides",
+  "aliases": ["stripe guides", "animated background guides"],
+  "kind": "component",
+  "category": "background",
+  "tags": ["background", "guides", "stripe", "animated", "motion", "pattern"],
+  "keywords": ["StripeBgGuides", "background guides", "animated patterns", "AnimatePresence", "motion"],
+
+  "summary": "Guías de fondo al estilo Stripe con patrones y efectos animados (registry: 'Stripe-style background guides component with animated patterns and effects').",
+  "visualDescription": "Líneas/guías verticales (estilo Stripe) sobre el fondo, con patrones y efectos animados mediante Motion.",
+  "intent": "Agregar guías de fondo animadas tipo Stripe a una sección.",
+  "useCases": ["fondo de hero/landing", "estructura visual con guías", "decoración animada de sección"],
+
+  "techniques": [
+    { "name": "Guías animadas", "explanation": "Renderiza guías de fondo con patrones/efectos animados usando motion y AnimatePresence (motion/react)." }
+  ],
+  "keyConcepts": ["background guides", "animated patterns", "motion", "AnimatePresence"],
+  "anatomy": [
+    { "part": "StripeBgGuides", "role": "componente que dibuja y anima las guías de fondo" }
+  ],
+  "implementationOutline": [
+    "Renderizar un set de guías verticales sobre el fondo.",
+    "Animar patrones/efectos con motion (AnimatePresence para entrada/salida).",
+    "Posicionar las guías de forma absoluta detrás del contenido."
+  ],
+  "customizationPoints": [
+    { "name": "(props del source)", "type": "según el source", "description": "Cantidad/estilo de guías y efectos; props exactas definidas en el source." }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Animación con Motion; costo bajo-moderado.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "AnimatePresence/motion para los patrones/efectos animados de las guías." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un StripeBgGuides que dibuje guías de fondo verticales estilo Stripe con patrones/efectos animados usando motion y AnimatePresence (motion/react), posicionadas detrás del contenido." },
+    { "id": "variant", "intent": "variant", "text": "Hacé las guías reactivas al cursor (parallax sutil)." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el layout de guías (sin animación)." },
+    { "id": "convert", "intent": "convert", "text": "Reescribí la animación con CSS keyframes sin motion." }
+  ],
+  "artifacts": [
+    { "path": "source/stripe-bg-guides.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Stripe Background Guides", "url": "https://www.cult-ui.com/docs/components/stripe-bg-guides" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/background/texture-overlay"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/stripe-bg-guides",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/stripe-bg-guides.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

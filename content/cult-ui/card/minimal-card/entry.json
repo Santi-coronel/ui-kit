@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/card/minimal-card",
+  "slug": "minimal-card",
+  "title": "Minimal Card",
+  "aliases": ["clean card", "simple card"],
+  "kind": "component",
+  "category": "card",
+  "tags": ["card", "minimal", "shadow", "image", "compound"],
+  "keywords": ["layered shadows", "hover", "theme-aware", "next image", "compound components"],
+
+  "summary": "Card limpia y minimal con sombras sutiles en capas y estados de hover, expuesta como subcomponentes (Card, Image, Title, Description, Content, Footer); la imagen (190px) usa overlays de sombra anidados.",
+  "visualDescription": "Tarjeta sobria con esquinas redondeadas, fondo theme-aware (light/dark) y sombras en capas; la zona de imagen tiene 190px de alto con overlays de sombra.",
+  "intent": "Card de contenido minimal con imagen, título y descripción.",
+  "useCases": ["tarjeta de blog/artículo", "card de producto simple", "grilla de contenido"],
+
+  "techniques": [
+    { "name": "Sombras en capas", "explanation": "Definiciones de sombra superpuestas para profundidad sutil." },
+    { "name": "Theme-aware", "explanation": "Fondos y estados que se adaptan a light/dark." },
+    { "name": "Imagen con overlays", "explanation": "MinimalCardImage (190px) con overlays de sombra anidados (Next.js Image)." }
+  ],
+  "keyConcepts": ["layered shadows", "theme-aware card", "compound components"],
+  "anatomy": [
+    { "part": "MinimalCard", "role": "contenedor raíz theme-aware con hover" },
+    { "part": "MinimalCardImage", "role": "wrapper de imagen (190px) con overlays de sombra (src/alt)" },
+    { "part": "MinimalCardTitle", "role": "h3 semibold" },
+    { "part": "MinimalCardDescription", "role": "párrafo en gris neutro" },
+    { "part": "MinimalCardContent", "role": "contenedor con padding" },
+    { "part": "MinimalCardFooter", "role": "footer flex" }
+  ],
+  "implementationOutline": [
+    "Definir MinimalCard raíz con fondo theme-aware, esquinas redondeadas, sombras en capas y estados de hover.",
+    "Crear MinimalCardImage (190px) con Next.js Image y overlays de sombra anidados (props src, alt).",
+    "Exponer Title (h3), Description (p), Content (padding) y Footer (flex).",
+    "Permitir override por className (cn)."
+  ],
+  "customizationPoints": [
+    { "name": "src", "type": "string", "description": "Fuente de la imagen (MinimalCardImage)" },
+    { "name": "alt", "type": "string", "description": "Texto alternativo de la imagen" },
+    { "name": "className", "type": "string", "description": "Override de estilos por subcomponente" }
+  ],
+  "variations": [],
+  "gotchas": ["La imagen usa Next.js Image: requiere un proyecto Next o adaptar a <img>."],
+  "performanceNotes": "Principalmente CSS (sombras); imagen optimizada por Next Image.",
+  "difficulty": "beginner",
+
+  "framework": ["react", "next"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "next", "role": "core", "why": "Usa next/image para MinimalCardImage." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá una card minimal y limpia con sombras en capas y hover, theme-aware, como compound components: Card, Image (190px con Next Image, props src/alt), Title (h3), Description, Content, Footer." },
+    { "id": "variant", "intent": "variant", "text": "Hacé una variante sin imagen, solo título + descripción + footer." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá next/image por un <img> estándar para usarla fuera de Next." },
+    { "id": "remix", "intent": "remix", "text": "Combiná MinimalCardImage dentro de una TextureCard." }
+  ],
+  "artifacts": [
+    { "path": "source/minimal-card.tsx", "role": "component", "language": "tsx", "description": "Componente de la card (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Minimal Card", "url": "https://www.cult-ui.com/docs/components/minimal-card" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/card/texture-card",
+      "cult-ui/card/shift-card",
+      "cult-ui/card/cutout-card"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/minimal-card",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-28",
+    "upstreamRef": "registry r/minimal-card.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

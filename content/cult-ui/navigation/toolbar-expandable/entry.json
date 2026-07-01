@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/navigation/toolbar-expandable",
+  "slug": "toolbar-expandable",
+  "title": "Toolbar Expandable",
+  "aliases": ["expandable toolbar", "step toolbar"],
+  "kind": "component",
+  "category": "navigation",
+  "tags": ["navigation", "toolbar", "expandable", "steps", "scroll-area", "motion"],
+  "keywords": ["step-based navigation", "scroll-area", "expandable toolbar", "DynamicStep", "badge"],
+
+  "summary": "Toolbar expandible con navegación por pasos, animaciones suaves y scroll mejorado (registry: 'Expandable toolbar component with step-based navigation, smooth animations, and enhanced scrolling').",
+  "visualDescription": "Una toolbar compacta que se expande para mostrar el contenido de un 'step' activo; navega entre steps con animación y usa un scroll-area (Radix) para el contenido; muestra un badge opcional.",
+  "intent": "Toolbar que expande pasos navegables con scroll suave.",
+  "useCases": ["toolbar de acciones por pasos", "panel de comandos expandible", "navegación contextual"],
+
+  "techniques": [
+    { "name": "Navegación por steps", "explanation": "steps (DynamicStep[]) + activeStep/onActiveStepChange controlan el paso activo." },
+    { "name": "Expansión controlable", "explanation": "expanded/onExpandedChange controlan si la toolbar está expandida." },
+    { "name": "Scroll-area Radix", "explanation": "Usa @radix-ui/react-scroll-area para el contenido scrolleable." }
+  ],
+  "keyConcepts": ["step-based navigation", "scroll-area", "controllable expand"],
+  "anatomy": [
+    { "part": "ToolbarExpandable (default export)", "role": "toolbar que expande el step activo" }
+  ],
+  "implementationOutline": [
+    "Recibir steps (DynamicStep[]) y un badgeText opcional.",
+    "Controlar expanded/onExpandedChange y activeStep/onActiveStepChange.",
+    "Animar la expansión y la transición entre steps con motion.",
+    "Renderizar el contenido del step en un scroll-area de Radix.",
+    "Mostrar un badge (shadcn) con badgeText."
+  ],
+  "customizationPoints": [
+    { "name": "steps", "type": "DynamicStep[]", "description": "Pasos navegables (requerido)" },
+    { "name": "badgeText", "type": "string", "description": "Texto del badge" },
+    { "name": "expanded", "type": "boolean", "description": "Estado de expansión (controlado)" },
+    { "name": "onExpandedChange", "type": "(expanded: boolean) => void", "description": "Callback de expansión" },
+    { "name": "activeStep", "type": "string | null", "description": "Step activo (controlado)" },
+    { "name": "onActiveStepChange", "type": "(stepId: string | null) => void", "description": "Callback de step activo" }
+  ],
+  "variations": [],
+  "gotchas": ["Requiere el componente shadcn 'badge' (registryDependency)."],
+  "performanceNotes": "motion + scroll-area; costo bajo-moderado.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Anima la expansión y la transición entre steps." },
+    { "name": "@radix-ui/react-scroll-area", "role": "utility", "why": "Scroll-area para el contenido del step." }
+  ],
+  "externalDependencies": [
+    { "type": "registry", "source": "shadcn", "name": "badge" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un ToolbarExpandable: una toolbar compacta que se expande mostrando el contenido de un step activo; props steps (DynamicStep[]), badgeText, expanded/onExpandedChange, activeStep/onActiveStepChange; animá con motion y usá @radix-ui/react-scroll-area + un badge de shadcn." },
+    { "id": "variant", "intent": "variant", "text": "Agregá navegación con teclado (flechas) entre steps." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de navegación por steps (activeStep + transición)." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá el scroll-area de Radix por overflow nativo." }
+  ],
+  "artifacts": [
+    { "path": "source/toolbar-expandable.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Toolbar Expandable", "url": "https://www.cult-ui.com/docs/components/toolbar-expandable" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/navigation/direction-aware-tabs",
+      "cult-ui/navigation/dynamic-island",
+      "cult-ui/navigation/dock"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/toolbar-expandable",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/toolbar-expandable.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

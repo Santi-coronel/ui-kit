@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ui-kb.local/schema/entry.schema.json",
+  "title": "Knowledge Entry",
+  "description": "Single source of truth for one UI knowledge pattern in ui-kb. Knowledge-First: optimized for AI retrieval, understanding and recreation. Source code is only evidence, never the source of truth. Contains NO distribution concepts (no installation, entryPoint, build, registry, package exports, version pinning). 'additionalProperties: false' enforces this mechanically. Reusable enums live in enums.json and are referenced via $ref.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "slug",
+    "title",
+    "kind",
+    "category",
+    "summary",
+    "provenance"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Schema version for migrations."
+    },
+
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Stable canonical id. MUST mirror the on-disk path: <source>/<category>/<slug>. Cross-field equality with path and provenance.source is enforced by the validator."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Kebab-case identifier, last segment of id."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-facing name (e.g. 'Hero Dithering'). Enables exact lexical match."
+    },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Alternative names / how people refer to it. Improves lexical recall."
+    },
+    "kind": {
+      "$ref": "enums.json#/$defs/kinds",
+      "description": "Hard facet for filtering retrieval."
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Kebab-case category (e.g. 'hero'). Middle segment of id/path."
+    },
+    "subcategory": { "type": "string" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Thematic/technical tags. Powers hybrid (semantic + filter) search and search_by_tag()."
+    },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Extra technical search terms (embedded)."
+    },
+
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "1-2 sentence natural-language essence. PRIMARY embedding vector."
+    },
+    "visualDescription": {
+      "type": "string",
+      "description": "What it looks like. Enables visual queries summary cannot cover. Embedded."
+    },
+    "intent": {
+      "type": "string",
+      "description": "What it is for. Matches intent-based queries. Embedded."
+    },
+    "useCases": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Concrete usage scenarios. Embedded."
+    },
+
+    "techniques": {
+      "type": "array",
+      "description": "Named techniques + short explanation. The mechanism. Embedded.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "explanation": { "type": "string" }
+        }
+      }
+    },
+    "keyConcepts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Canonical concepts (e.g. 'ordered dithering'). Links patterns sharing a technique. Embedded."
+    },
+    "anatomy": {
+      "type": "array",
+      "description": "Structural parts of the pattern and their role. Enables part-by-part recreation.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["part"],
+        "properties": {
+          "part": { "type": "string" },
+          "role": { "type": "string" }
+        }
+      }
+    },
+    "implementationOutline": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Ordered steps to recreate WITHOUT the source artifacts. Core of offline recreation. Embedded."
+    },
+    "customizationPoints": {
+      "type": "array",
+      "description": "The knobs (uniforms/props/CSS vars) to vary the pattern. Answers 'make a dark variant'. Embedded.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "description": { "type": "string" },
+          "default": { "type": "string" }
+        }
+      }
+    },
+    "variations": {
+      "type": "array",
+      "description": "Known variants, already reasoned. Speeds transformations.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+
+    "gotchas": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Common mistakes / constraints. Prevents reproducing bugs."
+    },
+    "performanceNotes": { "type": "string" },
+    "accessibility": { "type": "string" },
+    "difficulty": {
+      "$ref": "enums.json#/$defs/difficulty",
+      "description": "Estimated complexity. Helps the AI calibrate recreation effort."
+    },
+
+    "framework": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Origin framework(s) (react, next, vue, vanilla...). Needed to convert/port. Filterable."
+    },
+    "languages": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Languages present (tsx, glsl, css...)."
+    },
+    "stylingStack": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Styling/animation stack (tailwind, framer-motion, gsap...)."
+    },
+    "dependencies": {
+      "type": "array",
+      "description": "Dependencies AS KNOWLEDGE (what, its role, why) - NOT install commands or version pins. Powers search_by_dependency().",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "role": { "$ref": "enums.json#/$defs/dependencyRoles" },
+          "why": { "type": "string" },
+          "versionNote": {
+            "type": "string",
+            "description": "Natural-language version note (e.g. 'needs three >= r150'). NOT a pin."
+          }
+        }
+      }
+    },
+    "externalDependencies": {
+      "type": "array",
+      "description": "Non-npm dependencies AS KNOWLEDGE (e.g. another component from a registry, or an internal/workspace module). Generic, not coupled to shadcn. npm deps live in 'dependencies'.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "name"],
+        "properties": {
+          "type": { "$ref": "enums.json#/$defs/externalDependencyTypes" },
+          "source": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "why": { "type": "string" }
+        }
+      }
+    },
+
+    "prompts": {
+      "type": "array",
+      "description": "Reusable, typed prompts. Map 1:1 to user query intents. Embedded.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "intent", "text"],
+        "properties": {
+          "id": { "type": "string" },
+          "intent": { "$ref": "enums.json#/$defs/promptIntents" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Evidence / extractable files (live under source/ or examples/). role + language enable extract(). Code is evidence, not source of truth.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "role"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path relative to the entry directory (e.g. 'source/HeroDithering.tsx')."
+          },
+          "role": { "$ref": "enums.json#/$defs/artifactRoles" },
+          "language": { "type": ["string", "null"] },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "relations": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Knowledge graph edges. Enable related_entries() and remixing/combining patterns. Values are entry ids.",
+      "properties": {
+        "relatedEntries": { "type": "array", "items": { "type": "string" } },
+        "composesWith": { "type": "array", "items": { "type": "string" } },
+        "alternativeTo": { "type": "array", "items": { "type": "string" } },
+        "basedOn": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "references": {
+      "type": "array",
+      "description": "External links to deepen understanding of the technique.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url"],
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Source attribution and freshness. MANDATORY. Attributions must never be removed.",
+      "required": ["source", "sourceUrl", "license", "attribution", "capturedAt"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Source id (e.g. 'cult-ui'). MUST equal the first segment of id. Powers list_sources()."
+        },
+        "sourceUrl": { "type": "string", "format": "uri" },
+        "license": { "type": "string" },
+        "attribution": { "type": "string" },
+        "capturedAt": { "type": "string", "format": "date" },
+        "upstreamRef": {
+          "type": "string",
+          "description": "Upstream version/commit/date snapshot for freshness."
+        }
+      }
+    },
+
+    "confidence": {
+      "$ref": "enums.json#/$defs/confidence",
+      "description": "Trust signal used for retrieval ranking. NOT a release gate."
+    },
+    "contentHash": {
+      "type": "string",
+      "description": "Hash of the canonical embedding-input (normalized NL fields), used for embedding freshness. NOT a hash of the whole file."
+    },
+    "ingestedBy": {
+      "type": "string",
+      "description": "Who/what created the entry (e.g. 'human', 'agent:claude-code')."
+    },
+    "lastVerified": { "type": "string", "format": "date" }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/input/popover-form",
+  "slug": "popover-form",
+  "title": "Popover Form",
+  "aliases": ["form popover", "inline form popover"],
+  "kind": "component",
+  "category": "input",
+  "tags": ["input", "form", "popover", "success-state", "animated", "motion", "compound"],
+  "keywords": ["PopoverForm", "showSuccess", "successChild", "openChild", "AnimatePresence", "form popover"],
+
+  "summary": "Popover de formulario con estados de éxito y transiciones animadas (registry: 'Form popover component with success states and animated transitions').",
+  "visualDescription": "Un botón que abre un popover con un formulario; al enviar, transiciona a un estado de éxito animado. Incluye piezas decorativas (cut-out) e íconos.",
+  "intent": "Mostrar un formulario compacto en un popover con feedback de éxito.",
+  "useCases": ["feedback rápido", "suscripción/alta inline", "mini-form contextual"],
+
+  "techniques": [
+    { "name": "Estado de éxito animado", "explanation": "showSuccess alterna entre el formulario (openChild) y el éxito (successChild/PopoverFormSuccess) con AnimatePresence." },
+    { "name": "Compound", "explanation": "PopoverForm + PopoverFormButton + PopoverFormSuccess + PopoverFormSeparator + íconos cut-out." }
+  ],
+  "keyConcepts": ["popover", "success state", "animated transition", "compound components"],
+  "anatomy": [
+    { "part": "PopoverForm", "role": "contenedor del popover (open/setOpen, title, showSuccess)" },
+    { "part": "PopoverFormButton", "role": "botón de submit" },
+    { "part": "PopoverFormSuccess", "role": "vista de éxito por defecto" },
+    { "part": "PopoverFormSeparator / PopoverFormCutOutLeftIcon / PopoverFormCutOutRightIcon", "role": "piezas decorativas" }
+  ],
+  "implementationOutline": [
+    "Controlar open/setOpen y title.",
+    "Renderizar openChild (formulario) cuando no hay éxito.",
+    "Cuando showSuccess, transicionar a successChild (o PopoverFormSuccess) con AnimatePresence.",
+    "Componer botón, separador e íconos cut-out; width/height/showCloseButton opcionales."
+  ],
+  "customizationPoints": [
+    { "name": "open / setOpen", "type": "boolean / setter", "description": "Estado controlado del popover" },
+    { "name": "title", "type": "string", "description": "Título del formulario" },
+    { "name": "showSuccess", "type": "boolean", "description": "Muestra el estado de éxito" },
+    { "name": "openChild", "type": "ReactNode", "description": "Contenido del formulario" },
+    { "name": "successChild", "type": "ReactNode", "description": "Contenido del estado de éxito (o PopoverFormSuccess por defecto)" },
+    { "name": "width / height", "type": "string", "description": "Dimensiones del popover" },
+    { "name": "showCloseButton", "type": "boolean", "description": "Muestra el botón de cerrar" }
+  ],
+  "variations": [],
+  "gotchas": ["El estado de éxito lo controla el consumidor vía showSuccess (no lo infiere el submit)."],
+  "performanceNotes": "Transición con Motion/AnimatePresence; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "AnimatePresence para la transición formulario→éxito." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un PopoverForm compound (open/setOpen, title, showSuccess, openChild, successChild, width/height, showCloseButton) que muestre un formulario y transicione a un estado de éxito con AnimatePresence; incluí PopoverFormButton, PopoverFormSuccess, PopoverFormSeparator e íconos cut-out." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un estado de error además del de éxito." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la transición openChild→successChild con AnimatePresence." },
+    { "id": "convert", "intent": "convert", "text": "Convertilo en un dialog modal en vez de popover." }
+  ],
+  "artifacts": [
+    { "path": "source/popover-form.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Popover Form", "url": "https://www.cult-ui.com/docs/components/popover-form" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/input/color-picker"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/popover-form",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/popover-form.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

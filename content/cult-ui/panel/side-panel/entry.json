@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/panel/side-panel",
+  "slug": "side-panel",
+  "title": "Side Panel",
+  "aliases": ["sliding side panel", "resizable side panel"],
+  "kind": "component",
+  "category": "panel",
+  "tags": ["panel", "side", "sliding", "resizable", "motion"],
+  "keywords": ["sliding panel", "useMeasure", "AnimatePresence popLayout", "MotionConfig", "forwardRef"],
+
+  "summary": "Panel lateral deslizable con posicionamiento configurable y animaciones (registry: 'Sliding side panel component with customizable positioning and animations').",
+  "visualDescription": "Un panel que se desliza desde un lado; su altura/tamaño se mide dinámicamente (useMeasure) y las transiciones usan AnimatePresence (popLayout) + MotionConfig. Soporta un botón de toggle y un video opcional.",
+  "intent": "Panel lateral expandible/colapsable con contenido y toggle.",
+  "useCases": ["panel de detalle lateral", "drawer lateral", "panel de ayuda/preview"],
+
+  "techniques": [
+    { "name": "Slide + medición dinámica", "explanation": "AnimatePresence (popLayout) + MotionConfig animan el panel; useMeasure (react-use-measure) mide el tamaño para animar." },
+    { "name": "Toggle controlado", "explanation": "panelOpen + handlePanelOpen controlan apertura; renderButton permite un trigger custom." }
+  ],
+  "keyConcepts": ["sliding panel", "useMeasure", "AnimatePresence popLayout", "forwardRef"],
+  "anatomy": [
+    { "part": "SidePanel", "role": "contenedor (forwardRef) que desliza y mide el contenido" }
+  ],
+  "implementationOutline": [
+    "Controlar la apertura con panelOpen / handlePanelOpen.",
+    "Medir el contenido con useMeasure (react-use-measure).",
+    "Animar el slide con AnimatePresence (mode popLayout) + MotionConfig.",
+    "Permitir renderButton (trigger custom) y un videoUrl opcional."
+  ],
+  "customizationPoints": [
+    { "name": "panelOpen", "type": "boolean", "description": "Estado de apertura (controlado)" },
+    { "name": "handlePanelOpen", "type": "() => void", "description": "Toggle de apertura" },
+    { "name": "renderButton", "type": "(handleToggle) => ReactNode", "description": "Trigger custom" },
+    { "name": "videoUrl", "type": "string", "description": "Video opcional dentro del panel" },
+    { "name": "className", "type": "string", "description": "Clases del panel" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Animación de layout con measure; costo moderado.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un SidePanel (forwardRef) deslizable controlado por panelOpen/handlePanelOpen, que mida su contenido con useMeasure (react-use-measure) y anime el slide con AnimatePresence (popLayout) + MotionConfig; soportá renderButton y videoUrl." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una prop 'side' (left/right) para elegir el lado." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de medición con useMeasure y la animación de slide." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá react-use-measure por ResizeObserver nativo." }
+  ],
+  "artifacts": [
+    { "path": "source/side-panel.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Side Panel", "url": "https://www.cult-ui.com/docs/components/side-panel" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/panel/popover",
+      "cult-ui/panel/floating-panel",
+      "cult-ui/panel/family-drawer"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/side-panel",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/side-panel.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

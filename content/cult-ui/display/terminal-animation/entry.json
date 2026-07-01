@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/display/terminal-animation",
+  "slug": "terminal-animation",
+  "title": "Terminal Animation",
+  "aliases": ["animated terminal", "terminal playback"],
+  "kind": "component",
+  "category": "display",
+  "tags": ["display", "terminal", "animation", "typed", "tabs", "compound"],
+  "keywords": ["TerminalAnimation", "TerminalLine", "TabContent", "typed command playback", "tabbed scenarios", "useTerminalAnimation"],
+
+  "summary": "Primitivas composables de animación de terminal con reproducción de comandos tipeados, escenarios en pestañas y renderizado de salida configurable (registry: 'Composable terminal animation primitives with typed command playback, tabbed scenarios, and customizable output rendering').",
+  "visualDescription": "Una ventana de terminal que 'tipea' comandos y muestra su salida línea por línea, con cursor parpadeante, barra de comando, prompt final y pestañas para distintos escenarios.",
+  "intent": "Mostrar una demo animada de terminal con comandos tipeados y escenarios en tabs.",
+  "useCases": ["demo de CLI en una landing", "tutorial animado de comandos", "hero técnico"],
+
+  "techniques": [
+    { "name": "Compound + Slot", "explanation": "Primitivas TerminalAnimationRoot/Window/Content/CommandBar/Output/OutputLine/TrailingPrompt/BlinkingCursor/TabList/TabTrigger; usa @radix-ui/react-slot (asChild) y useTerminalAnimation." },
+    { "name": "Playback tipeado", "explanation": "TerminalLine[] por TabContent; los comandos se reproducen tipeados con cursor parpadeante." },
+    { "name": "Escenarios en tabs", "explanation": "defaultTerminalTabs: TabContent[]; TabList/TabTrigger alternan escenarios; estado con @radix-ui/react-use-controllable-state." }
+  ],
+  "keyConcepts": ["typed playback", "tabbed scenarios", "compound primitives", "asChild (Slot)"],
+  "anatomy": [
+    { "part": "TerminalAnimationRoot", "role": "root que provee el contexto (useTerminalAnimation)" },
+    { "part": "TerminalAnimationWindow / Container / BackgroundGradient", "role": "marco visual de la terminal" },
+    { "part": "TerminalAnimationContent / CommandBar / Output / OutputLine / TrailingPrompt / BlinkingCursor", "role": "área de comandos y salida" },
+    { "part": "TerminalAnimationTabList / TabTrigger", "role": "pestañas de escenarios" }
+  ],
+  "implementationOutline": [
+    "Definir TerminalLine y TabContent; defaultTerminalTabs como escenarios.",
+    "TerminalAnimationRoot maneja el estado (tab actual, playback) con useControllableState y provee useTerminalAnimation.",
+    "Componer Window/Content/CommandBar/Output/OutputLine con cursor parpadeante y prompt final.",
+    "TabList/TabTrigger alternan escenarios; Slot permite asChild."
+  ],
+  "customizationPoints": [
+    { "name": "tabs / TabContent", "type": "TabContent[]", "description": "Escenarios (defaultTerminalTabs por defecto)" },
+    { "name": "TerminalLine", "type": "modelo", "description": "Cada línea de comando/salida" },
+    { "name": "(compound)", "type": "componentes", "description": "Se compone con Window/Content/CommandBar/Output/TabList/TabTrigger" }
+  ],
+  "variations": [],
+  "gotchas": ["Es un sistema de primitivas composables; varios subcomponentes aceptan asChild vía Slot."],
+  "performanceNotes": "Playback tipeado con timers; costo bajo-moderado.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@radix-ui/react-slot", "role": "utility", "why": "Composición asChild (Slot) en las primitivas." },
+    { "name": "@radix-ui/react-use-controllable-state", "role": "state", "why": "Estado controlado/no controlado del tab/playback." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá primitivas de Terminal Animation composables: TerminalAnimationRoot (contexto useTerminalAnimation, estado con @radix-ui/react-use-controllable-state), Window/Content/CommandBar/Output/OutputLine/TrailingPrompt/BlinkingCursor y TabList/TabTrigger; TerminalLine[] por TabContent (defaultTerminalTabs) con playback tipeado. Soportá asChild con @radix-ui/react-slot." },
+    { "id": "variant", "intent": "variant", "text": "Agregá velocidad de tipeo configurable y pausa/re-play." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el playback tipeado con cursor parpadeante." },
+    { "id": "convert", "intent": "convert", "text": "Convertí las tabs en auto-play secuencial de escenarios." }
+  ],
+  "artifacts": [
+    { "path": "source/terminal-animation.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Terminal Animation", "url": "https://www.cult-ui.com/docs/components/terminal-animation" }
+  ],
+  "relations": {},
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/terminal-animation",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/terminal-animation.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

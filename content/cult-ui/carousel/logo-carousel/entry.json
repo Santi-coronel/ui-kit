@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/carousel/logo-carousel",
+  "slug": "logo-carousel",
+  "title": "Logo Carousel",
+  "aliases": ["animated logo carousel", "logo wall"],
+  "kind": "component",
+  "category": "carousel",
+  "tags": ["carousel", "logo", "animated", "columns", "motion"],
+  "keywords": ["logo carousel", "staggered animation", "columns", "AnimatePresence", "time-based cycling"],
+
+  "summary": "Carousel de logos animado con animaciones escalonadas y columnas configurables (registry: 'Animated logo carousel with staggered animations and customizable columns').",
+  "visualDescription": "Columnas de logos que ciclan con animaciones escalonadas (staggered) basadas en el tiempo, intercambiando logos con AnimatePresence (motion).",
+  "intent": "Mostrar una pared de logos que rota/anima en columnas.",
+  "useCases": ["sección 'trusted by'", "logos de clientes/partners", "marquee de logos"],
+
+  "techniques": [
+    { "name": "Animación escalonada por columnas", "explanation": "Cada LogoColumn cicla sus logos en función de currentTime con un stagger por índice." },
+    { "name": "Swap con AnimatePresence", "explanation": "AnimatePresence + motion intercambian el logo visible con transición." }
+  ],
+  "keyConcepts": ["staggered animation", "columns", "AnimatePresence", "time-based cycling"],
+  "anatomy": [
+    { "part": "LogoCarousel", "role": "componente raíz que organiza las columnas" },
+    { "part": "LogoColumn", "role": "columna que cicla sus logos (props: logos, index, currentTime)" }
+  ],
+  "implementationOutline": [
+    "Dividir los logos en columnas.",
+    "Mantener un currentTime que avanza con el tiempo.",
+    "Cada LogoColumn elige el logo visible según index + currentTime (stagger).",
+    "Intercambiar el logo con AnimatePresence + motion."
+  ],
+  "customizationPoints": [
+    { "name": "logos", "type": "Logo[]", "description": "Conjunto de logos a mostrar" },
+    { "name": "columns", "type": "number", "description": "Cantidad de columnas (configurable; ver source)" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Animación basada en tiempo con motion; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "AnimatePresence/motion para el swap escalonado de logos." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un LogoCarousel animado: dividí los logos en columnas; cada LogoColumn (props logos/index/currentTime) cicla su logo visible con un stagger basado en el tiempo, intercambiando con AnimatePresence + motion." },
+    { "id": "variant", "intent": "variant", "text": "Hacé que las columnas se desplacen verticalmente en loop (marquee)." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo LogoColumn con su lógica de stagger por currentTime." },
+    { "id": "convert", "intent": "convert", "text": "Reescribí el ciclado con CSS animations en vez de motion." }
+  ],
+  "artifacts": [
+    { "path": "source/logo-carousel.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Logo Carousel", "url": "https://www.cult-ui.com/docs/components/logo-carousel" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/carousel/three-d-carousel",
+      "cult-ui/carousel/loading-carousel",
+      "cult-ui/carousel/feature-carousel"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/logo-carousel",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/logo-carousel.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

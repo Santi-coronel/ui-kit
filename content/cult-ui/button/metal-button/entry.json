@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/button/metal-button",
+  "slug": "metal-button",
+  "title": "Metal Button",
+  "aliases": ["liquid metal button", "metalfx button"],
+  "kind": "component",
+  "category": "button",
+  "tags": ["button", "metal", "shader", "ring", "animated"],
+  "keywords": ["metal-fx", "MetalFx", "liquid metal ring", "shadcn button wrapper", "shader ring"],
+
+  "summary": "Botón de shadcn envuelto en MetalFx: un anillo de metal líquido animado (shader) alrededor del botón, con presets y variantes de botón estándar. El efecto lo provee la librería metal-fx.",
+  "visualDescription": "Un botón con un anillo metálico animado (efecto liquid metal) en su borde. Con normalizeHostStyles, el estilo de la variante pasa al wrapper MetalFx y el botón queda transparente para que el anillo se vea; un pseudo-elemento mantiene un borde estable.",
+  "intent": "Botón premium con un acabado metálico animado para CTAs destacados.",
+  "useCases": ["CTA premium", "botón hero", "acciones destacadas"],
+
+  "techniques": [
+    { "name": "Wrapper de shader (MetalFx)", "explanation": "Envuelve un Button de shadcn dentro de MetalFx, que renderiza un anillo de metal líquido por shader." },
+    { "name": "normalizeHostStyles", "explanation": "Mueve el estilo de la variante al wrapper y deja el botón transparente para no tapar el anillo." },
+    { "name": "Borde estable por pseudo-elemento", "explanation": "Un pseudo-elemento crea un borde fijo para que el shader no se pierda en frames brillantes." }
+  ],
+  "keyConcepts": ["metal-fx", "MetalFx wrapper", "shader ring", "shadcn button"],
+  "anatomy": [
+    { "part": "MetalFx wrapper", "role": "renderiza el anillo de metal líquido (shader)" },
+    { "part": "Button (shadcn)", "role": "botón base, transparente cuando normalizeHostStyles" },
+    { "part": "Pseudo-elemento de borde", "role": "borde estable para preservar el anillo" }
+  ],
+  "implementationOutline": [
+    "Instalar metal-fx; tener el componente shadcn button (registry dependency).",
+    "Importar { MetalFx } desde 'metal-fx' y envolver un Button de shadcn.",
+    "Configurar MetalFx (preset, theme, strength, metalVariant).",
+    "Con normalizeHostStyles=true, trasladar el estilo de variante al wrapper y dejar el botón transparente.",
+    "Agregar un pseudo-elemento para un borde estable."
+  ],
+  "customizationPoints": [
+    { "name": "preset", "type": "string", "description": "Preset del efecto metálico", "default": "chromatic" },
+    { "name": "theme", "type": "string", "description": "Tema del efecto", "default": "auto" },
+    { "name": "strength", "type": "number", "description": "Intensidad del efecto", "default": "0.9" },
+    { "name": "metalVariant", "type": "enum", "description": "button | circle (para íconos)" },
+    { "name": "variant", "type": "enum", "description": "variantes del Button: default | outline | secondary | ghost | destructive | link" }
+  ],
+  "variations": [
+    { "name": "variantes de botón", "description": "default, outline, secondary, ghost, destructive, link" },
+    { "name": "metalVariant", "description": "button o circle (íconos)" }
+  ],
+  "gotchas": [
+    "Con normalizeHostStyles el botón queda transparente: el estilo visible vive en el wrapper.",
+    "Requiere el componente shadcn button (registryDependency)."
+  ],
+  "performanceNotes": "El anillo es shader-based (metal-fx); soporta paused y shaderScale para ajustar costo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "metal-fx", "role": "rendering", "why": "Provee MetalFx, el anillo de metal líquido animado por shader." }
+  ],
+  "externalDependencies": [
+    { "type": "registry", "source": "shadcn", "name": "button" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un botón envolviendo un Button de shadcn dentro de MetalFx (de 'metal-fx') para un anillo de metal líquido animado; usá preset 'chromatic', strength 0.9 y normalizeHostStyles." },
+    { "id": "variant", "intent": "variant", "text": "Hacé la variante 'circle' (metalVariant) para un botón de ícono." },
+    { "id": "extract", "intent": "extract", "text": "Mostrá solo la configuración de MetalFx (props) sin el Button." },
+    { "id": "convert", "intent": "convert", "text": "Adaptá el botón a un proyecto que ya tiene shadcn button instalado." }
+  ],
+  "artifacts": [
+    { "path": "source/metal-button.tsx", "role": "component", "language": "tsx", "description": "Componente del botón (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Metal Button", "url": "https://www.cult-ui.com/docs/components/metal-button" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/button/texture-button",
+      "cult-ui/button/bg-animate-button",
+      "cult-ui/button/neumorph-button",
+      "cult-ui/button/family-button"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/metal-button",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-27",
+    "upstreamRef": "registry r/metal-button.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

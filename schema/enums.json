@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ui-kb.local/schema/enums.json",
+  "title": "ui-kb shared enums",
+  "description": "Single source of truth for every reusable enum in ui-kb. Other schemas MUST $ref these definitions instead of re-declaring values. Knowledge-First: these classify knowledge, never distribution.",
+  "$defs": {
+    "kinds": {
+      "description": "What a Knowledge Entry represents. Hard retrieval facet.",
+      "enum": [
+        "component", "section", "block", "layout", "animation",
+        "shader", "effect", "microinteraction", "pattern", "technique",
+        "hook", "utility"
+      ]
+    },
+    "difficulty": {
+      "description": "Estimated recreation complexity.",
+      "enum": ["beginner", "intermediate", "advanced"]
+    },
+    "confidence": {
+      "description": "Trust signal for retrieval ranking. NOT a release gate.",
+      "enum": ["unverified", "reviewed", "verified"]
+    },
+    "artifactRoles": {
+      "description": "What an evidence file IS (code-oriented). Powers extract().",
+      "enum": ["component", "shader", "hook", "style", "config", "type", "markup", "other"]
+    },
+    "promptIntents": {
+      "description": "Type of a reusable prompt. Maps 1:1 to user query intents.",
+      "enum": ["recreate", "variant", "convert", "extract", "remix", "explain"]
+    },
+    "dependencyRoles": {
+      "description": "Why a dependency is needed (knowledge, not install). Extensible via 'other'.",
+      "enum": [
+        "core", "rendering", "animation", "physics", "state", "styling",
+        "routing", "data", "math", "utility", "audio", "interaction", "other"
+      ]
+    },
+    "externalDependencyTypes": {
+      "description": "Kind of non-npm dependency (generic, not coupled to any registry).",
+      "enum": ["registry", "internal", "other"]
+    },
+    "sourceTypes": {
+      "description": "Classification of a knowledge source.",
+      "enum": [
+        "component-library", "animation-library", "shader", "3d",
+        "scroll", "css", "interaction", "utility", "mixed"
+      ]
+    }
+  }
+}

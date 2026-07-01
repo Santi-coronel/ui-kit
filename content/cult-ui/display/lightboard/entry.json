@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/display/lightboard",
+  "slug": "lightboard",
+  "title": "Lightboard",
+  "aliases": ["led board", "light matrix"],
+  "kind": "component",
+  "category": "display",
+  "tags": ["display", "lightboard", "led", "grid", "text", "interactive"],
+  "keywords": ["LightBoard", "PatternCell", "grid of lights", "7segment", "drawing", "LightBoardColors"],
+
+  "summary": "Componente de lightboard interactivo con grilla y efectos de iluminación configurables (registry: 'Interactive lightboard component with customizable grid and lighting effects').",
+  "visualDescription": "Un panel tipo tablero de luces (LED) que representa texto como una grilla de puntos iluminados; soporta una fuente '7segment', colores configurables y dibujo interactivo.",
+  "intent": "Mostrar texto como un tablero de luces animado y opcionalmente dibujable.",
+  "useCases": ["marquesina/marquee de luces", "display retro LED", "banner interactivo"],
+
+  "techniques": [
+    { "name": "Grilla de celdas", "explanation": "PatternCell = '0'|'1'|'2'|'3' representa niveles de iluminación por celda; Pattern es PatternCell[][]." },
+    { "name": "Render de texto", "explanation": "normalizeText y una fuente ('default' | '7segment') mapean el texto a la grilla de luces." },
+    { "name": "Colores e interacción", "explanation": "LightBoardColors (drawLine, background, textDim, textBright); dibujo interactivo salvo disableDrawing; estados controlados de draw/hover." }
+  ],
+  "keyConcepts": ["light grid", "pattern cells", "7-segment font", "interactive drawing"],
+  "anatomy": [
+    { "part": "LightBoard", "role": "panel que renderiza la grilla de luces a partir del texto" }
+  ],
+  "implementationOutline": [
+    "Definir PatternCell ('0'|'1'|'2'|'3') y Pattern (PatternCell[][]).",
+    "normalizeText(text) y una fuente ('default'|'7segment') generan el patrón.",
+    "Renderizar la grilla con lightSize/gap/rows y LightBoardColors.",
+    "Actualizar según updateInterval; permitir dibujo salvo disableDrawing; exponer estados controlados de draw/hover."
+  ],
+  "customizationPoints": [
+    { "name": "text", "type": "string", "description": "Texto a representar (requerido)" },
+    { "name": "font", "type": "default | 7segment", "description": "Fuente de la grilla" },
+    { "name": "rows / gap / lightSize", "type": "number", "description": "Geometría de la grilla" },
+    { "name": "updateInterval", "type": "number", "description": "Intervalo de actualización/animación" },
+    { "name": "colors", "type": "Partial<LightBoardColors>", "description": "drawLine, background, textDim, textBright" },
+    { "name": "disableDrawing", "type": "boolean", "description": "Desactiva el dibujo interactivo" },
+    { "name": "controlledDrawState / onDrawStateChange", "type": "PatternCell / callback", "description": "Estado de dibujo controlado" },
+    { "name": "controlledHoverState / onHoverStateChange", "type": "boolean / callback", "description": "Estado de hover controlado" }
+  ],
+  "variations": [
+    { "name": "font", "description": "default, 7segment" }
+  ],
+  "gotchas": ["text se normaliza a mayúsculas con espaciado mínimo entre palabras."],
+  "performanceNotes": "Actualiza la grilla por updateInterval; costo moderado según tamaño de la grilla.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un LightBoard que represente 'text' como una grilla de luces: PatternCell ('0'|'1'|'2'|'3'), fuente 'default'|'7segment', geometría (rows/gap/lightSize), updateInterval, LightBoardColors (drawLine/background/textDim/textBright) y dibujo interactivo (disableDrawing + estados controlados de draw/hover)." },
+    { "id": "variant", "intent": "variant", "text": "Agregá scroll horizontal tipo marquee para textos largos." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el mapeo texto→patrón (normalizeText + fuente)." },
+    { "id": "convert", "intent": "convert", "text": "Renderizalo con canvas en vez de divs para grillas grandes." }
+  ],
+  "artifacts": [
+    { "path": "source/lightboard.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Lightboard", "url": "https://www.cult-ui.com/docs/components/lightboard" }
+  ],
+  "relations": {},
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/lightboard",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/lightboard.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

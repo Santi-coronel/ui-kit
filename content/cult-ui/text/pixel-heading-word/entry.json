@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/text/pixel-heading-word",
+  "slug": "pixel-heading-word",
+  "title": "Pixel Heading (Whole-Word)",
+  "aliases": ["pixel heading word", "whole-word pixel font heading"],
+  "kind": "component",
+  "category": "text",
+  "tags": ["text", "heading", "pixel-font", "geist", "hover", "typography"],
+  "keywords": ["PixelHeading", "swap mode", "cycle mode", "geist pixel font", "whole-word", "initialFont/hoverFont"],
+
+  "summary": "Heading de palabra completa en fuente pixel que intercambia o cicla fuentes en hover, usando las fuentes Geist pixel (registry: 'Whole-word pixel-font heading that swaps or cycles fonts on hover using Geist pixel fonts').",
+  "visualDescription": "Un heading (h1) renderizado completo en una fuente pixel de Geist; al hover intercambia entre dos fuentes (swap) o cicla por todas (cycle).",
+  "intent": "Mostrar un título pixel que cambia de estilo de fuente al pasar el mouse.",
+  "useCases": ["título interactivo en landing", "encabezado retro", "microinteracción tipográfica"],
+
+  "techniques": [
+    { "name": "Swap mode", "explanation": "Con initialFont + hoverFont intercambia entre dos fuentes pixel en hover." },
+    { "name": "Cycle mode", "explanation": "Sin hoverFont, cicla por todas las fuentes pixel en hover (setInterval con cycleInterval)." },
+    { "name": "Fuentes Geist pixel", "explanation": "PixelFont = 'square' | 'grid' | 'circle' | 'triangle' | 'line' vía CSS variables." }
+  ],
+  "keyConcepts": ["whole-word font", "swap vs cycle", "Geist pixel fonts", "hover interaction"],
+  "anatomy": [
+    { "part": "PixelHeading", "role": "componente h1 que aplica una fuente pixel a toda la palabra y la cambia en hover" }
+  ],
+  "implementationOutline": [
+    "Definir PixelFont (square/grid/circle/triangle/line) con sus CSS variables.",
+    "Si hoverFont está seteado -> swap mode: swapToHover/swapToInitial en mouse enter/leave.",
+    "Si no -> cycle mode: startCycling/stopCycling con setInterval(cycleInterval).",
+    "Respetar disableHover / disableCycle."
+  ],
+  "customizationPoints": [
+    { "name": "initialFont", "type": "square | grid | circle | triangle | line", "description": "Fuente pixel en reposo" },
+    { "name": "hoverFont", "type": "PixelFont", "description": "Fuente al hover; activa swap mode (si se omite, cycle mode)" },
+    { "name": "cycleInterval", "type": "number (ms)", "description": "Intervalo de ciclo en cycle mode", "default": "300" },
+    { "name": "disableHover", "type": "boolean", "description": "Desactiva la interacción de hover" },
+    { "name": "disableCycle", "type": "boolean", "description": "Desactiva el auto-ciclo en cycle mode" }
+  ],
+  "variations": [
+    { "name": "swap", "description": "Intercambia entre initialFont y hoverFont" },
+    { "name": "cycle", "description": "Cicla por todas las fuentes pixel en hover" }
+  ],
+  "gotchas": [
+    "Requiere configurar las fuentes Geist pixel (geist/font/pixel) y sus CSS variables --font-geist-pixel-*.",
+    "Exporta 'PixelHeading' — mismo nombre que pixel-heading-character; usarlas juntas requiere alias en el import."
+  ],
+  "performanceNotes": "Una sola fuente para toda la palabra; costo bajo (solo setInterval en cycle mode).",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "geist"],
+  "dependencies": [
+    { "name": "geist", "role": "styling", "why": "Fuentes Geist pixel (square/grid/circle/triangle/line) aplicadas a la palabra." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un PixelHeading (h1) que renderice toda la palabra en una fuente Geist pixel; con initialFont+hoverFont haga swap en hover, y sin hoverFont cicle por todas las fuentes (cycleInterval). Soportá disableHover/disableCycle." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una transición animada al cambiar de fuente (fade/scale)." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de cycle mode (startCycling/stopCycling con setInterval)." },
+    { "id": "convert", "intent": "convert", "text": "Reescribilo para usar tus propias fuentes pixel en vez de Geist." }
+  ],
+  "artifacts": [
+    { "path": "source/pixel-heading-word.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Pixel Heading (Word)", "url": "https://www.cult-ui.com/docs/components/pixel-heading-word" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/text/pixel-paragraph-words", "cult-ui/text/pixel-paragraph-words-inverse"],
+    "alternativeTo": ["cult-ui/text/pixel-heading-character"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/pixel-heading-word",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/pixel-heading-word.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

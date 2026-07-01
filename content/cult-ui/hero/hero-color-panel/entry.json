@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/hero/hero-color-panel",
+  "slug": "hero-color-panel",
+  "title": "Hero Color Panel",
+  "aliases": ["color panels hero", "color panel hero"],
+  "kind": "section",
+  "category": "hero",
+  "tags": ["hero", "shader", "color", "background", "animated", "paper-design"],
+  "keywords": ["paper design shaders", "ColorPanels shader", "split-layout hero", "responsive shader", "tech stack badges"],
+
+  "summary": "Hero de layout dividido con un visual de paneles de color animados generado por el shader ColorPanels de @paper-design/shaders-react; contenido a la izquierda y shader a la derecha.",
+  "visualDescription": "Paneles de color animados en paleta magenta/teal/lima/púrpura (#ed40b3, #6ef7cc, #adfa1e, #b054de) sobre fondo transparente, con bordes definidos (edges), blur sutil y rotación 180°. Split en desktop; en mobile el shader ocupa el fondo.",
+  "intent": "Hero colorido y dinámico para landing de producto, con fondo generativo por shader.",
+  "useCases": ["landing de producto", "hero de sitio", "portada de sección colorida"],
+
+  "techniques": [
+    { "name": "Shader visual vía librería", "explanation": "Renderiza el componente <ColorPanels> de @paper-design/shaders-react como visual del hero." },
+    { "name": "Memoización del shader", "explanation": "Envuelve el shader en React.memo para evitar re-renders costosos." },
+    { "name": "Layout responsivo desktop/mobile", "explanation": "Shader a la derecha en desktop; en mobile como fondo." }
+  ],
+  "keyConcepts": ["paper design shaders", "ColorPanels shader", "split-layout hero", "responsive shader", "React.memo"],
+  "anatomy": [
+    { "part": "Panel de contenido (izquierda)", "role": "título, subtítulo, descripción, CTA y tech badges" },
+    { "part": "Visual de shader (derecha, desktop)", "role": "<ColorPanels> animado como elemento visual" },
+    { "part": "Fondo mobile", "role": "shader full-height/width bajo el contenido" }
+  ],
+  "implementationOutline": [
+    "Instalar @paper-design/shaders-react y los registry deps badge y button.",
+    "Construir el layout split con Tailwind.",
+    "Renderizar <ColorPanels> memoizado en el panel derecho (desktop).",
+    "En mobile, usar el shader como fondo con style height/width 100%.",
+    "Pasar props vía desktopShaderProps / mobileShaderProps.",
+    "Componer CTA y tech badges."
+  ],
+  "customizationPoints": [
+    { "name": "desktopShaderProps", "type": "object", "description": "Props del shader en desktop", "default": "colors [#ed40b3,#6ef7cc,#adfa1e,#b054de], colorBack transparente, density 5.03, angle1 0.68, angle2 0.28, length 1.13, edges true, blur 0.25, fadeIn 0.85, fadeOut 0.3, gradient 0.56, speed 4, scale 0.96, rotation 180" },
+    { "name": "mobileShaderProps", "type": "object", "description": "Props del shader en mobile", "default": "misma paleta/animación, sin width/height (style 100%)" },
+    { "name": "CTA", "type": "slot", "description": "Botón de call-to-action configurable" },
+    { "name": "techBadges", "type": "array", "description": "Badges de stack con ícono y versión opcionales" }
+  ],
+  "variations": [
+    { "name": "otros shaders del set", "description": "Misma estructura con un shader distinto: Dithering, StaticRadialGradient, Heatmap o LiquidMetal (ver alternativeTo)." }
+  ],
+  "gotchas": [
+    "El shader corre en GPU; mobile usa scale/speed adaptados.",
+    "Requiere los componentes shadcn badge y button (registryDependencies)."
+  ],
+  "performanceNotes": "Visual GPU-bound; shader memoizado con React.memo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@paper-design/shaders-react", "role": "rendering", "why": "Provee el componente <ColorPanels> que renderiza el visual del hero." }
+  ],
+  "externalDependencies": [
+    { "type": "registry", "source": "shadcn", "name": "badge" },
+    { "type": "registry", "source": "shadcn", "name": "button" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un hero de layout dividido con el shader <ColorPanels> de @paper-design/shaders-react a la derecha (paleta #ed40b3/#6ef7cc/#adfa1e/#b054de, rotación 180) y contenido + CTA + tech badges a la izquierda." },
+    { "id": "variant", "intent": "variant", "text": "Cambiá la paleta de ColorPanels a tonos fríos y reducí la velocidad (speed)." },
+    { "id": "convert", "intent": "convert", "text": "Adaptá este hero a React + Vite manteniendo @paper-design/shaders-react." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el panel del shader <ColorPanels> con sus props desktop/mobile." },
+    { "id": "remix", "intent": "remix", "text": "Reemplazá ColorPanels por otro shader del set manteniendo el layout." }
+  ],
+  "artifacts": [
+    { "path": "source/hero-color-panel.tsx", "role": "component", "language": "tsx", "description": "Componente del hero (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Hero Color Panel", "url": "https://www.cult-ui.com/docs/components/hero-color-panel" },
+    { "title": "Paper Design — shaders-react", "url": "https://github.com/paper-design/shaders" }
+  ],
+  "relations": {
+    "alternativeTo": [
+      "cult-ui/hero/hero-dithering",
+      "cult-ui/hero/hero-static-radial-gradient",
+      "cult-ui/hero/hero-heatmap",
+      "cult-ui/hero/hero-liquid-metal"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/hero-color-panel",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-27",
+    "upstreamRef": "registry r/hero-color-panel.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

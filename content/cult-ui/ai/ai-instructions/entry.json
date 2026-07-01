@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/ai/ai-instructions",
+  "slug": "ai-instructions",
+  "title": "AI Instructions",
+  "aliases": ["instructions manager", "ai instructions popover"],
+  "kind": "component",
+  "category": "ai",
+  "tags": ["ai", "instructions", "popover", "command", "search", "compound"],
+  "keywords": ["Instructions", "useInstructions", "InstructionsItem", "popover + command", "toggle instructions", "create-dialog"],
+
+  "summary": "Gestionar y alternar instrucciones de IA con un popover, búsqueda y diálogo de creación (registry: 'Manage and toggle AI instructions with a popover, search, and create-dialog').",
+  "visualDescription": "Un botón (trigger) que abre un popover con un command (búsqueda + lista) de instrucciones; cada ítem se puede alternar y se pueden crear nuevas.",
+  "intent": "Administrar una lista de instrucciones de IA (buscar, alternar, crear) desde un popover.",
+  "useCases": ["toggles de instrucciones de un asistente", "preferencias de comportamiento de IA", "selector de reglas/contexto"],
+
+  "techniques": [
+    { "name": "Compound + Context", "explanation": "InstructionsContext (useInstructions) comparte estado; root Instructions y subcomponentes Trigger/Content/Search/List/Empty/Group/Separator/Item." },
+    { "name": "Command en popover", "explanation": "Se construye sobre un popover con un command (input de búsqueda, lista, grupos, empty)." }
+  ],
+  "keyConcepts": ["compound components", "context state", "command search", "toggle items"],
+  "anatomy": [
+    { "part": "Instructions", "role": "root que provee el contexto" },
+    { "part": "InstructionsTrigger", "role": "botón que abre el popover" },
+    { "part": "InstructionsContent / InstructionsSearch / InstructionsList / InstructionsEmpty / InstructionsGroup / InstructionsSeparator", "role": "estructura del command dentro del popover" },
+    { "part": "InstructionsItem / InstructionsItemTitle / InstructionsItemDescription", "role": "ítem de instrucción y sus partes" },
+    { "part": "useInstructions", "role": "hook del contexto" }
+  ],
+  "implementationOutline": [
+    "Definir Instruction e InstructionsContext (useInstructions).",
+    "Root Instructions provee el estado (lista, selección, crear).",
+    "Trigger abre un popover; dentro, un command con Search/List/Group/Item.",
+    "Cada InstructionsItem se alterna; soportar creación de nuevas instrucciones."
+  ],
+  "customizationPoints": [
+    { "name": "(children compound)", "type": "componentes", "description": "Se compone con Trigger/Content/Search/List/Group/Item" },
+    { "name": "Instruction", "type": "modelo", "description": "Forma de cada instrucción (definida en el source)" }
+  ],
+  "variations": [],
+  "gotchas": ["Es un sistema compound: requiere componer varios subcomponentes."],
+  "performanceNotes": "Command + popover; costo bajo.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@hugeicons/core-free-icons", "role": "utility", "why": "Set de íconos usados en la UI." },
+    { "name": "@hugeicons/react", "role": "utility", "why": "Componente de íconos Hugeicons para React." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un sistema compound Instructions (con InstructionsContext + useInstructions): root Instructions, InstructionsTrigger (abre popover), y dentro un command con InstructionsSearch/List/Empty/Group/Separator y InstructionsItem (title/description) para buscar, alternar y crear instrucciones de IA. Íconos con @hugeicons/react." },
+    { "id": "variant", "intent": "variant", "text": "Agregá categorías/grupos colapsables de instrucciones." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo InstructionsContext + useInstructions." },
+    { "id": "convert", "intent": "convert", "text": "Convertí el popover en un panel lateral fijo." }
+  ],
+  "artifacts": [
+    { "path": "source/ai-instructions.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — AI Instructions", "url": "https://www.cult-ui.com/docs/components/ai-instructions" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/ai/prompt-library"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/ai-instructions",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/ai-instructions.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

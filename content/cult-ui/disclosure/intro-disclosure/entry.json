@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/disclosure/intro-disclosure",
+  "slug": "intro-disclosure",
+  "title": "Intro Disclosure",
+  "aliases": ["intro tour", "feature intro dialog"],
+  "kind": "component",
+  "category": "disclosure",
+  "tags": ["disclosure", "intro", "onboarding", "steps", "dialog", "motion", "responsive"],
+  "keywords": ["IntroDisclosure", "steps", "featureId", "showProgressBar", "desktop/mobile variant", "feature visibility"],
+
+  "summary": "Componente de disclosure de introducción con contenido expandible por pasos y animaciones suaves (registry: 'Intro disclosure component with expandable content and smooth animations').",
+  "visualDescription": "Un diálogo/panel de introducción multi-paso: cada paso muestra título, descripciones y media (imagen/video) opcional, con barra de progreso y navegación; se adapta a desktop/mobile.",
+  "intent": "Presentar una feature con un recorrido guiado por pasos que se muestra una sola vez por feature.",
+  "useCases": ["intro de feature nueva", "mini tour de producto", "walkthrough de bienvenida"],
+
+  "techniques": [
+    { "name": "Pasos con media", "explanation": "steps: Step[] donde cada Step tiene title, short_description, full_description, action? (label/onClick/href) y media? (image/video)." },
+    { "name": "Responsive desktop/mobile", "explanation": "useMediaQuery(768px) elige variante; forceVariant permite forzarla." },
+    { "name": "Visibilidad por feature", "explanation": "featureId + useFeatureVisibility persisten si la intro ya fue vista (se oculta la próxima vez)." },
+    { "name": "Medición y animación", "explanation": "react-use-measure para medir; Motion para las transiciones entre pasos." }
+  ],
+  "keyConcepts": ["multi-step intro", "feature visibility", "responsive variant", "progress bar"],
+  "anatomy": [
+    { "part": "IntroDisclosure", "role": "componente que orquesta los pasos, la navegación y la visibilidad" },
+    { "part": "Step", "role": "modelo de cada paso (title, descripciones, action, media)" }
+  ],
+  "implementationOutline": [
+    "Definir steps: Step[] con title/short_description/full_description/action?/media?.",
+    "Controlar open/setOpen y currentStep; direction para la animación.",
+    "Elegir variante desktop/mobile con useMediaQuery (o forceVariant).",
+    "Persistir visibilidad con featureId (useFeatureVisibility); onComplete/onSkip al terminar.",
+    "Mostrar barra de progreso si showProgressBar."
+  ],
+  "customizationPoints": [
+    { "name": "steps", "type": "Step[]", "description": "Pasos (title, short_description, full_description, action?, media?)" },
+    { "name": "open / setOpen", "type": "boolean / setter", "description": "Estado controlado de apertura" },
+    { "name": "featureId", "type": "string", "description": "Clave para persistir si la intro ya se vio" },
+    { "name": "onComplete / onSkip", "type": "callback", "description": "Al completar o saltar el recorrido" },
+    { "name": "showProgressBar", "type": "boolean", "description": "Muestra la barra de progreso", "default": "true" },
+    { "name": "forceVariant", "type": "mobile | desktop", "description": "Fuerza la variante en vez de detectar por media query" }
+  ],
+  "variations": [
+    { "name": "desktop / mobile", "description": "Layout responsivo según viewport o forceVariant" }
+  ],
+  "gotchas": [
+    "Cada Step.media puede ser image o video (src, alt?).",
+    "Depende de componentes de registry shadcn: button y aspect-ratio."
+  ],
+  "performanceNotes": "Medición con react-use-measure + transiciones Motion; costo bajo-moderado.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Transiciones entre pasos." },
+    { "name": "react-use-measure", "role": "utility", "why": "Medir dimensiones para la animación." }
+  ],
+  "externalDependencies": [
+    { "type": "registry", "source": "shadcn", "name": "button" },
+    { "type": "registry", "source": "shadcn", "name": "aspect-ratio" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un IntroDisclosure multi-paso: steps: Step[] (title, short_description, full_description, action?{label,onClick,href}, media?{type:'image'|'video',src,alt}); open/setOpen controlados, featureId para persistir visibilidad (useFeatureVisibility), variante desktop/mobile por useMediaQuery(768px) o forceVariant, barra de progreso (showProgressBar) y onComplete/onSkip. Animá con Motion y medí con react-use-measure. Usá button y aspect-ratio de shadcn." },
+    { "id": "variant", "intent": "variant", "text": "Agregá navegación por teclado (flechas) entre pasos." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo useFeatureVisibility (persistencia por featureId)." },
+    { "id": "convert", "intent": "convert", "text": "Convertilo en un popover no-modal en vez de diálogo." }
+  ],
+  "artifacts": [
+    { "path": "source/intro-disclosure.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Intro Disclosure", "url": "https://www.cult-ui.com/docs/components/intro-disclosure" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/disclosure/expandable", "cult-ui/disclosure/expandable-screen"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/intro-disclosure",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/intro-disclosure.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

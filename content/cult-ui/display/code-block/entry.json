@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/display/code-block",
+  "slug": "code-block",
+  "title": "Code Block",
+  "aliases": ["code snippet block", "tabbed code"],
+  "kind": "component",
+  "category": "display",
+  "tags": ["display", "code", "tabs", "copy", "animated", "motion"],
+  "keywords": ["code block", "tabs", "copy to clipboard", "AnimatePresence", "CodeBlock"],
+
+  "summary": "Bloque de código con pestañas, función de copiar y animaciones suaves (registry: 'A beautiful code block component with tabs, copy functionality, and smooth animations').",
+  "visualDescription": "Un bloque de código con pestañas para alternar entre snippets, un botón de copiar (navigator.clipboard) y transiciones animadas (motion) al cambiar de pestaña.",
+  "intent": "Mostrar snippets de código con tabs y copiar.",
+  "useCases": ["documentación de código", "ejemplos con múltiples lenguajes/archivos", "snippets en una landing"],
+
+  "techniques": [
+    { "name": "Tabs de código", "explanation": "Alterna entre snippets con pestañas y transición (AnimatePresence + motion)." },
+    { "name": "Copiar al portapapeles", "explanation": "navigator.clipboard.writeText(currentCode)." }
+  ],
+  "keyConcepts": ["tabs", "copy to clipboard", "AnimatePresence"],
+  "anatomy": [
+    { "part": "CodeBlock", "role": "componente que renderiza tabs + código + botón copiar" }
+  ],
+  "implementationOutline": [
+    "Recibir los snippets (por tab) y renderizar las pestañas.",
+    "Mostrar el código de la pestaña activa con transición (AnimatePresence + motion).",
+    "Agregar un botón de copiar (navigator.clipboard.writeText)."
+  ],
+  "customizationPoints": [
+    { "name": "(snippets / tabs)", "type": "según el source", "description": "Código por pestaña; props exactas definidas en el source." }
+  ],
+  "variations": [],
+  "gotchas": ["navigator.clipboard requiere contexto seguro (https)."],
+  "performanceNotes": "Transición de tabs con motion; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "AnimatePresence/motion para la transición entre pestañas." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un CodeBlock con pestañas para alternar snippets, transición animada (AnimatePresence + motion) y un botón de copiar (navigator.clipboard.writeText)." },
+    { "id": "variant", "intent": "variant", "text": "Agregá resaltado de sintaxis y numeración de líneas." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el botón de copiar con su estado 'copiado'." },
+    { "id": "convert", "intent": "convert", "text": "Integralo con tu librería de syntax highlighting preferida." }
+  ],
+  "artifacts": [
+    { "path": "source/code-block.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Code Block", "url": "https://www.cult-ui.com/docs/components/code-block" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/display/mock-browser-window"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/code-block",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/code-block.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

@@ -1,0 +1,775 @@
+{
+  "cult-ui/ai/ai-instructions": {
+    "relatedEntries": [
+      "cult-ui/ai/prompt-library"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/ai/prompt-library": {
+    "relatedEntries": [
+      "cult-ui/ai/ai-instructions"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/background/bg-animated-fractal-dot-grid": {
+    "relatedEntries": [
+      "cult-ui/background/bg-media",
+      "cult-ui/background/bg-animated-gradient",
+      "cult-ui/background/bg-image-texture"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/background/canvas-fractal-grid"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/background/bg-animated-gradient": {
+    "relatedEntries": [
+      "cult-ui/background/bg-media",
+      "cult-ui/background/bg-animated-fractal-dot-grid",
+      "cult-ui/background/bg-image-texture",
+      "cult-ui/background/canvas-fractal-grid"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/background/bg-image-texture": {
+    "relatedEntries": [
+      "cult-ui/background/bg-media",
+      "cult-ui/background/bg-animated-gradient",
+      "cult-ui/background/bg-animated-fractal-dot-grid",
+      "cult-ui/background/canvas-fractal-grid"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/background/bg-media": {
+    "relatedEntries": [
+      "cult-ui/background/bg-animated-gradient",
+      "cult-ui/background/bg-animated-fractal-dot-grid",
+      "cult-ui/background/bg-image-texture",
+      "cult-ui/background/canvas-fractal-grid"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/background/canvas-fractal-grid": {
+    "relatedEntries": [
+      "cult-ui/background/bg-media",
+      "cult-ui/background/bg-animated-gradient",
+      "cult-ui/background/bg-image-texture"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/background/bg-animated-fractal-dot-grid"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/background/stripe-bg-guides": {
+    "relatedEntries": [
+      "cult-ui/background/texture-overlay"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/background/texture-overlay": {
+    "relatedEntries": [
+      "cult-ui/background/stripe-bg-guides",
+      "cult-ui/display/mock-browser-window"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/button/bg-animate-button": {
+    "relatedEntries": [
+      "cult-ui/button/texture-button",
+      "cult-ui/button/metal-button",
+      "cult-ui/button/neumorph-button",
+      "cult-ui/button/family-button"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/button/border-beam-button": {
+    "relatedEntries": [
+      "cult-ui/button/cosmic-button",
+      "cult-ui/button/bg-animate-button",
+      "cult-ui/button/gradient-button-group"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/button/metal-button"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/button/cosmic-button": {
+    "relatedEntries": [
+      "cult-ui/button/border-beam-button",
+      "cult-ui/button/gradient-button-group",
+      "cult-ui/button/bg-animate-button",
+      "cult-ui/button/metal-button"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/button/family-button": {
+    "relatedEntries": [
+      "cult-ui/button/texture-button",
+      "cult-ui/button/bg-animate-button",
+      "cult-ui/button/metal-button",
+      "cult-ui/button/neumorph-button"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/button/gradient-button-group": {
+    "relatedEntries": [
+      "cult-ui/button/cosmic-button",
+      "cult-ui/button/border-beam-button",
+      "cult-ui/button/neumorph-button"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/button/metal-button": {
+    "relatedEntries": [
+      "cult-ui/button/texture-button",
+      "cult-ui/button/bg-animate-button",
+      "cult-ui/button/neumorph-button",
+      "cult-ui/button/family-button"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/button/neumorph-button": {
+    "relatedEntries": [
+      "cult-ui/button/texture-button",
+      "cult-ui/button/bg-animate-button",
+      "cult-ui/button/metal-button",
+      "cult-ui/button/family-button"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/button/texture-button": {
+    "relatedEntries": [
+      "cult-ui/button/bg-animate-button",
+      "cult-ui/button/metal-button",
+      "cult-ui/button/neumorph-button",
+      "cult-ui/button/family-button"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/card/cutout-card": {
+    "relatedEntries": [
+      "cult-ui/card/texture-card",
+      "cult-ui/card/shift-card",
+      "cult-ui/card/minimal-card"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/card/minimal-card": {
+    "relatedEntries": [
+      "cult-ui/card/texture-card",
+      "cult-ui/card/shift-card",
+      "cult-ui/card/cutout-card"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/card/shift-card": {
+    "relatedEntries": [
+      "cult-ui/card/texture-card",
+      "cult-ui/card/minimal-card",
+      "cult-ui/card/cutout-card"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/card/texture-card": {
+    "relatedEntries": [
+      "cult-ui/card/minimal-card",
+      "cult-ui/card/shift-card",
+      "cult-ui/card/cutout-card"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/carousel/feature-carousel": {
+    "relatedEntries": [
+      "cult-ui/carousel/three-d-carousel",
+      "cult-ui/carousel/loading-carousel",
+      "cult-ui/carousel/logo-carousel"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/carousel/loading-carousel": {
+    "relatedEntries": [
+      "cult-ui/carousel/three-d-carousel",
+      "cult-ui/carousel/feature-carousel",
+      "cult-ui/carousel/logo-carousel"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/carousel/logo-carousel": {
+    "relatedEntries": [
+      "cult-ui/carousel/three-d-carousel",
+      "cult-ui/carousel/loading-carousel",
+      "cult-ui/carousel/feature-carousel"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/carousel/three-d-carousel": {
+    "relatedEntries": [
+      "cult-ui/carousel/loading-carousel",
+      "cult-ui/carousel/feature-carousel",
+      "cult-ui/carousel/logo-carousel"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/disclosure/expandable": {
+    "relatedEntries": [
+      "cult-ui/disclosure/expandable-screen",
+      "cult-ui/disclosure/intro-disclosure"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/disclosure/expandable-screen": {
+    "relatedEntries": [
+      "cult-ui/disclosure/expandable",
+      "cult-ui/disclosure/intro-disclosure"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/disclosure/intro-disclosure": {
+    "relatedEntries": [
+      "cult-ui/disclosure/expandable",
+      "cult-ui/disclosure/expandable-screen"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/display/animated-number": {
+    "relatedEntries": [
+      "cult-ui/display/timer"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/display/code-block": {
+    "relatedEntries": [
+      "cult-ui/display/mock-browser-window"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/display/lightboard": {
+    "relatedEntries": [],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/display/mock-browser-window": {
+    "relatedEntries": [
+      "cult-ui/display/code-block"
+    ],
+    "composesWith": [
+      "cult-ui/background/texture-overlay"
+    ],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/display/terminal-animation": {
+    "relatedEntries": [],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/display/timer": {
+    "relatedEntries": [
+      "cult-ui/display/animated-number"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/effect/distorted-glass": {
+    "relatedEntries": [
+      "cult-ui/effect/edge-blur",
+      "cult-ui/effect/shader-lens-blur",
+      "cult-ui/effect/dither-image",
+      "cult-ui/effect/grid-beam"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/effect/dither-image": {
+    "relatedEntries": [
+      "cult-ui/effect/edge-blur",
+      "cult-ui/effect/distorted-glass",
+      "cult-ui/effect/shader-lens-blur",
+      "cult-ui/effect/grid-beam",
+      "cult-ui/hero/hero-dithering"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/effect/edge-blur": {
+    "relatedEntries": [
+      "cult-ui/effect/shader-lens-blur",
+      "cult-ui/effect/distorted-glass",
+      "cult-ui/effect/dither-image",
+      "cult-ui/effect/grid-beam"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/effect/grid-beam": {
+    "relatedEntries": [
+      "cult-ui/effect/edge-blur",
+      "cult-ui/effect/distorted-glass",
+      "cult-ui/effect/shader-lens-blur",
+      "cult-ui/effect/dither-image"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/effect/morph-surface": {
+    "relatedEntries": [
+      "cult-ui/disclosure/expandable-screen"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/effect/neumorph-eyebrow": {
+    "relatedEntries": [],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/effect/shader-lens-blur": {
+    "relatedEntries": [
+      "cult-ui/effect/edge-blur",
+      "cult-ui/effect/distorted-glass",
+      "cult-ui/effect/dither-image",
+      "cult-ui/effect/grid-beam"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/graphic/squiggle-arrow": {
+    "relatedEntries": [
+      "cult-ui/graphic/svg-bands",
+      "cult-ui/graphic/svg-shapes"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/graphic/svg-bands": {
+    "relatedEntries": [
+      "cult-ui/graphic/svg-shapes",
+      "cult-ui/graphic/svg-shapes-animated",
+      "cult-ui/graphic/squiggle-arrow"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/graphic/svg-shapes": {
+    "relatedEntries": [
+      "cult-ui/graphic/svg-bands",
+      "cult-ui/graphic/squiggle-arrow"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/graphic/svg-shapes-animated"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/graphic/svg-shapes-animated": {
+    "relatedEntries": [
+      "cult-ui/graphic/svg-bands"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/graphic/svg-shapes"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/hero/hero-color-panel": {
+    "relatedEntries": [],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/hero/hero-dithering",
+      "cult-ui/hero/hero-static-radial-gradient",
+      "cult-ui/hero/hero-heatmap",
+      "cult-ui/hero/hero-liquid-metal"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/hero/hero-dithering": {
+    "relatedEntries": [],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/hero/hero-color-panel",
+      "cult-ui/hero/hero-static-radial-gradient",
+      "cult-ui/hero/hero-heatmap",
+      "cult-ui/hero/hero-liquid-metal"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/hero/hero-heatmap": {
+    "relatedEntries": [],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/hero/hero-dithering",
+      "cult-ui/hero/hero-color-panel",
+      "cult-ui/hero/hero-static-radial-gradient",
+      "cult-ui/hero/hero-liquid-metal"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/hero/hero-liquid-metal": {
+    "relatedEntries": [],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/hero/hero-dithering",
+      "cult-ui/hero/hero-color-panel",
+      "cult-ui/hero/hero-static-radial-gradient",
+      "cult-ui/hero/hero-heatmap"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/hero/hero-static-radial-gradient": {
+    "relatedEntries": [],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/hero/hero-dithering",
+      "cult-ui/hero/hero-color-panel",
+      "cult-ui/hero/hero-heatmap",
+      "cult-ui/hero/hero-liquid-metal"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/input/color-picker": {
+    "relatedEntries": [
+      "cult-ui/input/popover-form"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/input/popover-form": {
+    "relatedEntries": [
+      "cult-ui/input/color-picker"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/input/sortable-list": {
+    "relatedEntries": [],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/media/hover-video-player": {
+    "relatedEntries": [
+      "cult-ui/media/youtube-video-player",
+      "cult-ui/background/bg-media"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/media/tweet-grid": {
+    "relatedEntries": [],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/media/youtube-video-player": {
+    "relatedEntries": [
+      "cult-ui/media/hover-video-player"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/navigation/direction-aware-tabs": {
+    "relatedEntries": [
+      "cult-ui/navigation/dynamic-island",
+      "cult-ui/navigation/toolbar-expandable",
+      "cult-ui/navigation/dock"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/navigation/dock": {
+    "relatedEntries": [
+      "cult-ui/navigation/direction-aware-tabs",
+      "cult-ui/navigation/dynamic-island",
+      "cult-ui/navigation/toolbar-expandable"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/navigation/dynamic-island": {
+    "relatedEntries": [
+      "cult-ui/navigation/direction-aware-tabs",
+      "cult-ui/navigation/toolbar-expandable",
+      "cult-ui/navigation/dock"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/navigation/onboarding": {
+    "relatedEntries": [
+      "cult-ui/disclosure/intro-disclosure"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/navigation/toolbar-expandable": {
+    "relatedEntries": [
+      "cult-ui/navigation/direction-aware-tabs",
+      "cult-ui/navigation/dynamic-island",
+      "cult-ui/navigation/dock"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/panel/family-drawer": {
+    "relatedEntries": [
+      "cult-ui/panel/popover",
+      "cult-ui/panel/floating-panel",
+      "cult-ui/panel/side-panel",
+      "cult-ui/button/family-button"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/panel/floating-panel": {
+    "relatedEntries": [
+      "cult-ui/panel/popover",
+      "cult-ui/panel/side-panel",
+      "cult-ui/panel/family-drawer"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/panel/popover": {
+    "relatedEntries": [
+      "cult-ui/panel/floating-panel",
+      "cult-ui/panel/side-panel",
+      "cult-ui/panel/family-drawer"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/panel/side-panel": {
+    "relatedEntries": [
+      "cult-ui/panel/popover",
+      "cult-ui/panel/floating-panel",
+      "cult-ui/panel/family-drawer"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/poll/choice-poll": {
+    "relatedEntries": [
+      "cult-ui/poll/feature-voting",
+      "cult-ui/poll/vote-tally",
+      "cult-ui/poll/poll-widget"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/poll/feature-poll"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/poll/feature-poll": {
+    "relatedEntries": [
+      "cult-ui/poll/feature-voting",
+      "cult-ui/poll/vote-tally",
+      "cult-ui/poll/poll-widget"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/poll/choice-poll"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/poll/feature-voting": {
+    "relatedEntries": [
+      "cult-ui/poll/choice-poll",
+      "cult-ui/poll/feature-poll",
+      "cult-ui/poll/poll-widget"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/poll/vote-tally"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/poll/poll-widget": {
+    "relatedEntries": [
+      "cult-ui/poll/choice-poll",
+      "cult-ui/poll/feature-poll",
+      "cult-ui/poll/feature-voting",
+      "cult-ui/poll/vote-tally"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/poll/vote-tally": {
+    "relatedEntries": [
+      "cult-ui/poll/choice-poll",
+      "cult-ui/poll/feature-poll",
+      "cult-ui/poll/poll-widget"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/poll/feature-voting"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/text/gradient-heading": {
+    "relatedEntries": [
+      "cult-ui/text/text-animate",
+      "cult-ui/text/typewriter",
+      "cult-ui/text/text-gif"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/text/pixel-heading-character": {
+    "relatedEntries": [
+      "cult-ui/text/pixel-paragraph-words",
+      "cult-ui/text/pixel-paragraph-words-inverse"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/text/pixel-heading-word"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/text/pixel-heading-word": {
+    "relatedEntries": [
+      "cult-ui/text/pixel-paragraph-words",
+      "cult-ui/text/pixel-paragraph-words-inverse"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/text/pixel-heading-character"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/text/pixel-paragraph-words": {
+    "relatedEntries": [
+      "cult-ui/text/pixel-heading-character",
+      "cult-ui/text/pixel-heading-word"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/text/pixel-paragraph-words-inverse"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/text/pixel-paragraph-words-inverse": {
+    "relatedEntries": [
+      "cult-ui/text/pixel-heading-character",
+      "cult-ui/text/pixel-heading-word"
+    ],
+    "composesWith": [],
+    "alternativeTo": [
+      "cult-ui/text/pixel-paragraph-words"
+    ],
+    "basedOn": []
+  },
+  "cult-ui/text/text-animate": {
+    "relatedEntries": [
+      "cult-ui/text/typewriter",
+      "cult-ui/text/gradient-heading",
+      "cult-ui/text/text-gif"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/text/text-gif": {
+    "relatedEntries": [
+      "cult-ui/text/text-animate",
+      "cult-ui/text/gradient-heading",
+      "cult-ui/text/typewriter"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  },
+  "cult-ui/text/typewriter": {
+    "relatedEntries": [
+      "cult-ui/text/text-animate",
+      "cult-ui/text/gradient-heading",
+      "cult-ui/text/text-gif"
+    ],
+    "composesWith": [],
+    "alternativeTo": [],
+    "basedOn": []
+  }
+}

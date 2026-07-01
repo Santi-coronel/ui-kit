@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/effect/distorted-glass",
+  "slug": "distorted-glass",
+  "title": "Distorted Glass",
+  "aliases": ["glass morphism", "svg glass distortion"],
+  "kind": "effect",
+  "category": "effect",
+  "tags": ["effect", "glass", "svg-filter", "distortion", "noise"],
+  "keywords": ["feTurbulence", "feDisplacementMap", "fractal noise", "glass morphism", "SVG filter"],
+
+  "summary": "Efecto de glass morphism usando filtros SVG con ruido fractal para crear transiciones visuales entre secciones (registry: 'A glass morphism effect component using SVG filters with fractal noise to create visual transitions between sections').",
+  "visualDescription": "Un overlay de vidrio distorsionado generado por un filtro SVG (feTurbulence + feDisplacementMap, id 'fractal-noise-glass') que deforma lo que hay detrás.",
+  "intent": "Transición/overlay tipo vidrio distorsionado entre secciones.",
+  "useCases": ["separador de secciones", "overlay de vidrio", "efecto de transición"],
+
+  "techniques": [
+    { "name": "Filtro SVG con ruido fractal", "explanation": "feTurbulence genera ruido fractal y feDisplacementMap lo usa para distorsionar (filter id 'fractal-noise-glass')." }
+  ],
+  "keyConcepts": ["SVG filter", "feTurbulence", "feDisplacementMap", "fractal noise"],
+  "anatomy": [
+    { "part": "DistortedGlass", "role": "componente que renderiza el <svg><filter> y aplica la distorsión" }
+  ],
+  "implementationOutline": [
+    "Definir un <filter id='fractal-noise-glass'> con feTurbulence (ruido fractal) y feDisplacementMap.",
+    "Aplicar el filtro a una capa de vidrio sobre el contenido.",
+    "Permitir className para posicionar/estilar."
+  ],
+  "customizationPoints": [
+    { "name": "className", "type": "string", "description": "Clases del contenedor" }
+  ],
+  "variations": [],
+  "gotchas": ["El render de filtros SVG (feTurbulence/feDisplacementMap) puede variar entre navegadores."],
+  "performanceNotes": "Filtros SVG con turbulence pueden ser costosos en superficies grandes.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un efecto de glass morphism con un filtro SVG: <filter id='fractal-noise-glass'> usando feTurbulence (ruido fractal) + feDisplacementMap para distorsionar lo que hay detrás. Prop className." },
+    { "id": "variant", "intent": "variant", "text": "Ajustá baseFrequency y scale del feDisplacementMap para más/menos distorsión." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el bloque <filter> SVG con feTurbulence + feDisplacementMap." },
+    { "id": "convert", "intent": "convert", "text": "Aplicá el mismo filtro SVG a una imagen en HTML puro." }
+  ],
+  "artifacts": [
+    { "path": "source/distorted-glass.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Distorted Glass", "url": "https://www.cult-ui.com/docs/components/distorted-glass" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/effect/edge-blur",
+      "cult-ui/effect/shader-lens-blur",
+      "cult-ui/effect/dither-image",
+      "cult-ui/effect/grid-beam"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/distorted-glass",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/distorted-glass.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

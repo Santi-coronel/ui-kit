@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/poll/feature-poll",
+  "slug": "feature-poll",
+  "title": "Feature Poll",
+  "aliases": ["feature poll", "single multiple choice poll"],
+  "kind": "component",
+  "category": "poll",
+  "tags": ["poll", "vote", "selection", "results", "compound"],
+  "keywords": ["useControllableState", "single/multiple selection", "results", "keyboard navigation", "FeaturePoll"],
+
+  "summary": "Componente de feature poll con selección simple o múltiple, resultados opcionales y navegación por teclado (registry: 'Feature poll component with single or multiple selection, optional results, and keyboard navigation').",
+  "visualDescription": "Lista de opciones seleccionables; tras votar puede mostrar resultados con barras de progreso y porcentaje. Soporta single/multiple y teclado.",
+  "intent": "Encuesta/poll de features con opciones y resultados.",
+  "useCases": ["votación de features", "encuesta single/múltiple", "feedback con resultados"],
+
+  "techniques": [
+    { "name": "Estado controlado/no controlado", "explanation": "useControllableState maneja value/defaultValue/onValueChange." },
+    { "name": "Resultados con progreso", "explanation": "showResults + votes (Record<string,number>) muestran barras y porcentaje." },
+    { "name": "Variantes con CVA", "explanation": "optionVariants/indicatorVariants/progressVariants (class-variance-authority)." }
+  ],
+  "keyConcepts": ["useControllableState", "single/multiple selection", "results progress", "keyboard navigation", "compound components"],
+  "anatomy": [
+    { "part": "FeaturePoll.Root", "role": "estado del poll (value/multiple/showResults/votes/hasVoted)" },
+    { "part": "FeaturePoll.Option", "role": "opción seleccionable (value, disabled)" },
+    { "part": "Header/Title/Description/Options", "role": "estructura" },
+    { "part": "Label/Indicator/Progress/Percentage", "role": "resultados por opción" },
+    { "part": "Footer", "role": "totalVotes" },
+    { "part": "useFeaturePoll", "role": "hook de contexto" }
+  ],
+  "implementationOutline": [
+    "FeaturePoll.Root maneja la selección con useControllableState (value/defaultValue/onValueChange, multiple).",
+    "Renderizar FeaturePoll.Option por opción (value, disabled).",
+    "Soportar navegación por teclado.",
+    "Con showResults + votes, mostrar Indicator/Progress/Percentage y Footer (totalVotes).",
+    "Estilar con cva."
+  ],
+  "customizationPoints": [
+    { "name": "value / defaultValue / onValueChange", "type": "string | string[]", "description": "Selección controlada/no controlada" },
+    { "name": "multiple", "type": "boolean", "description": "Selección múltiple" },
+    { "name": "disabled", "type": "boolean", "description": "Deshabilita el poll" },
+    { "name": "showResults", "type": "boolean", "description": "Muestra resultados tras votar" },
+    { "name": "votes", "type": "Record<string, number>", "description": "Conteo de votos por opción" },
+    { "name": "hasVoted", "type": "boolean", "description": "Si el usuario ya votó" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Solo estado + CSS; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@radix-ui/react-use-controllable-state", "role": "state", "why": "Maneja la selección controlada o no controlada." },
+    { "name": "lucide-react", "role": "utility", "why": "Íconos." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un FeaturePoll compound (Root/Option/Header/Options/Indicator/Progress/Percentage/Footer) con selección single/multiple vía useControllableState, navegación por teclado y resultados (showResults + votes); variantes con cva." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un límite máximo de selección en modo múltiple." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la barra de progreso de resultados (progressVariants)." },
+    { "id": "convert", "intent": "convert", "text": "Reescribí el estado controlado sin @radix-ui/react-use-controllable-state." }
+  ],
+  "artifacts": [
+    { "path": "source/feature-poll.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Feature Poll", "url": "https://www.cult-ui.com/docs/components/feature-poll" }
+  ],
+  "relations": {
+    "alternativeTo": ["cult-ui/poll/choice-poll"],
+    "relatedEntries": [
+      "cult-ui/poll/feature-voting",
+      "cult-ui/poll/vote-tally",
+      "cult-ui/poll/poll-widget"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/feature-poll",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/feature-poll.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

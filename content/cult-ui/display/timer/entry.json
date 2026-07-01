@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/display/timer",
+  "slug": "timer",
+  "title": "Timer",
+  "aliases": ["countdown timer", "stopwatch"],
+  "kind": "component",
+  "category": "display",
+  "tags": ["display", "timer", "countdown", "time", "compound"],
+  "keywords": ["useTimer", "format SS.MS/MM:SS/HH:MM:SS", "variants", "TimerDisplay", "Timer"],
+
+  "summary": "Componente de timer/cuenta regresiva con duración configurable y estilos visuales (registry: 'Countdown timer component with customizable duration and visual styles').",
+  "visualDescription": "Una píldora con un ícono de reloj y el tiempo formateado; variantes de estilo (default/outline/ghost/destructive) y tamaños (sm/md/lg); ícono que gira en loading.",
+  "intent": "Mostrar un timer/cuenta de tiempo con formato y estilo.",
+  "useCases": ["cuenta regresiva", "cronómetro", "tiempo restante"],
+
+  "techniques": [
+    { "name": "Lógica con useTimer", "explanation": "El hook useTimer maneja el tiempo (loading, onTick, resetOnLoadingChange) y devuelve formattedTime." },
+    { "name": "Formato de tiempo", "explanation": "format: 'SS.MS' | 'MM:SS' | 'HH:MM:SS'." },
+    { "name": "Variantes con CVA", "explanation": "timerVariants/timerIconVariants/timerDisplayVariants (variant/size + loading spin)." }
+  ],
+  "keyConcepts": ["useTimer", "time format", "CVA variants", "compound components"],
+  "anatomy": [
+    { "part": "Timer", "role": "componente principal (forwardRef) que compone Root/Icon/Display con useTimer" },
+    { "part": "TimerRoot / TimerIcon / TimerDisplay", "role": "subcomponentes (forwardRef)" },
+    { "part": "useTimer", "role": "hook con la lógica del tiempo" }
+  ],
+  "implementationOutline": [
+    "useTimer({ loading, onTick, resetOnLoadingChange, format }) -> formattedTime.",
+    "Componer TimerRoot (variant/size) + TimerIcon (Clock, loading spin) + TimerDisplay (time).",
+    "Aplicar variantes con cva; default variant 'default', size 'md', format 'SS.MS'."
+  ],
+  "customizationPoints": [
+    { "name": "loading", "type": "boolean", "description": "Estado running/loading", "default": "false" },
+    { "name": "format", "type": "\"SS.MS\" | \"MM:SS\" | \"HH:MM:SS\"", "description": "Formato del tiempo", "default": "SS.MS" },
+    { "name": "variant", "type": "default | outline | ghost | destructive", "description": "Estilo", "default": "default" },
+    { "name": "size", "type": "sm | md | lg", "description": "Tamaño", "default": "md" },
+    { "name": "onTick", "type": "callback", "description": "Callback por tick (UseTimerOptions)" },
+    { "name": "resetOnLoadingChange", "type": "boolean", "description": "Resetea al cambiar loading", "default": "true" }
+  ],
+  "variations": [
+    { "name": "variantes", "description": "default, outline, ghost, destructive" }
+  ],
+  "gotchas": [],
+  "performanceNotes": "Timer con intervalo interno; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un Timer compound (Timer/TimerRoot/TimerIcon/TimerDisplay) con un hook useTimer (loading, onTick, resetOnLoadingChange, format 'SS.MS'|'MM:SS'|'HH:MM:SS') que devuelva formattedTime; variantes (default/outline/ghost/destructive) y tamaños (sm/md/lg) con cva; ícono Clock que gira en loading." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un modo cuenta-progresiva (stopwatch) además de regresiva." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el hook useTimer con su formateo." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá cva por clases condicionales simples." }
+  ],
+  "artifacts": [
+    { "path": "source/timer.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Timer", "url": "https://www.cult-ui.com/docs/components/timer" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/display/animated-number"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/timer",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/timer.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

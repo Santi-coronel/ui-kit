@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/poll/feature-voting",
+  "slug": "feature-voting",
+  "title": "Feature Voting",
+  "aliases": ["feature upvote list", "feature requests voting"],
+  "kind": "component",
+  "category": "poll",
+  "tags": ["poll", "voting", "upvote", "sorting", "compound"],
+  "keywords": ["useControllableState", "up-vote", "sort by votes", "FeatureVotingValue", "FeatureVoting"],
+
+  "summary": "Lista de features con soporte de up-vote, ordenamiento opcional por conteo de votos, y estado controlado o no controlado (registry: 'List of features with up-vote support, optional sorting by vote count, and controlled or uncontrolled state').",
+  "visualDescription": "Una lista (<ul>) de features con un botón de up-vote y su contador; opcionalmente se ordena por cantidad de votos (asc/desc).",
+  "intent": "Lista de features votables (roadmap/feedback) con up-votes.",
+  "useCases": ["roadmap público votable", "feature requests", "ranking por votos"],
+
+  "techniques": [
+    { "name": "Up-vote con estado controlable", "explanation": "useControllableState maneja value (Record<string,number>) y votedFeatures (Set<string>) controlado/no controlado." },
+    { "name": "Ordenamiento por votos", "explanation": "Group sortBy: 'votes-asc' | 'votes-desc' | 'none'." }
+  ],
+  "keyConcepts": ["useControllableState", "up-vote", "sort by votes", "controlled/uncontrolled"],
+  "anatomy": [
+    { "part": "FeatureVoting.Root", "role": "estado de votos (value/votedFeatures) y disabled" },
+    { "part": "FeatureVoting.Item", "role": "feature votable (value, disabled)" },
+    { "part": "Trigger/Count", "role": "botón de up-vote y contador" },
+    { "part": "Title/Description", "role": "texto del feature" },
+    { "part": "Group", "role": "ordenamiento (sortBy)" },
+    { "part": "useFeatureVoting", "role": "hook de contexto" }
+  ],
+  "implementationOutline": [
+    "FeatureVoting.Root maneja value (Record<string,number>) y votedFeatures (Set<string>) con useControllableState (+ defaults y callbacks).",
+    "Renderizar FeatureVoting.Item por feature, con Trigger (up-vote) y Count.",
+    "Group con sortBy ordena los items por conteo de votos."
+  ],
+  "customizationPoints": [
+    { "name": "value / defaultValue / onValueChange", "type": "FeatureVotingValue (Record<string, number>)", "description": "Conteo de votos controlado/no controlado" },
+    { "name": "votedFeatures / defaultVotedFeatures / onVotedFeaturesChange", "type": "Set<string>", "description": "Features votados por el usuario" },
+    { "name": "disabled", "type": "boolean", "description": "Deshabilita la votación" },
+    { "name": "sortBy (Group)", "type": "\"votes-asc\" | \"votes-desc\" | \"none\"", "description": "Ordenamiento por votos" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Solo estado + render; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@radix-ui/react-use-controllable-state", "role": "state", "why": "Maneja votos y votedFeatures controlado/no controlado." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un FeatureVoting compound (Root/Item/Trigger/Count/Title/Description/Group) con up-vote: value (Record<string,number>) + votedFeatures (Set<string>) vía useControllableState; Group con sortBy 'votes-asc'|'votes-desc'|'none'." },
+    { "id": "variant", "intent": "variant", "text": "Agregá down-vote además de up-vote." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de up-vote + votedFeatures (Set)." },
+    { "id": "convert", "intent": "convert", "text": "Persistí los votos en localStorage." }
+  ],
+  "artifacts": [
+    { "path": "source/feature-voting.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Feature Voting", "url": "https://www.cult-ui.com/docs/components/feature-voting" }
+  ],
+  "relations": {
+    "alternativeTo": ["cult-ui/poll/vote-tally"],
+    "relatedEntries": [
+      "cult-ui/poll/choice-poll",
+      "cult-ui/poll/feature-poll",
+      "cult-ui/poll/poll-widget"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/feature-voting",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/feature-voting.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

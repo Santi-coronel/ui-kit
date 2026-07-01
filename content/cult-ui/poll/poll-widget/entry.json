@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/poll/poll-widget",
+  "slug": "poll-widget",
+  "title": "Poll Widget",
+  "aliases": ["poll widget", "inline popover dialog poll"],
+  "kind": "component",
+  "category": "poll",
+  "tags": ["poll", "widget", "popover", "dialog", "animated", "motion"],
+  "keywords": ["inline/popover/dialog modes", "useControllableState", "results", "animations", "cva"],
+
+  "summary": "Widget de poll con modos inline, popover y dialog, resultados opcionales y animaciones (registry: 'Poll widget with inline, popover, and dialog modes, optional results, and animations').",
+  "visualDescription": "Un poll que se puede mostrar inline, dentro de un popover o en un dialog; con resultados opcionales y transiciones animadas (motion).",
+  "intent": "Poll embebible en distintos contenedores (inline/popover/dialog).",
+  "useCases": ["poll inline en una página", "poll en popover/menu", "poll en modal"],
+
+  "techniques": [
+    { "name": "Modos de presentación", "explanation": "Se renderiza inline, en popover o en dialog según el modo." },
+    { "name": "Estado controlable", "explanation": "useControllableState maneja el estado del poll (controlado/no controlado)." },
+    { "name": "Animaciones con motion", "explanation": "Transiciones con motion." },
+    { "name": "Variantes con CVA", "explanation": "class-variance-authority para variantes de estilo." }
+  ],
+  "keyConcepts": ["inline/popover/dialog modes", "useControllableState", "results", "motion animations"],
+  "anatomy": [
+    { "part": "PollWidget", "role": "widget que renderiza el poll según el modo (inline/popover/dialog)" }
+  ],
+  "implementationOutline": [
+    "Definir el modo (inline | popover | dialog) y renderizar el contenedor correspondiente.",
+    "Manejar el estado del poll con useControllableState.",
+    "Mostrar resultados opcionales.",
+    "Animar transiciones con motion; estilar variantes con cva."
+  ],
+  "customizationPoints": [
+    { "name": "mode", "type": "inline | popover | dialog", "description": "Modo de presentación del widget" },
+    { "name": "showResults", "type": "boolean", "description": "Muestra resultados (según el source)" },
+    { "name": "(estado del poll)", "type": "useControllableState", "description": "Estado controlado/no controlado; props exactas definidas en el source" }
+  ],
+  "variations": [
+    { "name": "modos", "description": "inline, popover, dialog" }
+  ],
+  "gotchas": [],
+  "performanceNotes": "motion + estado; costo bajo-moderado.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "@radix-ui/react-use-controllable-state", "role": "state", "why": "Estado del poll controlado/no controlado." },
+    { "name": "class-variance-authority", "role": "styling", "why": "Variantes de estilo del widget." },
+    { "name": "lucide-react", "role": "utility", "why": "Íconos." },
+    { "name": "motion", "role": "animation", "why": "Transiciones/animaciones del widget." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un PollWidget que se pueda mostrar inline, en popover o en dialog (prop mode), con resultados opcionales, estado vía useControllableState, animaciones con motion y variantes con cva." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un modo 'drawer' además de inline/popover/dialog." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el switch de modos (inline/popover/dialog) y el render del contenedor." },
+    { "id": "convert", "intent": "convert", "text": "Usá el modo dialog con tu componente de Dialog preferido." }
+  ],
+  "artifacts": [
+    { "path": "source/poll-widget.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Poll Widget", "url": "https://www.cult-ui.com/docs/components/poll-widget" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/poll/choice-poll",
+      "cult-ui/poll/feature-poll",
+      "cult-ui/poll/feature-voting",
+      "cult-ui/poll/vote-tally"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/poll-widget",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/poll-widget.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/panel/floating-panel",
+  "slug": "floating-panel",
+  "title": "Floating Panel",
+  "aliases": ["floating panel", "expanding panel"],
+  "kind": "component",
+  "category": "panel",
+  "tags": ["panel", "floating", "backdrop-blur", "animated", "motion", "compound"],
+  "keywords": ["AnimatePresence", "MotionConfig", "Variants", "backdrop blur", "position-aware", "FloatingPanelRoot"],
+
+  "summary": "Panel flotante con backdrop blur y animaciones conscientes de la posición (registry: 'Floating panel component with backdrop blur and position-aware animations').",
+  "visualDescription": "Un trigger que, al activarse, expande un panel flotante con backdrop blur, animado desde su posición de origen (Variants de motion); incluye partes para formulario y acciones.",
+  "intent": "Panel flotante expandible (tipo Family) con formulario/acciones, animado desde el trigger.",
+  "useCases": ["acciones contextuales expandibles", "mini-formulario flotante", "menú flotante animado"],
+
+  "techniques": [
+    { "name": "Animaciones position-aware", "explanation": "Variants de motion + MotionConfig animan el panel desde la posición del trigger." },
+    { "name": "Backdrop blur", "explanation": "El fondo aplica backdrop blur al abrir." },
+    { "name": "Compound components", "explanation": "Root/Trigger/Content + Form/Label/Textarea/Header/Body/Footer/Close/Submit/Button." }
+  ],
+  "keyConcepts": ["AnimatePresence", "motion Variants", "backdrop blur", "position-aware"],
+  "anatomy": [
+    { "part": "FloatingPanelRoot / Trigger / Content", "role": "estructura base del panel" },
+    { "part": "FloatingPanelForm / Label / Textarea", "role": "formulario" },
+    { "part": "FloatingPanelHeader / Body / Footer", "role": "layout del contenido" },
+    { "part": "FloatingPanelCloseButton / SubmitButton / Button", "role": "acciones" }
+  ],
+  "implementationOutline": [
+    "FloatingPanelRoot maneja open/close + la posición del trigger por contexto.",
+    "FloatingPanelContent anima con AnimatePresence + Variants (motion) desde el trigger.",
+    "Aplicar backdrop blur al fondo.",
+    "Componer Form/Header/Body/Footer y acciones."
+  ],
+  "customizationPoints": [
+    { "name": "className", "type": "string", "description": "Override por subcomponente" }
+  ],
+  "variations": [],
+  "gotchas": ["backdrop-blur tiene costo/soporte variable."],
+  "performanceNotes": "Variants de motion + backdrop blur; costo moderado.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "AnimatePresence/MotionConfig/Variants para las animaciones position-aware." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un FloatingPanel compound (Root/Trigger/Content) que expanda un panel flotante con backdrop blur, animado desde la posición del trigger con Variants de motion; incluí Form/Header/Body/Footer y botones Close/Submit." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una posición de origen alternativa (centrado en pantalla)." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo las Variants de motion que animan el panel desde el trigger." },
+    { "id": "convert", "intent": "convert", "text": "Adaptá el panel para abrir como modal a pantalla completa en mobile." }
+  ],
+  "artifacts": [
+    { "path": "source/floating-panel.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry; incluye bloques comentados)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Floating Panel", "url": "https://www.cult-ui.com/docs/components/floating-panel" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/panel/popover",
+      "cult-ui/panel/side-panel",
+      "cult-ui/panel/family-drawer"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/floating-panel",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/floating-panel.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/effect/neumorph-eyebrow",
+  "slug": "neumorph-eyebrow",
+  "title": "Neumorph Eyebrow",
+  "aliases": ["neumorphic eyebrow", "soft-shadow badge"],
+  "kind": "component",
+  "category": "effect",
+  "tags": ["effect", "neumorphism", "eyebrow", "badge", "label", "cva"],
+  "keywords": ["NeumorphEyebrow", "neumorphic", "inset shadow", "intent variants", "eyebrow label"],
+
+  "summary": "Componente 'eyebrow' neumórfico con efectos de sombra suave y estilo moderno (registry: 'Neumorphic eyebrow component with soft shadow effects and modern styling').",
+  "visualDescription": "Una etiqueta pequeña tipo píldora (eyebrow/kicker) con borde fino y sombras neumórficas (inset + drop suave), en variantes de color (default/primary/secondary).",
+  "intent": "Mostrar un pequeño rótulo (eyebrow) con estética neumórfica encima de un título o sección.",
+  "useCases": ["kicker sobre un heading", "badge de sección", "etiqueta decorativa"],
+
+  "techniques": [
+    { "name": "Neumorfismo con box-shadow", "explanation": "Combina shadow inset y drop suave (rgb(244,241,238)) para el relieve neumórfico." },
+    { "name": "Variantes con CVA", "explanation": "neumorphEyebrowVariants (cva) con intent: default/primary/secondary; VariantProps para tipar." }
+  ],
+  "keyConcepts": ["neumorphism", "inset shadow", "cva variants", "eyebrow label"],
+  "anatomy": [
+    { "part": "NeumorphEyebrow", "role": "div (píldora) con la clase de la variante y children" }
+  ],
+  "implementationOutline": [
+    "Definir neumorphEyebrowVariants (cva) con la sombra neumórfica base y variantes intent.",
+    "Renderizar un div con la clase de la variante y children.",
+    "Aceptar className y props extra."
+  ],
+  "customizationPoints": [
+    { "name": "intent", "type": "default | primary | secondary", "description": "Esquema de color de la etiqueta", "default": "default" },
+    { "name": "children", "type": "ReactNode", "description": "Contenido de la etiqueta" },
+    { "name": "className", "type": "string", "description": "Clases adicionales" }
+  ],
+  "variations": [
+    { "name": "intent", "description": "default, primary, secondary" }
+  ],
+  "gotchas": ["El relieve neumórfico depende de un fondo claro acorde (color de sombra rgb(244,241,238))."],
+  "performanceNotes": "Solo CSS (box-shadow); costo nulo.",
+  "difficulty": "beginner",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un NeumorphEyebrow: una píldora pequeña con borde fino y sombras neumórficas (box-shadow inset + drop suave), usando cva (neumorphEyebrowVariants) con intent default/primary/secondary; props children, intent, className." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una variante 'dark' con sombras para fondo oscuro." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la receta de box-shadow neumórfica." },
+    { "id": "explain", "intent": "explain", "text": "Explicá cómo la combinación inset + drop crea el efecto neumórfico." }
+  ],
+  "artifacts": [
+    { "path": "source/neumorph-eyebrow.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Neumorph Eyebrow", "url": "https://www.cult-ui.com/docs/components/neumorph-eyebrow" }
+  ],
+  "relations": {},
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/neumorph-eyebrow",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/neumorph-eyebrow.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/hero/hero-heatmap",
+  "slug": "hero-heatmap",
+  "title": "Hero Heatmap",
+  "aliases": ["heatmap hero", "heatmap shader hero"],
+  "kind": "section",
+  "category": "hero",
+  "tags": ["hero", "shader", "heatmap", "background", "animated", "paper-design"],
+  "keywords": ["paper design shaders", "Heatmap shader", "image-driven shader", "split-layout hero", "tech stack badges"],
+
+  "summary": "Hero de layout dividido con un visual de heatmap animado derivado de una imagen, generado por el shader Heatmap de @paper-design/shaders-react; contenido a la izquierda y visual a la derecha.",
+  "visualDescription": "Heatmap animado a partir de la imagen /cult-icon.svg, paleta de 7 colores (azul oscuro a magenta) sobre fondo negro (#000000), con contour 0.5 e inner/outer glow.",
+  "intent": "Hero técnico y vistoso, con un fondo generativo derivado de un logo/ícono.",
+  "useCases": ["landing de producto", "hero de sitio", "portada con marca/ícono"],
+
+  "techniques": [
+    { "name": "Shader visual vía librería", "explanation": "Renderiza el componente <Heatmap> de @paper-design/shaders-react como visual del hero." },
+    { "name": "Shader derivado de imagen", "explanation": "El visual se genera a partir de una imagen (image: /cult-icon.svg)." },
+    { "name": "Layout responsivo desktop/mobile", "explanation": "Visual a la derecha en desktop; fondo en mobile (style 100%)." }
+  ],
+  "keyConcepts": ["paper design shaders", "Heatmap shader", "image-driven shader", "split-layout hero", "glow"],
+  "anatomy": [
+    { "part": "Panel de contenido (izquierda)", "role": "título, subtítulo, descripción, CTA y tech badges" },
+    { "part": "Visual de shader (derecha, desktop)", "role": "<Heatmap> animado derivado de imagen" },
+    { "part": "Fondo mobile", "role": "shader full-height/width bajo el contenido" }
+  ],
+  "implementationOutline": [
+    "Instalar @paper-design/shaders-react y los registry deps badge y button.",
+    "Construir el layout split con Tailwind.",
+    "Renderizar <Heatmap> en el panel derecho (desktop), con image apuntando a un asset (ej. /cult-icon.svg).",
+    "En mobile, usar el shader como fondo con style height/width 100%.",
+    "Pasar props vía desktopShaderProps / mobileShaderProps.",
+    "Componer CTA y tech badges."
+  ],
+  "customizationPoints": [
+    { "name": "desktopShaderProps", "type": "object", "description": "Props del shader en desktop", "default": "image /cult-icon.svg, 7 colores (azul oscuro a magenta), colorBack #000000, contour 0.5, angle 0, noise 0, innerGlow 0.5, outerGlow 0.5, speed 1, scale 0.55" },
+    { "name": "mobileShaderProps", "type": "object", "description": "Props del shader en mobile", "default": "image /cult-icon.svg, misma paleta, innerGlow 0.4, outerGlow 0.35, speed 0.85, scale 0.68, style 100%" },
+    { "name": "image", "type": "string", "description": "Imagen base del heatmap", "default": "/cult-icon.svg" },
+    { "name": "CTA", "type": "slot", "description": "Botón de call-to-action configurable" }
+  ],
+  "variations": [
+    { "name": "otros shaders del set", "description": "Misma estructura con un shader distinto: Dithering, ColorPanels, StaticRadialGradient o LiquidMetal (ver alternativeTo)." }
+  ],
+  "gotchas": [
+    "Requiere una imagen base (image); cambiarla altera el visual.",
+    "Requiere los componentes shadcn badge y button (registryDependencies)."
+  ],
+  "performanceNotes": "Visual GPU-bound; mobile reduce glow/speed y sube scale.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "@paper-design/shaders-react", "role": "rendering", "why": "Provee el componente <Heatmap> que renderiza el visual del hero." }
+  ],
+  "externalDependencies": [
+    { "type": "registry", "source": "shadcn", "name": "badge" },
+    { "type": "registry", "source": "shadcn", "name": "button" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un hero de layout dividido con el shader <Heatmap> de @paper-design/shaders-react a la derecha (image /cult-icon.svg, paleta azul-a-magenta, fondo negro) y contenido + CTA + tech badges a la izquierda." },
+    { "id": "variant", "intent": "variant", "text": "Cambiá la imagen base del heatmap por mi logo y ajustá inner/outer glow." },
+    { "id": "convert", "intent": "convert", "text": "Adaptá este hero a React + Vite manteniendo @paper-design/shaders-react." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el visual <Heatmap> con sus props e image." },
+    { "id": "remix", "intent": "remix", "text": "Reemplazá Heatmap por LiquidMetal usando la misma imagen base." }
+  ],
+  "artifacts": [
+    { "path": "source/hero-heatmap.tsx", "role": "component", "language": "tsx", "description": "Componente del hero (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Hero Heatmap", "url": "https://www.cult-ui.com/docs/components/hero-heatmap" },
+    { "title": "Paper Design — shaders-react", "url": "https://github.com/paper-design/shaders" }
+  ],
+  "relations": {
+    "alternativeTo": [
+      "cult-ui/hero/hero-dithering",
+      "cult-ui/hero/hero-color-panel",
+      "cult-ui/hero/hero-static-radial-gradient",
+      "cult-ui/hero/hero-liquid-metal"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/hero-heatmap",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-27",
+    "upstreamRef": "registry r/hero-heatmap.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

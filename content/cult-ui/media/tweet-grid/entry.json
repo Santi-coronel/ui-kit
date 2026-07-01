@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/media/tweet-grid",
+  "slug": "tweet-grid",
+  "title": "Tweet Grid",
+  "aliases": ["tweets grid", "social cards grid"],
+  "kind": "component",
+  "category": "media",
+  "tags": ["media", "tweets", "grid", "masonry", "columns", "cva"],
+  "keywords": ["TweetGrid", "columns 1-5", "spacing", "masonry columns", "tweets: string[]"],
+
+  "summary": "Layout en grilla para mostrar tarjetas de contenido tipo tweet (registry: 'Grid layout component for displaying tweet-like content cards').",
+  "visualDescription": "Una grilla tipo masonry (CSS columns) de tarjetas tipo tweet; columnas responsivas (1–5) y espaciado configurable entre ítems.",
+  "intent": "Mostrar una colección de tweets (por id) en una grilla masonry responsiva.",
+  "useCases": ["muro de testimonios/tweets", "social proof en landing", "galería de citas"],
+
+  "techniques": [
+    { "name": "Masonry con CSS columns", "explanation": "tweetGridVariants (cva) mapea columns 1–5 a columns-N responsivas; tweetItemVariants aplica break-inside-avoid y spacing (sm/md/lg)." },
+    { "name": "Render por id", "explanation": "tweets: string[] (ids); cada id se renderiza como una tarjeta." }
+  ],
+  "keyConcepts": ["masonry columns", "responsive columns", "cva variants", "tweet ids"],
+  "anatomy": [
+    { "part": "TweetGrid", "role": "contenedor con CSS columns que mapea los tweets a tarjetas" }
+  ],
+  "implementationOutline": [
+    "Definir tweetGridVariants (columns 1–5, default 3) y tweetItemVariants (spacing sm/md/lg, break-inside-avoid).",
+    "Recibir tweets: string[] (ids).",
+    "Renderizar cada tweet como una tarjeta dentro de la grilla de columnas."
+  ],
+  "customizationPoints": [
+    { "name": "tweets", "type": "string[]", "description": "Ids de los tweets a mostrar" },
+    { "name": "columns", "type": "1 | 2 | 3 | 4 | 5", "description": "Cantidad de columnas (responsivas)", "default": "3" },
+    { "name": "spacing", "type": "sm | md | lg", "description": "Espacio vertical entre ítems", "default": "md" },
+    { "name": "className", "type": "string", "description": "Clases adicionales" }
+  ],
+  "variations": [
+    { "name": "columns", "description": "1, 2, 3, 4, 5" },
+    { "name": "spacing", "description": "sm, md, lg" }
+  ],
+  "gotchas": [
+    "El registry incluye un MockTweet placeholder en el source (comentario: 'to avoid react-tweet CSS import issues'); no renderiza tweets reales de react-tweet."
+  ],
+  "performanceNotes": "Layout con CSS columns; costo nulo.",
+  "difficulty": "beginner",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un TweetGrid con cva: tweetGridVariants (columns 1–5, default 3, responsivas) y tweetItemVariants (spacing sm/md/lg, break-inside-avoid); props tweets: string[], columns, spacing, className; renderizá cada id como una tarjeta en una grilla masonry (CSS columns)." },
+    { "id": "variant", "intent": "variant", "text": "Conectá cada id a react-tweet real en vez del placeholder." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el layout masonry (columns + break-inside-avoid)." },
+    { "id": "convert", "intent": "convert", "text": "Convertí la grilla a CSS grid con altura fija por tarjeta." }
+  ],
+  "artifacts": [
+    { "path": "source/tweet-grid.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Tweet Grid", "url": "https://www.cult-ui.com/docs/components/tweet-grid" }
+  ],
+  "relations": {},
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/tweet-grid",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/tweet-grid.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/effect/dither-image",
+  "slug": "dither-image",
+  "title": "Dither Image",
+  "aliases": ["dithered image", "bayer dither image"],
+  "kind": "component",
+  "category": "effect",
+  "tags": ["effect", "dither", "bayer", "image", "next-image", "compound"],
+  "keywords": ["dither-plugin", "CSS Bayer dither", "next/image", "reveal mask", "compound component", "forwardRef"],
+
+  "summary": "Figura de imagen compound (Next.js) con dither de Bayer por CSS vía dither-plugin, overlays de revelado parcial y props de ajuste tipadas (registry: 'Compound Next.js image figure with CSS Bayer dither via dither-plugin, partial reveal overlays, and typed tuning props').",
+  "visualDescription": "Una imagen (next/image) con un efecto de dithering Bayer aplicado por CSS (dither-plugin, vía custom props --dither-*), con overlays que revelan parcialmente la imagen 'limpia' mediante máscaras de gradiente.",
+  "intent": "Mostrar una imagen con estética de dithering y revelado parcial.",
+  "useCases": ["imagen con estética retro/dither", "reveal de imagen limpia↔dither", "media decorativa"],
+
+  "techniques": [
+    { "name": "CSS Bayer dither (dither-plugin)", "explanation": "Aplica dithering vía la utilidad Tailwind dither-plugin usando custom properties --dither-* (Safari-compatible, sin canvas)." },
+    { "name": "Overlays de revelado por máscara", "explanation": "DitherImageReveal/Overlay revelan la imagen limpia con máscaras de gradiente direccionales (l/r/t/b/diagonales/radial)." },
+    { "name": "Compound components", "explanation": "Figure + Frame + Content (next/image) + Overlay + Reveal + Caption, varios con forwardRef." }
+  ],
+  "keyConcepts": ["CSS Bayer dither", "dither-plugin", "next/image", "reveal mask", "compound components"],
+  "anatomy": [
+    { "part": "DitherImage", "role": "<figure> wrapper (sin filtro)" },
+    { "part": "DitherImageFrame", "role": "superficie con el dither (props de ajuste)" },
+    { "part": "DitherImageContent", "role": "next/image dentro del frame" },
+    { "part": "DitherImageReveal / DitherImageOverlay", "role": "revelado parcial por máscara" },
+    { "part": "DitherImageCaption", "role": "caption de la figura" }
+  ],
+  "implementationOutline": [
+    "Importar dither-plugin (utilidad Tailwind) y exponer custom props --dither-*.",
+    "DitherImage (<figure>) agrupa Frame + Caption.",
+    "DitherImageFrame aplica las clases dither-{size} y variables (grayscale/contrast/brightness/blur/opacity).",
+    "DitherImageContent renderiza next/image (object-cover).",
+    "DitherImageOverlay/Reveal aplican máscaras de gradiente (direction/from/to) para el revelado parcial."
+  ],
+  "customizationPoints": [
+    { "name": "size", "type": "DitherSize", "description": "Tamaño de celda del dither: xs|sm|md|lg|xl|2xl", "default": "lg" },
+    { "name": "aspectRatio", "type": "DitherAspectRatio", "description": "square|video|portrait|wide o cualquier aspect-ratio" },
+    { "name": "grayscale", "type": "number", "description": "--dither-gray (0=color,1=grayscale)", "default": "1" },
+    { "name": "contrast", "type": "number", "description": "--dither-contrast (CSS contrast())", "default": "120" },
+    { "name": "brightness", "type": "number", "description": "--dither-bright", "default": "1" },
+    { "name": "blur", "type": "number | string", "description": "--dither-blur", "default": "0" },
+    { "name": "opacity", "type": "number", "description": "--dither-opacity (0-1)", "default": "1" },
+    { "name": "rounded", "type": "boolean | string", "description": "Redondeo del frame" },
+    { "name": "invertOnDark", "type": "boolean", "description": "dark:invert del dither + counter-invert de la imagen" },
+    { "name": "direction (Overlay)", "type": "DitherRevealDirection", "description": "Eje de la máscara: l|r|t|b|diagonales|radial", "default": "r" },
+    { "name": "from / to (Overlay)", "type": "number", "description": "Rango de la máscara (0-100)", "default": "0 / 65" }
+  ],
+  "variations": [],
+  "gotchas": ["Requiere instalar e importar dither-plugin (Tailwind).", "Usa next/image (proyecto Next o adaptar)."],
+  "performanceNotes": "Dither por CSS (filter/custom props), sin canvas; Safari-compatible.",
+  "difficulty": "advanced",
+
+  "framework": ["react", "next"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [
+    { "name": "dither-plugin", "role": "styling", "why": "Utilidad Tailwind que aplica el dither de Bayer vía custom properties --dither-*." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un set compound DitherImage (figure) con DitherImageFrame (dither Bayer por CSS vía dither-plugin, props size/grayscale/contrast/brightness/blur/opacity), DitherImageContent (next/image) y DitherImageOverlay/Reveal con máscaras de gradiente (direction/from/to) para revelado parcial." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un revelado radial desde el centro (direction 'radial')." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo las custom properties --dither-* y el mapeo size -> clase dither-{size}." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá next/image por <img> para usarlo fuera de Next." }
+  ],
+  "artifacts": [
+    { "path": "source/dither-image.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Dither Image", "url": "https://www.cult-ui.com/docs/components/dither-image" },
+    { "title": "dither-plugin", "url": "https://github.com/flornkm/dither-plugin" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/effect/edge-blur",
+      "cult-ui/effect/distorted-glass",
+      "cult-ui/effect/shader-lens-blur",
+      "cult-ui/effect/grid-beam",
+      "cult-ui/hero/hero-dithering"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/dither-image",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/dither-image.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

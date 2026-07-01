@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/carousel/feature-carousel",
+  "slug": "feature-carousel",
+  "title": "Feature Carousel",
+  "aliases": ["feature steps carousel", "animated feature carousel"],
+  "kind": "component",
+  "category": "carousel",
+  "tags": ["carousel", "feature", "steps", "animated", "motion"],
+  "keywords": ["feature steps", "animated step images", "AnimationPreset", "ImageSet", "motion"],
+
+  "summary": "Carousel de features con transiciones suaves y layouts configurables; presenta pasos (steps) con imágenes animadas (registry: 'Feature carousel component with smooth transitions and customizable layouts').",
+  "visualDescription": "Un carrusel de features por pasos: cada step muestra imágenes posicionadas con clases configurables (step1img1Class…step4imgClass) que animan según un preset, sobre una card con título/descripción.",
+  "intent": "Mostrar features de un producto en pasos animados.",
+  "useCases": ["sección de features", "tour de producto por pasos", "landing con showcase"],
+
+  "techniques": [
+    { "name": "Pasos con imágenes animadas", "explanation": "AnimatedStepImage anima cada imagen (preset: AnimationPreset, delay, onAnimationComplete) con motion/react." },
+    { "name": "Layout por clases de step", "explanation": "Clases configurables por imagen y step (step1img1Class…step4imgClass) para posicionar." }
+  ],
+  "keyConcepts": ["feature steps", "animated step images", "AnimationPreset", "ImageSet"],
+  "anatomy": [
+    { "part": "FeatureCarousel", "role": "componente raíz (extiende CardProps: title/description/bgClass)" },
+    { "part": "AnimatedStepImage", "role": "imagen animada por step (preset/delay)" },
+    { "part": "StepImage", "role": "imagen base (src/alt/width/height)" }
+  ],
+  "implementationOutline": [
+    "Definir CardProps (title/description/bgClass) y el set de imágenes (ImageSet).",
+    "Para cada step, renderizar imágenes con clases configurables (stepNimgMClass).",
+    "Animar cada imagen con AnimatedStepImage (preset: AnimationPreset, delay) usando motion/react.",
+    "Encadenar steps con onAnimationComplete."
+  ],
+  "customizationPoints": [
+    { "name": "title", "type": "string", "description": "Título de la card (CardProps)" },
+    { "name": "description", "type": "string", "description": "Descripción (CardProps)" },
+    { "name": "bgClass", "type": "string", "description": "Clase de fondo (CardProps)" },
+    { "name": "image", "type": "ImageSet", "description": "Conjunto de imágenes por step" },
+    { "name": "step1img1Class … step4imgClass", "type": "string", "description": "Clases de posición por imagen y step" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Animaciones por step con motion; costo moderado según cantidad de imágenes.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Anima las imágenes de cada step (AnimatedStepImage)." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un FeatureCarousel por pasos: una card (title/description/bgClass) con un set de imágenes (ImageSet) donde cada step posiciona imágenes con clases configurables (stepNimgMClass) y las anima con un preset (AnimationPreset, delay) usando motion/react, encadenando con onAnimationComplete." },
+    { "id": "variant", "intent": "variant", "text": "Agregá controles para avanzar/retroceder de step manualmente." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo AnimatedStepImage con su preset y delay." },
+    { "id": "convert", "intent": "convert", "text": "Reescribí las animaciones de step con CSS keyframes." }
+  ],
+  "artifacts": [
+    { "path": "source/feature-carousel.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Feature Carousel", "url": "https://www.cult-ui.com/docs/components/feature-carousel" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/carousel/three-d-carousel",
+      "cult-ui/carousel/loading-carousel",
+      "cult-ui/carousel/logo-carousel"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/feature-carousel",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/feature-carousel.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

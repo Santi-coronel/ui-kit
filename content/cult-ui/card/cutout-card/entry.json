@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/card/cutout-card",
+  "slug": "cutout-card",
+  "title": "Cutout Card",
+  "aliases": ["cutout corner card", "image cutout card"],
+  "kind": "component",
+  "category": "card",
+  "tags": ["card", "image", "cutout", "hover", "reveal", "motion"],
+  "keywords": ["cutout corners", "controllable state", "reveal on hover", "gradient overlay", "compound components"],
+
+  "summary": "Image card con esquinas recortadas (cutout corners SVG), movimiento en hover, labels/pins inset y acciones que se revelan en hover; el estado de hover es controlable (controlled/uncontrolled).",
+  "visualDescription": "Tarjeta de imagen con esquinas recortadas mediante máscaras SVG curvas; en hover la imagen escala, aparece un overlay de gradiente y una zona de acciones se desliza hacia arriba con fade-in. Incluye tiras inset para labels tipo 'Featured'/'New' y pins.",
+  "intent": "Card de imagen vistosa con acciones reveladas en hover y badges/labels.",
+  "useCases": ["tarjeta de producto con acciones", "galería con labels", "card destacada con CTA on-hover"],
+
+  "techniques": [
+    { "name": "Esquinas recortadas (SVG)", "explanation": "CutoutCorner usa máscaras SVG curvas decorativas (prop size = viewBox)." },
+    { "name": "Estado de hover controlable", "explanation": "hovered/defaultHovered/onHoveredChange + trackPointerHover (vía @radix-ui/react-use-controllable-state)." },
+    { "name": "Reveal en hover", "explanation": "CutoutCardAction se desliza y aparece con fade-in (revealOnHover)." },
+    { "name": "Overlay de gradiente + scale de imagen", "explanation": "CutoutCardOverlay (gradiente) y CutoutCardImage (Next Image) que escala en hover." }
+  ],
+  "keyConcepts": ["cutout corners", "controllable state", "reveal on hover", "gradient overlay", "compound components"],
+  "anatomy": [
+    { "part": "CutoutCard", "role": "wrapper raíz; maneja hover por contexto + transiciones motion" },
+    { "part": "CutoutCardMedia / CutoutCardImage", "role": "media; Next Image con scale en hover" },
+    { "part": "CutoutCardContent / CutoutCardFooter", "role": "layout de contenido" },
+    { "part": "CutoutCardOverlay", "role": "overlay de gradiente" },
+    { "part": "CutoutCorner", "role": "máscaras SVG de esquina (size = viewBox, default 32)" },
+    { "part": "CutoutCardInsetLabel / CutoutCardPin", "role": "tiras absolutas para labels (Featured/New)" },
+    { "part": "CutoutCardAction", "role": "zona de acciones que se revela en hover (revealOnHover, default true)" }
+  ],
+  "implementationOutline": [
+    "Crear CutoutCard raíz que maneje hover por contexto (controllable: hovered/defaultHovered/onHoveredChange, trackPointerHover).",
+    "Renderizar CutoutCardMedia/Image (Next Image) con scale en hover y CutoutCardOverlay (gradiente).",
+    "Dibujar CutoutCorner con máscaras SVG curvas (prop size).",
+    "Agregar CutoutCardInsetLabel y CutoutCardPin para labels absolutas.",
+    "Agregar CutoutCardAction que se desliza y aparece en hover (revealOnHover).",
+    "Orquestar las transiciones con motion (Framer Motion)."
+  ],
+  "customizationPoints": [
+    { "name": "hovered / defaultHovered / onHoveredChange", "type": "controllable", "description": "Estado de hover controlado o no controlado" },
+    { "name": "trackPointerHover", "type": "boolean", "description": "Habilita hover por puntero", "default": "true" },
+    { "name": "revealOnHover", "type": "boolean", "description": "Visibilidad de CutoutCardAction", "default": "true" },
+    { "name": "size", "type": "number", "description": "viewBox de CutoutCorner", "default": "32" }
+  ],
+  "variations": [],
+  "gotchas": ["Usa Next.js Image en CutoutCardImage.", "El estado de hover puede ser controlado externamente (controllable state)."],
+  "performanceNotes": "Animaciones con motion (Framer Motion); las esquinas son SVG (sin costo de imagen).",
+  "difficulty": "advanced",
+
+  "framework": ["react", "next"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Transiciones de hover, reveal y scale (Framer Motion)." },
+    { "name": "@radix-ui/react-use-controllable-state", "role": "state", "why": "Estado de hover controlado/no controlado." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá una image card con esquinas recortadas (máscaras SVG), estado de hover controlable (hovered/defaultHovered/onHoveredChange con @radix-ui/react-use-controllable-state), overlay de gradiente, imagen que escala en hover, labels/pins inset y una zona de acciones que se revela en hover (revealOnHover), animada con motion." },
+    { "id": "variant", "intent": "variant", "text": "Hacé que las acciones se revelen siempre (revealOnHover=false) y agregá un pin 'New'." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el CutoutCorner (máscara SVG de esquina) con su prop size." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá next/image por <img> para usar la card fuera de Next." }
+  ],
+  "artifacts": [
+    { "path": "source/cutout-card.tsx", "role": "component", "language": "tsx", "description": "Componente de la card (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Cutout Card", "url": "https://www.cult-ui.com/docs/components/cutout-card" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/card/texture-card",
+      "cult-ui/card/shift-card",
+      "cult-ui/card/minimal-card"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/cutout-card",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-28",
+    "upstreamRef": "registry r/cutout-card.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

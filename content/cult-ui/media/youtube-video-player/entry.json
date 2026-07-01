@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/media/youtube-video-player",
+  "slug": "youtube-video-player",
+  "title": "Youtube Video Player",
+  "aliases": ["youtube player", "expandable youtube embed"],
+  "kind": "component",
+  "category": "media",
+  "tags": ["media", "video", "youtube", "embed", "expandable", "motion"],
+  "keywords": ["youtube iframe embed", "custom controls", "layoutId expand", "thumbnail", "YouTubePlayer"],
+
+  "summary": "Reproductor de YouTube con controles custom y animaciones suaves (registry: 'YouTube video player component with custom controls and smooth animations').",
+  "visualDescription": "Muestra un thumbnail con botón de play y título; al activarse expande (layoutId) y embebe el video de YouTube vía iframe (youtube.com/embed/<id>) con controles custom.",
+  "intent": "Reproductor de YouTube expandible con UI custom.",
+  "useCases": ["video de YouTube embebido", "player expandible en una card", "demo/tutorial en YouTube"],
+
+  "techniques": [
+    { "name": "Embed de YouTube (iframe)", "explanation": "Embebe https://www.youtube.com/embed/<id> con parámetros (autoplay, rel=0, modestbranding); parsea URLs youtube.com/youtu.be." },
+    { "name": "Expansión animada con layoutId", "explanation": "Las piezas (player/content/thumbnail/title/controls) comparten layoutId para morfear al expandir (motion)." },
+    { "name": "Controles custom", "explanation": "YouTubePlayerControls (expand/play) sobre el thumbnail/iframe." }
+  ],
+  "keyConcepts": ["youtube iframe embed", "layoutId expand", "custom controls", "thumbnail overlay"],
+  "anatomy": [
+    { "part": "YouTubePlayer", "role": "componente raíz (videoId, thumbnail, controles)" },
+    { "part": "YouTubePlayerControls", "role": "controles custom (expand/play)" },
+    { "part": "<iframe>", "role": "embed de YouTube al reproducir" }
+  ],
+  "implementationOutline": [
+    "Recibir videoId (acepta youtube.com/youtu.be o id directo) y customThumbnail opcional.",
+    "Mostrar thumbnail + play button + title.",
+    "Al expandir (defaultExpanded/toggle), morfear con layoutId (motion) y montar el <iframe> de youtube embed.",
+    "Renderizar controles custom (YouTubePlayerControls).",
+    "Permitir override de estilos por las className por parte (container/thumbnail/playButton/controls/...)."
+  ],
+  "customizationPoints": [
+    { "name": "videoId", "type": "string", "description": "ID o URL de YouTube (requerido)" },
+    { "name": "title", "type": "string", "description": "Título mostrado" },
+    { "name": "defaultExpanded", "type": "boolean", "description": "Inicia expandido" },
+    { "name": "customThumbnail", "type": "string", "description": "Thumbnail propio" },
+    { "name": "className props", "type": "string", "description": "Override por parte: container/expanded/thumbnail/playButton/playIcon/title/controls/expandButton/backdrop/player" }
+  ],
+  "variations": [],
+  "gotchas": ["Depende del embed de YouTube (iframe) y sus políticas."],
+  "performanceNotes": "El iframe se monta al reproducir; thumbnail liviano en reposo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Expansión animada con layoutId y transiciones." }
+  ],
+  "externalDependencies": [
+    { "type": "registry", "source": "shadcn", "name": "button" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un YouTubePlayer que muestre un thumbnail + play button + title y, al expandir, morfee con layoutId (motion) y embeba https://www.youtube.com/embed/<id> en un <iframe>; parseá videoId desde youtube.com/youtu.be; controles custom (YouTubePlayerControls); override de estilos por className por parte." },
+    { "id": "variant", "intent": "variant", "text": "Agregá soporte para playlists además de un solo video." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el parser de videoId (youtube.com/youtu.be -> id)." },
+    { "id": "convert", "intent": "convert", "text": "Adaptalo para embeber Vimeo en vez de YouTube." }
+  ],
+  "artifacts": [
+    { "path": "source/youtube-video-player.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Youtube Video Player", "url": "https://www.cult-ui.com/docs/components/youtube-video-player" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/media/hover-video-player"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/youtube-video-player",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/youtube-video-player.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

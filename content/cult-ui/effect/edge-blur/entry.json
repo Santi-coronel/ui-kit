@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/effect/edge-blur",
+  "slug": "edge-blur",
+  "title": "Edge Blur",
+  "aliases": ["screen edge blur", "soft edge fade"],
+  "kind": "effect",
+  "category": "effect",
+  "tags": ["effect", "blur", "backdrop-blur", "gradient-mask", "edge"],
+  "keywords": ["backdrop-blur", "gradient mask", "soft edge", "EdgeBlur", "TopBlur", "BottomBlur"],
+
+  "summary": "Capas apiladas de backdrop-blur con una máscara de gradiente para suavizar el borde superior o inferior de la pantalla (registry: 'Stacked backdrop-blur layers with a gradient mask for soft top or bottom screen edges').",
+  "visualDescription": "Una franja en el borde (top o bottom) con varias capas de backdrop-blur enmascaradas por un gradiente, creando un desenfoque suave que se desvanece.",
+  "intent": "Suavizar el borde superior/inferior de una vista con un blur degradado.",
+  "useCases": ["fade del borde inferior en scroll", "ocultar el corte de una lista", "suavizar header/footer"],
+
+  "techniques": [
+    { "name": "Backdrop-blur apilado", "explanation": "Varias capas de backdrop-blur superpuestas." },
+    { "name": "Máscara de gradiente", "explanation": "Una gradient mask hace que el blur se desvanezca hacia el centro." }
+  ],
+  "keyConcepts": ["backdrop-blur", "gradient mask", "soft edge"],
+  "anatomy": [
+    { "part": "EdgeBlur", "role": "componente principal (position top|bottom)" },
+    { "part": "TopBlur / BottomBlur", "role": "variantes exportadas para cada borde" }
+  ],
+  "implementationOutline": [
+    "Posicionar una franja absoluta en el borde (top o bottom) con una altura dada.",
+    "Apilar varias capas de backdrop-blur.",
+    "Aplicar una máscara de gradiente para desvanecer el blur."
+  ],
+  "customizationPoints": [
+    { "name": "position", "type": "\"top\" | \"bottom\"", "description": "Borde a suavizar", "default": "bottom" },
+    { "name": "height", "type": "number", "description": "Altura de la franja", "default": "75" }
+  ],
+  "variations": [
+    { "name": "TopBlur / BottomBlur", "description": "Exports dedicados para borde superior e inferior" }
+  ],
+  "gotchas": ["backdrop-blur tiene soporte variable y costo en algunos navegadores/dispositivos."],
+  "performanceNotes": "Backdrop-blur puede ser costoso; usar alturas moderadas.",
+  "difficulty": "beginner",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un EdgeBlur: una franja en el borde (position 'top'|'bottom', height por defecto 75) con capas apiladas de backdrop-blur enmascaradas por un gradiente para un desenfoque suave que se desvanece. Exportá también TopBlur y BottomBlur." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un EdgeBlur lateral (left/right)." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la máscara de gradiente usada para desvanecer el blur." },
+    { "id": "convert", "intent": "convert", "text": "Convertilo en un componente framework-agnóstico (HTML + CSS puro)." }
+  ],
+  "artifacts": [
+    { "path": "source/edge-blur.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Edge Blur", "url": "https://www.cult-ui.com/docs/components/edge-blur" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/effect/shader-lens-blur",
+      "cult-ui/effect/distorted-glass",
+      "cult-ui/effect/dither-image",
+      "cult-ui/effect/grid-beam"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/edge-blur",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/edge-blur.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

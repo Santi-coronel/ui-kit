@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/effect/grid-beam",
+  "slug": "grid-beam",
+  "title": "Grid Beam",
+  "aliases": ["grid beam animation", "canvas grid beam"],
+  "kind": "effect",
+  "category": "effect",
+  "tags": ["effect", "canvas", "grid", "beam", "headless", "palette"],
+  "keywords": ["canvas getContext", "useGridBeam", "palette presets", "SVG dividers", "headless", "GridBeamCanvas"],
+
+  "summary": "Animación de grid beam en canvas con presets de paleta, divisores SVG y piezas headless componibles vía useGridBeam (registry: 'Canvas grid beam animation with palette presets, SVG dividers, and composable headless pieces via useGridBeam').",
+  "visualDescription": "Una grilla con un haz/beam animado dibujado en <canvas>, con paletas predefinidas (PALETTES), divisores SVG y un layout componible (canvas + dividers + content).",
+  "intent": "Fondo/efecto de grilla con haz animado, componible y con paletas.",
+  "useCases": ["fondo de sección con haz animado", "separadores con grilla", "hero decorativo headless"],
+
+  "techniques": [
+    { "name": "Beam en canvas 2D", "explanation": "Dibuja el haz/grilla en <canvas> (getContext('2d', { alpha: true }))." },
+    { "name": "Hook headless useGridBeam", "explanation": "useGridBeam expone la lógica para componer GridBeamCanvas/Dividers/Content por separado." },
+    { "name": "Paletas + divisores SVG", "explanation": "PALETTES (presets) y GridBeamDividers (SVG) para tematizar y separar." }
+  ],
+  "keyConcepts": ["canvas 2D", "headless hook", "palette presets", "SVG dividers"],
+  "anatomy": [
+    { "part": "GridBeam", "role": "componente compuesto listo para usar" },
+    { "part": "useGridBeam", "role": "hook headless con la lógica del beam" },
+    { "part": "GridBeamCanvas", "role": "canvas del beam (forwardRef)" },
+    { "part": "GridBeamDividers", "role": "divisores SVG" },
+    { "part": "GridBeamContent", "role": "contenido sobre la grilla" }
+  ],
+  "implementationOutline": [
+    "Definir PALETTES (presets de color) y los tipos (RGB, PaletteBand, …).",
+    "useGridBeam: manejar el render del canvas (getContext 2d) y la animación del beam.",
+    "Componer GridBeamCanvas + GridBeamDividers (SVG) + GridBeamContent, o usar GridBeam directo.",
+    "Resolver la paleta según theme (dark/light/auto) con resolveGridBeamPalette."
+  ],
+  "customizationPoints": [
+    { "name": "palette", "type": "GridBeamPaletteKey", "description": "Preset de paleta (claves de PALETTES)" },
+    { "name": "theme", "type": "\"dark\" | \"light\" | \"auto\"", "description": "Esquema de color (GridBeamThemeProp)" },
+    { "name": "UseGridBeamOptions", "type": "object", "description": "Opciones del hook useGridBeam (campos definidos en el source; no listados aquí para no inferir)" }
+  ],
+  "variations": [],
+  "gotchas": ["Render en canvas con animación; ajustar en dispositivos lentos."],
+  "performanceNotes": "Canvas 2D animado; piezas headless permiten controlar el costo.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un efecto Grid Beam: un hook headless useGridBeam que dibuje un haz/grilla en <canvas> (getContext 2d), con presets de paleta (PALETTES), divisores SVG (GridBeamDividers) y piezas componibles (GridBeamCanvas/Content). Soportá theme dark/light/auto." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una paleta nueva a PALETTES y un divisor SVG distinto." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el hook useGridBeam con su lógica de canvas." },
+    { "id": "convert", "intent": "convert", "text": "Usá las piezas headless (useGridBeam + GridBeamCanvas) para un layout propio." }
+  ],
+  "artifacts": [
+    { "path": "source/grid-beam.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Grid Beam", "url": "https://www.cult-ui.com/docs/components/grid-beam" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/effect/edge-blur",
+      "cult-ui/effect/distorted-glass",
+      "cult-ui/effect/shader-lens-blur",
+      "cult-ui/effect/dither-image"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/grid-beam",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/grid-beam.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

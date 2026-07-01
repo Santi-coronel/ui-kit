@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/panel/family-drawer",
+  "slug": "family-drawer",
+  "title": "Family Drawer",
+  "aliases": ["multi-view drawer", "apple family drawer"],
+  "kind": "component",
+  "category": "panel",
+  "tags": ["panel", "drawer", "multi-view", "vaul", "animated", "motion"],
+  "keywords": ["vaul Drawer", "multi-view", "view navigation", "useMeasure", "AnimatePresence popLayout", "ViewsRegistry"],
+
+  "summary": "Drawer multi-vista con animaciones suaves, navegación entre vistas y vistas de contenido configurables (registry: 'A multi-view drawer component with smooth animations, view navigation, and customizable content views').",
+  "visualDescription": "Un drawer (vaul) que navega entre múltiples vistas con animación de altura (useMeasure) y transición entre vistas (AnimatePresence mode popLayout, custom=view); estilo Apple 'Family'.",
+  "intent": "Drawer con múltiples vistas navegables (flujos cortos tipo Apple Family).",
+  "useCases": ["flujo multi-paso en drawer", "menú de acciones con sub-vistas", "settings/onboarding en drawer"],
+
+  "techniques": [
+    { "name": "Drawer con vaul", "explanation": "Usa vaul (Drawer) como base del drawer." },
+    { "name": "Navegación entre vistas", "explanation": "defaultView/onViewChange/views (ViewsRegistry) cambian la vista activa; AnimatePresence (popLayout, custom=view) transiciona." },
+    { "name": "Animación de altura con useMeasure", "explanation": "react-use-measure mide cada vista para animar el alto del drawer." },
+    { "name": "asChild con Radix Slot", "explanation": "Trigger/Content/Close/Button soportan asChild vía @radix-ui/react-slot." }
+  ],
+  "keyConcepts": ["vaul Drawer", "multi-view", "ViewsRegistry", "useMeasure", "AnimatePresence popLayout"],
+  "anatomy": [
+    { "part": "FamilyDrawerRoot", "role": "estado open/view + registry de vistas" },
+    { "part": "FamilyDrawerTrigger / Overlay / Content", "role": "estructura del drawer (vaul)" },
+    { "part": "FamilyDrawerAnimatedWrapper / AnimatedContent", "role": "animación de alto y transición de vista" },
+    { "part": "FamilyDrawerHeader / Button / SecondaryButton / Close", "role": "header (icon/title/description) y acciones" },
+    { "part": "FamilyDrawerViewContent", "role": "renderiza la vista activa (views)" }
+  ],
+  "implementationOutline": [
+    "FamilyDrawerRoot maneja open (open/defaultOpen/onOpenChange) y la vista (defaultView/onViewChange/views: ViewsRegistry).",
+    "Montar el drawer con vaul (Drawer).",
+    "Medir cada vista con useMeasure y animar el alto.",
+    "Transicionar entre vistas con AnimatePresence (mode popLayout, custom=view).",
+    "Componer Header (icon/title/description), Button/SecondaryButton, Close; soportar asChild (Radix Slot)."
+  ],
+  "customizationPoints": [
+    { "name": "open / defaultOpen / onOpenChange", "type": "controllable", "description": "Estado de apertura" },
+    { "name": "defaultView / onViewChange", "type": "string / callback", "description": "Vista activa y su cambio" },
+    { "name": "views", "type": "ViewsRegistry", "description": "Registro de vistas de contenido" },
+    { "name": "asChild", "type": "boolean", "description": "Render polimórfico en Trigger/Content/Close/Button (Radix Slot)" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "vaul + measure + AnimatePresence; costo moderado.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "AnimatePresence/motion para transición de vistas y alto." },
+    { "name": "react-use-measure", "role": "utility", "why": "Mide cada vista para animar el alto del drawer." },
+    { "name": "vaul", "role": "core", "why": "Componente base del drawer (Drawer)." },
+    { "name": "@radix-ui/react-slot", "role": "utility", "why": "asChild en Trigger/Content/Close/Button." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un FamilyDrawer multi-vista sobre vaul (Drawer): FamilyDrawerRoot maneja open + la vista activa (defaultView/onViewChange/views: ViewsRegistry); animá el alto con react-use-measure y transicioná entre vistas con AnimatePresence (mode popLayout, custom=view). Componé Header (icon/title/description), Button/SecondaryButton, Close; soportá asChild (Radix Slot)." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una transición direccional (back vs forward) según la navegación de vistas." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de navegación de vistas (views registry + onViewChange)." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá vaul por un drawer propio manteniendo la API multi-vista." }
+  ],
+  "artifacts": [
+    { "path": "source/family-drawer.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Family Drawer", "url": "https://www.cult-ui.com/docs/components/family-drawer" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/panel/popover",
+      "cult-ui/panel/floating-panel",
+      "cult-ui/panel/side-panel",
+      "cult-ui/button/family-button"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/family-drawer",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/family-drawer.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

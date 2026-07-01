@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/effect/shader-lens-blur",
+  "slug": "shader-lens-blur",
+  "title": "Shader Lens Blur",
+  "aliases": ["webgl lens blur", "three lens blur"],
+  "kind": "shader",
+  "category": "effect",
+  "tags": ["effect", "shader", "webgl", "three", "blur", "interactive"],
+  "keywords": ["three.js", "WebGL shader", "lens blur", "jotai atom", "mouse interaction"],
+
+  "summary": "Componente de shader WebGL con efecto de lens blur e interacción con el mouse (registry: 'WebGL shader component with lens blur effects and mouse interaction').",
+  "visualDescription": "Una superficie WebGL (three.js) que aplica un blur tipo lente y reacciona al mouse; la configuración del shader se maneja con un atom de jotai.",
+  "intent": "Efecto de lens blur interactivo por shader WebGL.",
+  "useCases": ["fondo/efecto interactivo", "showcase de shader", "hero con blur reactivo"],
+
+  "techniques": [
+    { "name": "Shader WebGL con three.js", "explanation": "Usa three (THREE) para renderizar el shader de lens blur." },
+    { "name": "Estado del shader con jotai", "explanation": "configAtom (atom<ShaderConfig>) maneja la configuración del shader vía jotai." },
+    { "name": "Interacción con el mouse", "explanation": "El efecto reacciona a la posición del mouse." }
+  ],
+  "keyConcepts": ["three.js", "WebGL shader", "jotai atom", "lens blur", "mouse interaction"],
+  "anatomy": [
+    { "part": "ShaderLensBlur", "role": "componente que monta el shader WebGL (three)" },
+    { "part": "configAtom", "role": "atom de jotai con la configuración del shader (ShaderConfig)" }
+  ],
+  "implementationOutline": [
+    "Montar una superficie WebGL con three (THREE).",
+    "Escribir/aplicar el shader de lens blur.",
+    "Manejar la configuración del shader con un atom de jotai (configAtom).",
+    "Reaccionar a la posición del mouse."
+  ],
+  "customizationPoints": [
+    { "name": "configAtom (ShaderConfig)", "type": "jotai atom", "description": "Configuración del shader vía jotai; los campos de ShaderConfig están definidos en el source (no listados aquí para no inferir)." }
+  ],
+  "variations": [],
+  "gotchas": ["Requiere three.js (WebGL); costo de GPU.", "El source incluye imports comentados al final (preservados verbatim)."],
+  "performanceNotes": "GPU-bound (three/WebGL).",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "three", "role": "rendering", "why": "Renderiza el shader WebGL de lens blur." },
+    { "name": "jotai", "role": "state", "why": "configAtom maneja la configuración del shader." },
+    { "name": "motion", "role": "animation", "why": "Importado en el source (motion/react)." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un componente ShaderLensBlur que renderice un shader WebGL de lens blur con three.js, reaccione al mouse, y maneje su configuración con un atom de jotai (configAtom: ShaderConfig)." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un control de intensidad del blur al ShaderConfig." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el fragment shader del lens blur." },
+    { "id": "convert", "intent": "convert", "text": "Portá el setup de three.js a @react-three/fiber." }
+  ],
+  "artifacts": [
+    { "path": "source/shader-lens-blur.tsx", "role": "shader", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry; incluye imports comentados)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Shader Lens Blur", "url": "https://www.cult-ui.com/docs/components/shader-lens-blur" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/effect/edge-blur",
+      "cult-ui/effect/distorted-glass",
+      "cult-ui/effect/dither-image",
+      "cult-ui/effect/grid-beam"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/shader-lens-blur",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/shader-lens-blur.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/effect/morph-surface",
+  "slug": "morph-surface",
+  "title": "Morph Surface",
+  "aliases": ["morphing surface", "expanding surface"],
+  "kind": "component",
+  "category": "effect",
+  "tags": ["effect", "morph", "surface", "expand", "form", "motion"],
+  "keywords": ["MorphSurface", "collapsed/expanded dimensions", "springConfig", "onSubmit", "morphing animation"],
+
+  "summary": "Superficie que se transforma (morph) con animaciones suaves, dimensiones configurables y contenido configurable (registry: 'A morphing surface component with smooth animations, customizable dimensions, and configurable content').",
+  "visualDescription": "Un elemento colapsado (trigger con label/ícono) que se expande morfeando a una superficie mayor con contenido (por ejemplo un formulario con placeholder y botón de submit), animado con resorte.",
+  "intent": "Expandir un trigger compacto a una superficie de contenido con una animación de morphing.",
+  "useCases": ["input que se expande a formulario", "acción que revela un panel", "CTA que morfea a contenido"],
+
+  "techniques": [
+    { "name": "Morph por dimensiones", "explanation": "Interpola entre collapsedWidth/Height y expandedWidth/Height con Motion (springConfig, animationSpeed)." },
+    { "name": "Estado controlable", "explanation": "isOpen + onOpenChange (controlado) o interno; callbacks onOpen/onClose/onSuccess." },
+    { "name": "Contenido tipo formulario", "explanation": "triggerLabel/triggerIcon, placeholder, submitLabel y onSubmit(data: FormData)." }
+  ],
+  "keyConcepts": ["morph animation", "spring config", "controlled open", "form submit"],
+  "anatomy": [
+    { "part": "MorphSurface", "role": "superficie que morfea entre estado colapsado y expandido" }
+  ],
+  "implementationOutline": [
+    "Definir dimensiones collapsed/expanded y springConfig.",
+    "Animar el morph con Motion entre ambos estados según isOpen.",
+    "Renderizar trigger (label/icon) en colapsado y contenido (placeholder/submit) en expandido.",
+    "Exponer onSubmit(FormData) y callbacks onOpen/onClose/onSuccess."
+  ],
+  "customizationPoints": [
+    { "name": "collapsedWidth / collapsedHeight / expandedWidth / expandedHeight", "type": "number | 'auto'", "description": "Dimensiones de cada estado" },
+    { "name": "animationSpeed / springConfig", "type": "number / SpringConfig", "description": "Parámetros de la animación de morph" },
+    { "name": "triggerLabel / triggerIcon / placeholder / submitLabel", "type": "string / ReactNode", "description": "Contenido del trigger y del formulario" },
+    { "name": "onSubmit", "type": "(data: FormData) => void | Promise<void>", "description": "Envío del formulario" },
+    { "name": "isOpen / onOpenChange", "type": "boolean / callback", "description": "Estado controlado de apertura" },
+    { "name": "onOpen / onClose / onSuccess", "type": "callback", "description": "Callbacks del ciclo" }
+  ],
+  "variations": [],
+  "gotchas": ["Las dimensiones aceptan number o 'auto' (collapsedWidth)."],
+  "performanceNotes": "Animación de morph con Motion (spring); costo moderado.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Animación de morphing (spring) entre estados." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un MorphSurface que morfee de un trigger colapsado (triggerLabel/triggerIcon) a una superficie expandida con contenido (placeholder + submitLabel), interpolando collapsedWidth/Height ↔ expandedWidth/Height con Motion (springConfig, animationSpeed); estado isOpen/onOpenChange, onSubmit(FormData) y callbacks onOpen/onClose/onSuccess." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un estado de éxito tras onSubmit antes de colapsar." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de morph entre dos tamaños con spring." },
+    { "id": "convert", "intent": "convert", "text": "Convertilo en un popover en vez de morph in-place." }
+  ],
+  "artifacts": [
+    { "path": "source/morph-surface.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Morph Surface", "url": "https://www.cult-ui.com/docs/components/morph-surface" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/disclosure/expandable-screen"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/morph-surface",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/morph-surface.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

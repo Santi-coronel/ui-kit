@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/card/texture-card",
+  "slug": "texture-card",
+  "title": "Texture Card",
+  "aliases": ["textured card", "layered card"],
+  "kind": "component",
+  "category": "card",
+  "tags": ["card", "texture", "border", "gradient", "compound"],
+  "keywords": ["nested borders", "layered card", "light/dark gradient", "compound components"],
+
+  "summary": "Card con capas de borde anidadas que crean un efecto texturizado multicapa, con gradientes que se adaptan a light/dark, expuesta como un conjunto de subcomponentes (Header, Title, Description, Content, Footer, Styled, Separator).",
+  "visualDescription": "Tarjeta con bordes anidados (nested border layers) y esquinas redondeadas vía CSS variable, con fondo de gradiente sutil que cambia entre light y dark mode.",
+  "intent": "Contenedor tipo card con acabado texturizado/multicapa y composición flexible.",
+  "useCases": ["tarjetas de contenido", "paneles", "secciones destacadas"],
+
+  "techniques": [
+    { "name": "Capas de borde anidadas", "explanation": "Varios divs con borde anidados generan el efecto texturizado/multicapa." },
+    { "name": "Gradiente adaptativo light/dark", "explanation": "El fondo usa gradientes que cambian según el modo." },
+    { "name": "Merge de className (cn)", "explanation": "Personalización de estilos por className en cada subcomponente." }
+  ],
+  "keyConcepts": ["nested borders", "layered card", "compound components", "light/dark gradient"],
+  "anatomy": [
+    { "part": "TextureCard", "role": "wrapper principal con esquinas (CSS var) y bordes anidados" },
+    { "part": "TextureCardHeader", "role": "cabecera con padding condicional" },
+    { "part": "TextureCardTitle", "role": "h3 con estilo semibold" },
+    { "part": "TextureCardDescription", "role": "párrafo descriptivo" },
+    { "part": "TextureCardContent", "role": "contenedor de contenido con padding" },
+    { "part": "TextureCardFooter", "role": "footer con flex" },
+    { "part": "TextureCardStyled", "role": "variante con rounded hardcodeado" },
+    { "part": "TextureSeparator", "role": "divisor con bordes top/bottom" }
+  ],
+  "implementationOutline": [
+    "Definir TextureCard con esquinas vía CSS variable y varios bordes anidados (capas).",
+    "Aplicar fondo con gradiente que se adapte a light/dark.",
+    "Exponer subcomponentes: Header, Title (h3), Description (p), Content, Footer.",
+    "Agregar TextureCardStyled (variante con rounded fijo) y TextureSeparator.",
+    "Permitir override por className (cn) en todos."
+  ],
+  "customizationPoints": [
+    { "name": "className", "type": "string", "description": "Override de estilos por subcomponente" },
+    { "name": "rounded (CSS var)", "type": "css-var", "description": "Esquinas redondeadas en TextureCard" }
+  ],
+  "variations": [
+    { "name": "TextureCardStyled", "description": "Variante con valores de rounded hardcodeados" }
+  ],
+  "gotchas": [],
+  "performanceNotes": "Solo CSS (bordes/gradientes); sin costo de runtime.",
+  "difficulty": "beginner",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá una card con capas de borde anidadas (efecto texturizado) y gradiente adaptativo light/dark, expuesta como compound components: Card, Header, Title (h3), Description, Content, Footer, más un Separator." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una variante con esquinas más redondeadas y borde de acento." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el TextureSeparator con sus bordes top/bottom." },
+    { "id": "remix", "intent": "remix", "text": "Usá esta TextureCard como contenedor de un MinimalCardImage." }
+  ],
+  "artifacts": [
+    { "path": "source/texture-card.tsx", "role": "component", "language": "tsx", "description": "Componente de la card (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Texture Card", "url": "https://www.cult-ui.com/docs/components/texture-card" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/card/minimal-card",
+      "cult-ui/card/shift-card",
+      "cult-ui/card/cutout-card"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/texture-card",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-28",
+    "upstreamRef": "registry r/texture-card.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

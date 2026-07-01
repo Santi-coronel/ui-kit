@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/carousel/loading-carousel",
+  "slug": "loading-carousel",
+  "title": "Loading Carousel",
+  "aliases": ["tips carousel", "loading tips"],
+  "kind": "component",
+  "category": "carousel",
+  "tags": ["carousel", "loading", "tips", "autoplay", "embla", "motion"],
+  "keywords": ["embla-carousel-autoplay", "shadcn carousel", "tips", "autoplay", "progress indicators"],
+
+  "summary": "Carousel de carga con transiciones suaves y contenido configurable; muestra tips con autoplay, navegación, indicadores y progreso (registry: 'Loading carousel component with smooth transitions and customizable content').",
+  "visualDescription": "Un carrusel que cicla 'tips' automáticamente (autoplay) con transiciones (motion), navegación con flechas (lucide ChevronRight), indicadores y barra de progreso; aspect ratio y posición de texto configurables.",
+  "intent": "Mostrar tips/mensajes durante una carga o espera.",
+  "useCases": ["pantalla de carga con tips", "onboarding rotativo", "mensajes mientras se procesa"],
+
+  "techniques": [
+    { "name": "Embla carousel + autoplay", "explanation": "Usa el carousel de shadcn (registry dep) con embla-carousel-autoplay para el auto-avance." },
+    { "name": "Transiciones con motion", "explanation": "motion/react para las transiciones de los tips." },
+    { "name": "Indicadores/progreso", "explanation": "Navegación (ChevronRight de lucide), indicadores y barra de progreso configurables." }
+  ],
+  "keyConcepts": ["embla autoplay", "shadcn carousel", "tips cycling", "progress"],
+  "anatomy": [
+    { "part": "LoadingCarousel", "role": "componente raíz que cicla los tips" }
+  ],
+  "implementationOutline": [
+    "Usar el componente carousel de shadcn (registryDependency 'carousel') con embla-carousel-autoplay.",
+    "Ciclar tips con autoplayInterval; opcionalmente shuffleTips.",
+    "Mostrar navegación (ChevronRight), indicadores y barra de progreso según flags.",
+    "Configurar aspectRatio (video/square/wide) y textPosition (top/bottom)."
+  ],
+  "customizationPoints": [
+    { "name": "tips", "type": "Tip[]", "description": "Lista de tips a mostrar" },
+    { "name": "autoplayInterval", "type": "number", "description": "Intervalo de autoplay" },
+    { "name": "showNavigation", "type": "boolean", "description": "Mostrar flechas de navegación" },
+    { "name": "showIndicators", "type": "boolean", "description": "Mostrar indicadores" },
+    { "name": "showProgress", "type": "boolean", "description": "Mostrar barra de progreso" },
+    { "name": "aspectRatio", "type": "\"video\" | \"square\" | \"wide\"", "description": "Relación de aspecto" },
+    { "name": "textPosition", "type": "\"top\" | \"bottom\"", "description": "Posición del texto" },
+    { "name": "backgroundTips", "type": "boolean", "description": "Tips de fondo" },
+    { "name": "backgroundGradient", "type": "boolean", "description": "Gradiente de fondo" },
+    { "name": "shuffleTips", "type": "boolean", "description": "Mezclar el orden de los tips" },
+    { "name": "onTipChange", "type": "(index: number) => void", "description": "Callback al cambiar de tip" }
+  ],
+  "variations": [],
+  "gotchas": ["Requiere el componente shadcn 'carousel' (registryDependency)."],
+  "performanceNotes": "Embla + autoplay + motion; costo bajo-moderado.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "embla-carousel-autoplay", "role": "core", "why": "Plugin de autoplay para el carousel (embla)." },
+    { "name": "lucide-react", "role": "utility", "why": "Íconos de navegación (ChevronRight)." },
+    { "name": "motion", "role": "animation", "why": "Transiciones de los tips." }
+  ],
+  "externalDependencies": [
+    { "type": "registry", "source": "shadcn", "name": "carousel" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un LoadingCarousel sobre el carousel de shadcn + embla-carousel-autoplay que cicle 'tips' con autoplayInterval, con navegación (ChevronRight), indicadores, barra de progreso, aspectRatio (video/square/wide) y textPosition (top/bottom); transiciones con motion." },
+    { "id": "variant", "intent": "variant", "text": "Agregá pausa de autoplay al hacer hover." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la barra de progreso sincronizada con el autoplayInterval." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá embla por un setInterval simple manteniendo la API." }
+  ],
+  "artifacts": [
+    { "path": "source/loading-carousel.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Loading Carousel", "url": "https://www.cult-ui.com/docs/components/loading-carousel" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/carousel/three-d-carousel",
+      "cult-ui/carousel/feature-carousel",
+      "cult-ui/carousel/logo-carousel"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/loading-carousel",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/loading-carousel.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

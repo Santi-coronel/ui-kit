@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/button/cosmic-button",
+  "slug": "cosmic-button",
+  "title": "Cosmic Button",
+  "aliases": ["cosmic gradient button", "cosmic link"],
+  "kind": "component",
+  "category": "button",
+  "tags": ["button", "link", "gradient", "border", "animated", "polymorphic"],
+  "keywords": ["cosmic gradient border", "polymorphic", "anchor or button", "as prop", "CosmicButton"],
+
+  "summary": "Botón/enlace animado con efecto de borde de gradiente cósmico; se renderiza como anchor o button (registry: 'Animated button/link with cosmic gradient border effect, renders as anchor or button').",
+  "visualDescription": "Un botón o link con un borde de gradiente 'cósmico' animado; por defecto renderiza como <a> y puede renderizar como <button> según la prop 'as'.",
+  "intent": "CTA/enlace estilizado con borde de gradiente animado.",
+  "useCases": ["CTA con link", "botón destacado", "enlace estilizado"],
+
+  "techniques": [
+    { "name": "Borde de gradiente cósmico animado", "explanation": "Un borde con gradiente animado rodea el contenido (efecto 'cosmic')." },
+    { "name": "Render polimórfico", "explanation": "Prop `as` ('a' | 'button', default 'a') elige el elemento; tipos derivados de ComponentPropsWithoutRef<E>." }
+  ],
+  "keyConcepts": ["cosmic gradient border", "polymorphic component", "anchor/button"],
+  "anatomy": [
+    { "part": "CosmicButton", "role": "componente polimórfico que renderiza <a> o <button> con el borde animado" }
+  ],
+  "implementationOutline": [
+    "Definir CosmicButton polimórfico (as?: 'a' | 'button', default 'a') tipado con ComponentPropsWithoutRef<E>.",
+    "Renderizar el elemento elegido con un borde de gradiente cósmico animado.",
+    "Pasar el resto de props nativas al elemento."
+  ],
+  "customizationPoints": [
+    { "name": "as", "type": "\"a\" | \"button\"", "description": "Elemento a renderizar", "default": "a" }
+  ],
+  "variations": [
+    { "name": "anchor / button", "description": "Mismo efecto como <a> o <button> según `as`" }
+  ],
+  "gotchas": [],
+  "performanceNotes": "Borde animado por CSS; costo bajo.",
+  "difficulty": "beginner",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind"],
+  "dependencies": [],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un CosmicButton polimórfico (prop `as`: 'a' | 'button', default 'a', tipado con ComponentPropsWithoutRef<E>) con un borde de gradiente cósmico animado alrededor del contenido." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una paleta de gradiente alternativa (frío vs cálido)." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo las clases/keyframes del borde de gradiente cósmico." },
+    { "id": "convert", "intent": "convert", "text": "Usalo como <button> (as='button') con un onClick." }
+  ],
+  "artifacts": [
+    { "path": "source/cosmic-button.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Cosmic Button", "url": "https://www.cult-ui.com/docs/components/cosmic-button" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/button/border-beam-button",
+      "cult-ui/button/gradient-button-group",
+      "cult-ui/button/bg-animate-button",
+      "cult-ui/button/metal-button"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/cosmic-button",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/cosmic-button.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

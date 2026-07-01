@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/disclosure/expandable",
+  "slug": "expandable",
+  "title": "Expandable",
+  "aliases": ["expandable card system", "expand/collapse"],
+  "kind": "component",
+  "category": "disclosure",
+  "tags": ["disclosure", "expandable", "compound", "animated", "motion", "context"],
+  "keywords": ["Expandable", "useExpandable", "ExpandableCard", "expandDirection", "controlled/uncontrolled", "ExpandableContext"],
+
+  "summary": "Sistema de componentes expandibles con animaciones suaves y presets configurables (registry: 'Expandable component system with smooth animations and customizable presets').",
+  "visualDescription": "Una tarjeta/contenedor que expande y colapsa su contenido con animación; soporta dirección vertical/horizontal/both y comportamiento replace/push.",
+  "intent": "Expandir/colapsar contenido con animación, como sistema compound reutilizable.",
+  "useCases": ["tarjeta que revela detalles", "secciones expandibles", "contenido progresivo"],
+
+  "techniques": [
+    { "name": "Compound + Context", "explanation": "ExpandableContext (createContext/useContext) comparte el estado entre Expandable y sus subcomponentes; hook useExpandable." },
+    { "name": "Controlado/no controlado", "explanation": "Usa expanded (controlado) o estado interno; onToggle alterna." },
+    { "name": "Animación con Motion", "explanation": "transitionDuration + easeType controlan la animación; expandDirection (vertical/horizontal/both) y expandBehavior (replace/push)." }
+  ],
+  "keyConcepts": ["compound components", "context state", "controlled/uncontrolled", "expand direction/behavior"],
+  "anatomy": [
+    { "part": "Expandable", "role": "root (forwardRef) que provee el ExpandableContext" },
+    { "part": "ExpandableTrigger", "role": "dispara la expansión" },
+    { "part": "ExpandableCard / ExpandableContent", "role": "contenedor y contenido que se expande" },
+    { "part": "ExpandableCardHeader / ExpandableCardContent / ExpandableCardFooter", "role": "subpartes de la tarjeta" },
+    { "part": "useExpandable", "role": "hook para consumir el contexto" }
+  ],
+  "implementationOutline": [
+    "Crear ExpandableContext con el estado isExpanded y toggle.",
+    "Expandable (root) maneja controlado (expanded) o estado interno y provee el contexto.",
+    "Subcomponentes (Trigger/Card/Content/Header/Footer) consumen el contexto.",
+    "Animar con Motion según transitionDuration/easeType/expandDirection/expandBehavior."
+  ],
+  "customizationPoints": [
+    { "name": "expanded", "type": "boolean", "description": "Estado controlado de expansión" },
+    { "name": "onToggle", "type": "callback", "description": "Alterna la expansión" },
+    { "name": "transitionDuration", "type": "number", "description": "Duración de la animación", "default": "0.3" },
+    { "name": "easeType", "type": "easeInOut | easeIn | easeOut | linear | [n,n,n,n]", "description": "Curva de easing", "default": "easeInOut" },
+    { "name": "expandDirection", "type": "vertical | horizontal | both", "description": "Dirección de expansión", "default": "vertical" },
+    { "name": "expandBehavior", "type": "replace | push", "description": "Reemplaza o empuja el contenido", "default": "replace" },
+    { "name": "initialDelay", "type": "number", "description": "Retraso inicial", "default": "0" },
+    { "name": "onExpandStart / onExpandEnd / onCollapseStart / onCollapseEnd", "type": "callback", "description": "Callbacks del ciclo de animación" }
+  ],
+  "variations": [
+    { "name": "dirección", "description": "vertical, horizontal, both" },
+    { "name": "comportamiento", "description": "replace, push" }
+  ],
+  "gotchas": ["children acepta ReactNode o render-prop ((props: { isExpanded }) => ReactNode)."],
+  "performanceNotes": "Animación con Motion; costo bajo-moderado.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Animación de expansión/colapso." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un sistema Expandable compound con ExpandableContext (createContext/useContext) y hook useExpandable; root Expandable (controlado vía expanded o estado interno, onToggle) y subcomponentes ExpandableTrigger/ExpandableCard/ExpandableContent/Header/Content/Footer; animá con Motion según transitionDuration, easeType, expandDirection (vertical/horizontal/both) y expandBehavior (replace/push). children puede ser render-prop ({isExpanded})." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un preset de acordeón (solo uno abierto a la vez)." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo ExpandableContext + useExpandable como base reutilizable." },
+    { "id": "explain", "intent": "explain", "text": "Explicá cómo expandBehavior replace vs push afecta el layout." }
+  ],
+  "artifacts": [
+    { "path": "source/expandable.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Expandable", "url": "https://www.cult-ui.com/docs/components/expandable" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/disclosure/expandable-screen", "cult-ui/disclosure/intro-disclosure"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/expandable",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/expandable.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

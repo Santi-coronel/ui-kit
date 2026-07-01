@@ -1,0 +1,2283 @@
+[
+  {
+    "id": "cult-ui/ai/ai-instructions",
+    "title": "AI Instructions",
+    "slug": "ai-instructions",
+    "kind": "component",
+    "category": "ai",
+    "source": "cult-ui",
+    "tags": [
+      "ai",
+      "instructions",
+      "popover",
+      "command",
+      "search",
+      "compound"
+    ],
+    "keywords": [
+      "Instructions",
+      "useInstructions",
+      "InstructionsItem",
+      "popover + command",
+      "toggle instructions",
+      "create-dialog"
+    ],
+    "dependencies": [
+      "@hugeicons/core-free-icons",
+      "@hugeicons/react"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/ai/prompt-library",
+    "title": "Prompt Library",
+    "slug": "prompt-library",
+    "kind": "component",
+    "category": "ai",
+    "source": "cult-ui",
+    "tags": [
+      "ai",
+      "prompts",
+      "templates",
+      "popover",
+      "command",
+      "search",
+      "compound"
+    ],
+    "keywords": [
+      "PromptLibrary",
+      "usePromptLibrary",
+      "PromptLibraryItem",
+      "prompt templates",
+      "categories",
+      "custom prompts"
+    ],
+    "dependencies": [
+      "@hugeicons/core-free-icons",
+      "@hugeicons/react"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/background/bg-animated-fractal-dot-grid",
+    "title": "Bg Animated Fractal Dot Grid",
+    "slug": "bg-animated-fractal-dot-grid",
+    "kind": "effect",
+    "category": "background",
+    "source": "cult-ui",
+    "tags": [
+      "background",
+      "canvas",
+      "dot-grid",
+      "animated",
+      "motion",
+      "noise"
+    ],
+    "keywords": [
+      "canvas getContext",
+      "requestAnimationFrame",
+      "FPS measurement",
+      "mouse glow",
+      "fractal dot grid",
+      "FractalDotGrid"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/background/bg-animated-gradient",
+    "title": "Bg Animated Gradient",
+    "slug": "bg-animated-gradient",
+    "kind": "effect",
+    "category": "background",
+    "source": "cult-ui",
+    "tags": [
+      "background",
+      "gradient",
+      "animated",
+      "motion"
+    ],
+    "keywords": [
+      "animated gradient",
+      "GradientType",
+      "motion",
+      "color transitions"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/background/bg-image-texture",
+    "title": "Bg Image Texture",
+    "slug": "bg-image-texture",
+    "kind": "component",
+    "category": "background",
+    "source": "cult-ui",
+    "tags": [
+      "background",
+      "texture",
+      "image",
+      "opacity"
+    ],
+    "keywords": [
+      "texture variant",
+      "backgroundImage",
+      "opacity",
+      "TextureVariant"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "cult-ui/background/bg-media",
+    "title": "Bg Media",
+    "slug": "bg-media",
+    "kind": "component",
+    "category": "background",
+    "source": "cult-ui",
+    "tags": [
+      "background",
+      "media",
+      "video",
+      "image",
+      "overlay"
+    ],
+    "keywords": [
+      "video background",
+      "image background",
+      "overlay variant",
+      "BackgroundMedia"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "cult-ui/background/canvas-fractal-grid",
+    "title": "Canvas Fractal Grid",
+    "slug": "canvas-fractal-grid",
+    "kind": "effect",
+    "category": "background",
+    "source": "cult-ui",
+    "tags": [
+      "background",
+      "canvas",
+      "interactive",
+      "dot-grid",
+      "mouse-tracking",
+      "motion"
+    ],
+    "keywords": [
+      "canvas getContext",
+      "requestAnimationFrame",
+      "mouse tracking",
+      "wave effect",
+      "animated gradients",
+      "CanvasFractalGrid"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/background/stripe-bg-guides",
+    "title": "Stripe Background Guides",
+    "slug": "stripe-bg-guides",
+    "kind": "component",
+    "category": "background",
+    "source": "cult-ui",
+    "tags": [
+      "background",
+      "guides",
+      "stripe",
+      "animated",
+      "motion",
+      "pattern"
+    ],
+    "keywords": [
+      "StripeBgGuides",
+      "background guides",
+      "animated patterns",
+      "AnimatePresence",
+      "motion"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/background/texture-overlay",
+    "title": "Texture Overlay",
+    "slug": "texture-overlay",
+    "kind": "component",
+    "category": "background",
+    "source": "cult-ui",
+    "tags": [
+      "background",
+      "texture",
+      "overlay",
+      "css-gradient",
+      "pattern"
+    ],
+    "keywords": [
+      "TextureOverlay",
+      "TextureType",
+      "css gradient patterns",
+      "dots/grid/noise/crosshatch",
+      "opacity"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "cult-ui/button/bg-animate-button",
+    "title": "Bg Animate Button",
+    "slug": "bg-animate-button",
+    "kind": "component",
+    "category": "button",
+    "source": "cult-ui",
+    "tags": [
+      "button",
+      "gradient",
+      "animated",
+      "conic-gradient",
+      "cva"
+    ],
+    "keywords": [
+      "conic-gradient",
+      "rotating gradient",
+      "class-variance-authority",
+      "radix slot",
+      "animated background"
+    ],
+    "dependencies": [
+      "@radix-ui/react-slot",
+      "class-variance-authority"
+    ],
+    "externalDependencies": [
+      "@/lib/utils"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/button/border-beam-button",
+    "title": "Border Beam Button",
+    "slug": "border-beam-button",
+    "kind": "component",
+    "category": "button",
+    "source": "cult-ui",
+    "tags": [
+      "button",
+      "border-beam",
+      "glow",
+      "animated",
+      "shadcn"
+    ],
+    "keywords": [
+      "border-beam",
+      "animated border glow",
+      "shadcn button wrapper",
+      "icon button",
+      "BorderBeamButton"
+    ],
+    "dependencies": [
+      "border-beam"
+    ],
+    "externalDependencies": [
+      "button"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/button/cosmic-button",
+    "title": "Cosmic Button",
+    "slug": "cosmic-button",
+    "kind": "component",
+    "category": "button",
+    "source": "cult-ui",
+    "tags": [
+      "button",
+      "link",
+      "gradient",
+      "border",
+      "animated",
+      "polymorphic"
+    ],
+    "keywords": [
+      "cosmic gradient border",
+      "polymorphic",
+      "anchor or button",
+      "as prop",
+      "CosmicButton"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "cult-ui/button/family-button",
+    "title": "Family Button",
+    "slug": "family-button",
+    "kind": "component",
+    "category": "button",
+    "source": "cult-ui",
+    "tags": [
+      "button",
+      "expandable",
+      "menu",
+      "animated",
+      "apple"
+    ],
+    "keywords": [
+      "expandable button",
+      "apple family style",
+      "shared layout",
+      "motion/react",
+      "spring"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "motion/react"
+    ],
+    "externalDependencies": [
+      "@/lib/utils"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/button/gradient-button-group",
+    "title": "Gradient Button Group",
+    "slug": "gradient-button-group",
+    "kind": "component",
+    "category": "button",
+    "source": "cult-ui",
+    "tags": [
+      "button",
+      "group",
+      "segmented",
+      "animated",
+      "gradient",
+      "theme-toggle"
+    ],
+    "keywords": [
+      "layoutId active state",
+      "gradient ring",
+      "theme toggle",
+      "useTheme",
+      "GradientButtonGroup"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/button/metal-button",
+    "title": "Metal Button",
+    "slug": "metal-button",
+    "kind": "component",
+    "category": "button",
+    "source": "cult-ui",
+    "tags": [
+      "button",
+      "metal",
+      "shader",
+      "ring",
+      "animated"
+    ],
+    "keywords": [
+      "metal-fx",
+      "MetalFx",
+      "liquid metal ring",
+      "shadcn button wrapper",
+      "shader ring"
+    ],
+    "dependencies": [
+      "metal-fx"
+    ],
+    "externalDependencies": [
+      "button"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/button/neumorph-button",
+    "title": "Neumorph Button",
+    "slug": "neumorph-button",
+    "kind": "component",
+    "category": "button",
+    "source": "cult-ui",
+    "tags": [
+      "button",
+      "neumorphism",
+      "shadow",
+      "soft-ui",
+      "tactile"
+    ],
+    "keywords": [
+      "neumorphism",
+      "inset shadows",
+      "soft ui",
+      "class-variance-authority",
+      "motion/react spring"
+    ],
+    "dependencies": [
+      "class-variance-authority",
+      "lucide-react",
+      "motion/react"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/button/texture-button",
+    "title": "Texture Button",
+    "slug": "texture-button",
+    "kind": "component",
+    "category": "button",
+    "source": "cult-ui",
+    "tags": [
+      "button",
+      "texture",
+      "gradient",
+      "depth"
+    ],
+    "keywords": [
+      "radix slot",
+      "asChild",
+      "gradient overlay",
+      "two-layer button",
+      "variants"
+    ],
+    "dependencies": [
+      "@radix-ui/react-slot"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "cult-ui/card/cutout-card",
+    "title": "Cutout Card",
+    "slug": "cutout-card",
+    "kind": "component",
+    "category": "card",
+    "source": "cult-ui",
+    "tags": [
+      "card",
+      "image",
+      "cutout",
+      "hover",
+      "reveal",
+      "motion"
+    ],
+    "keywords": [
+      "cutout corners",
+      "controllable state",
+      "reveal on hover",
+      "gradient overlay",
+      "compound components"
+    ],
+    "dependencies": [
+      "motion",
+      "@radix-ui/react-use-controllable-state"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/card/minimal-card",
+    "title": "Minimal Card",
+    "slug": "minimal-card",
+    "kind": "component",
+    "category": "card",
+    "source": "cult-ui",
+    "tags": [
+      "card",
+      "minimal",
+      "shadow",
+      "image",
+      "compound"
+    ],
+    "keywords": [
+      "layered shadows",
+      "hover",
+      "theme-aware",
+      "next image",
+      "compound components"
+    ],
+    "dependencies": [
+      "next"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "cult-ui/card/shift-card",
+    "title": "Shift Card",
+    "slug": "shift-card",
+    "kind": "component",
+    "category": "card",
+    "source": "cult-ui",
+    "tags": [
+      "card",
+      "hover",
+      "animated",
+      "expandable",
+      "motion"
+    ],
+    "keywords": [
+      "AnimatePresence",
+      "height animation",
+      "hover state",
+      "content swap",
+      "motion/react"
+    ],
+    "dependencies": [
+      "motion/react"
+    ],
+    "externalDependencies": [
+      "@/lib/utils"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/card/texture-card",
+    "title": "Texture Card",
+    "slug": "texture-card",
+    "kind": "component",
+    "category": "card",
+    "source": "cult-ui",
+    "tags": [
+      "card",
+      "texture",
+      "border",
+      "gradient",
+      "compound"
+    ],
+    "keywords": [
+      "nested borders",
+      "layered card",
+      "light/dark gradient",
+      "compound components"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "cult-ui/carousel/feature-carousel",
+    "title": "Feature Carousel",
+    "slug": "feature-carousel",
+    "kind": "component",
+    "category": "carousel",
+    "source": "cult-ui",
+    "tags": [
+      "carousel",
+      "feature",
+      "steps",
+      "animated",
+      "motion"
+    ],
+    "keywords": [
+      "feature steps",
+      "animated step images",
+      "AnimationPreset",
+      "ImageSet",
+      "motion"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/carousel/loading-carousel",
+    "title": "Loading Carousel",
+    "slug": "loading-carousel",
+    "kind": "component",
+    "category": "carousel",
+    "source": "cult-ui",
+    "tags": [
+      "carousel",
+      "loading",
+      "tips",
+      "autoplay",
+      "embla",
+      "motion"
+    ],
+    "keywords": [
+      "embla-carousel-autoplay",
+      "shadcn carousel",
+      "tips",
+      "autoplay",
+      "progress indicators"
+    ],
+    "dependencies": [
+      "embla-carousel-autoplay",
+      "lucide-react",
+      "motion"
+    ],
+    "externalDependencies": [
+      "carousel"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/carousel/logo-carousel",
+    "title": "Logo Carousel",
+    "slug": "logo-carousel",
+    "kind": "component",
+    "category": "carousel",
+    "source": "cult-ui",
+    "tags": [
+      "carousel",
+      "logo",
+      "animated",
+      "columns",
+      "motion"
+    ],
+    "keywords": [
+      "logo carousel",
+      "staggered animation",
+      "columns",
+      "AnimatePresence",
+      "time-based cycling"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/carousel/three-d-carousel",
+    "title": "Three D Carousel",
+    "slug": "three-d-carousel",
+    "kind": "component",
+    "category": "carousel",
+    "source": "cult-ui",
+    "tags": [
+      "carousel",
+      "3d",
+      "perspective",
+      "drag",
+      "motion"
+    ],
+    "keywords": [
+      "perspective",
+      "rotateY",
+      "drag velocity",
+      "useMediaQuery",
+      "3D carousel"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/disclosure/expandable",
+    "title": "Expandable",
+    "slug": "expandable",
+    "kind": "component",
+    "category": "disclosure",
+    "source": "cult-ui",
+    "tags": [
+      "disclosure",
+      "expandable",
+      "compound",
+      "animated",
+      "motion",
+      "context"
+    ],
+    "keywords": [
+      "Expandable",
+      "useExpandable",
+      "ExpandableCard",
+      "expandDirection",
+      "controlled/uncontrolled",
+      "ExpandableContext"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/disclosure/expandable-screen",
+    "title": "Expandable Screen",
+    "slug": "expandable-screen",
+    "kind": "component",
+    "category": "disclosure",
+    "source": "cult-ui",
+    "tags": [
+      "disclosure",
+      "expandable",
+      "full-screen",
+      "morph",
+      "layoutId",
+      "motion",
+      "compound"
+    ],
+    "keywords": [
+      "ExpandableScreen",
+      "shared layoutId",
+      "morphing animation",
+      "ExpandableScreenTrigger",
+      "full-screen"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/disclosure/intro-disclosure",
+    "title": "Intro Disclosure",
+    "slug": "intro-disclosure",
+    "kind": "component",
+    "category": "disclosure",
+    "source": "cult-ui",
+    "tags": [
+      "disclosure",
+      "intro",
+      "onboarding",
+      "steps",
+      "dialog",
+      "motion",
+      "responsive"
+    ],
+    "keywords": [
+      "IntroDisclosure",
+      "steps",
+      "featureId",
+      "showProgressBar",
+      "desktop/mobile variant",
+      "feature visibility"
+    ],
+    "dependencies": [
+      "motion",
+      "react-use-measure"
+    ],
+    "externalDependencies": [
+      "button",
+      "aspect-ratio"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/display/animated-number",
+    "title": "Animated Number",
+    "slug": "animated-number",
+    "kind": "component",
+    "category": "display",
+    "source": "cult-ui",
+    "tags": [
+      "display",
+      "number",
+      "animated",
+      "counter",
+      "motion"
+    ],
+    "keywords": [
+      "useSpring",
+      "useTransform",
+      "MotionValue",
+      "counting animation",
+      "AnimatedNumber"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/display/code-block",
+    "title": "Code Block",
+    "slug": "code-block",
+    "kind": "component",
+    "category": "display",
+    "source": "cult-ui",
+    "tags": [
+      "display",
+      "code",
+      "tabs",
+      "copy",
+      "animated",
+      "motion"
+    ],
+    "keywords": [
+      "code block",
+      "tabs",
+      "copy to clipboard",
+      "AnimatePresence",
+      "CodeBlock"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/display/lightboard",
+    "title": "Lightboard",
+    "slug": "lightboard",
+    "kind": "component",
+    "category": "display",
+    "source": "cult-ui",
+    "tags": [
+      "display",
+      "lightboard",
+      "led",
+      "grid",
+      "text",
+      "interactive"
+    ],
+    "keywords": [
+      "LightBoard",
+      "PatternCell",
+      "grid of lights",
+      "7segment",
+      "drawing",
+      "LightBoardColors"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/display/mock-browser-window",
+    "title": "Mock Browser Window",
+    "slug": "mock-browser-window",
+    "kind": "component",
+    "category": "display",
+    "source": "cult-ui",
+    "tags": [
+      "display",
+      "browser",
+      "mockup",
+      "frame",
+      "chrome",
+      "safari"
+    ],
+    "keywords": [
+      "browser mockup",
+      "chrome/safari/generic",
+      "sidebars",
+      "themes",
+      "BrowserWindow",
+      "texture-overlay"
+    ],
+    "dependencies": [],
+    "externalDependencies": [
+      "texture-overlay"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/display/terminal-animation",
+    "title": "Terminal Animation",
+    "slug": "terminal-animation",
+    "kind": "component",
+    "category": "display",
+    "source": "cult-ui",
+    "tags": [
+      "display",
+      "terminal",
+      "animation",
+      "typed",
+      "tabs",
+      "compound"
+    ],
+    "keywords": [
+      "TerminalAnimation",
+      "TerminalLine",
+      "TabContent",
+      "typed command playback",
+      "tabbed scenarios",
+      "useTerminalAnimation"
+    ],
+    "dependencies": [
+      "@radix-ui/react-slot",
+      "@radix-ui/react-use-controllable-state"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/display/timer",
+    "title": "Timer",
+    "slug": "timer",
+    "kind": "component",
+    "category": "display",
+    "source": "cult-ui",
+    "tags": [
+      "display",
+      "timer",
+      "countdown",
+      "time",
+      "compound"
+    ],
+    "keywords": [
+      "useTimer",
+      "format SS.MS/MM:SS/HH:MM:SS",
+      "variants",
+      "TimerDisplay",
+      "Timer"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/effect/distorted-glass",
+    "title": "Distorted Glass",
+    "slug": "distorted-glass",
+    "kind": "effect",
+    "category": "effect",
+    "source": "cult-ui",
+    "tags": [
+      "effect",
+      "glass",
+      "svg-filter",
+      "distortion",
+      "noise"
+    ],
+    "keywords": [
+      "feTurbulence",
+      "feDisplacementMap",
+      "fractal noise",
+      "glass morphism",
+      "SVG filter"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/effect/dither-image",
+    "title": "Dither Image",
+    "slug": "dither-image",
+    "kind": "component",
+    "category": "effect",
+    "source": "cult-ui",
+    "tags": [
+      "effect",
+      "dither",
+      "bayer",
+      "image",
+      "next-image",
+      "compound"
+    ],
+    "keywords": [
+      "dither-plugin",
+      "CSS Bayer dither",
+      "next/image",
+      "reveal mask",
+      "compound component",
+      "forwardRef"
+    ],
+    "dependencies": [
+      "dither-plugin"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/effect/edge-blur",
+    "title": "Edge Blur",
+    "slug": "edge-blur",
+    "kind": "effect",
+    "category": "effect",
+    "source": "cult-ui",
+    "tags": [
+      "effect",
+      "blur",
+      "backdrop-blur",
+      "gradient-mask",
+      "edge"
+    ],
+    "keywords": [
+      "backdrop-blur",
+      "gradient mask",
+      "soft edge",
+      "EdgeBlur",
+      "TopBlur",
+      "BottomBlur"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "cult-ui/effect/grid-beam",
+    "title": "Grid Beam",
+    "slug": "grid-beam",
+    "kind": "effect",
+    "category": "effect",
+    "source": "cult-ui",
+    "tags": [
+      "effect",
+      "canvas",
+      "grid",
+      "beam",
+      "headless",
+      "palette"
+    ],
+    "keywords": [
+      "canvas getContext",
+      "useGridBeam",
+      "palette presets",
+      "SVG dividers",
+      "headless",
+      "GridBeamCanvas"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/effect/morph-surface",
+    "title": "Morph Surface",
+    "slug": "morph-surface",
+    "kind": "component",
+    "category": "effect",
+    "source": "cult-ui",
+    "tags": [
+      "effect",
+      "morph",
+      "surface",
+      "expand",
+      "form",
+      "motion"
+    ],
+    "keywords": [
+      "MorphSurface",
+      "collapsed/expanded dimensions",
+      "springConfig",
+      "onSubmit",
+      "morphing animation"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/effect/neumorph-eyebrow",
+    "title": "Neumorph Eyebrow",
+    "slug": "neumorph-eyebrow",
+    "kind": "component",
+    "category": "effect",
+    "source": "cult-ui",
+    "tags": [
+      "effect",
+      "neumorphism",
+      "eyebrow",
+      "badge",
+      "label",
+      "cva"
+    ],
+    "keywords": [
+      "NeumorphEyebrow",
+      "neumorphic",
+      "inset shadow",
+      "intent variants",
+      "eyebrow label"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "cult-ui/effect/shader-lens-blur",
+    "title": "Shader Lens Blur",
+    "slug": "shader-lens-blur",
+    "kind": "shader",
+    "category": "effect",
+    "source": "cult-ui",
+    "tags": [
+      "effect",
+      "shader",
+      "webgl",
+      "three",
+      "blur",
+      "interactive"
+    ],
+    "keywords": [
+      "three.js",
+      "WebGL shader",
+      "lens blur",
+      "jotai atom",
+      "mouse interaction"
+    ],
+    "dependencies": [
+      "three",
+      "jotai",
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/graphic/squiggle-arrow",
+    "title": "Squiggle Arrow",
+    "slug": "squiggle-arrow",
+    "kind": "component",
+    "category": "graphic",
+    "source": "cult-ui",
+    "tags": [
+      "graphic",
+      "svg",
+      "arrow",
+      "decoration",
+      "hand-drawn"
+    ],
+    "keywords": [
+      "SquigglyArrow",
+      "direction",
+      "variant wavy/bouncy/smooth",
+      "svg path",
+      "decorative arrow"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "cult-ui/graphic/svg-bands",
+    "title": "SVG Bands",
+    "slug": "svg-bands",
+    "kind": "component",
+    "category": "graphic",
+    "source": "cult-ui",
+    "tags": [
+      "graphic",
+      "svg",
+      "bands",
+      "frames",
+      "hero",
+      "decoration",
+      "collection"
+    ],
+    "keywords": [
+      "BandShape",
+      "section bands",
+      "battlement",
+      "zigzag",
+      "ornamental frames",
+      "svg path helpers"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/graphic/svg-shapes",
+    "title": "SVG Shapes",
+    "slug": "svg-shapes",
+    "kind": "component",
+    "category": "graphic",
+    "source": "cult-ui",
+    "tags": [
+      "graphic",
+      "svg",
+      "shapes",
+      "panels",
+      "hero",
+      "decoration",
+      "collection"
+    ],
+    "keywords": [
+      "ShapeSvgProps",
+      "flip",
+      "sacred geometry",
+      "wireshapes",
+      "panel shapes",
+      "background decoration"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/graphic/svg-shapes-animated",
+    "title": "SVG Shapes (Animated)",
+    "slug": "svg-shapes-animated",
+    "kind": "component",
+    "category": "graphic",
+    "source": "cult-ui",
+    "tags": [
+      "graphic",
+      "svg",
+      "shapes",
+      "animated",
+      "scroll",
+      "motion",
+      "collection"
+    ],
+    "keywords": [
+      "ShapeSvgProps",
+      "stroke-draw",
+      "scroll-triggered",
+      "motion",
+      "wireframe shapes",
+      "panels"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/hero/hero-color-panel",
+    "title": "Hero Color Panel",
+    "slug": "hero-color-panel",
+    "kind": "section",
+    "category": "hero",
+    "source": "cult-ui",
+    "tags": [
+      "hero",
+      "shader",
+      "color",
+      "background",
+      "animated",
+      "paper-design"
+    ],
+    "keywords": [
+      "paper design shaders",
+      "ColorPanels shader",
+      "split-layout hero",
+      "responsive shader",
+      "tech stack badges"
+    ],
+    "dependencies": [
+      "@paper-design/shaders-react"
+    ],
+    "externalDependencies": [
+      "badge",
+      "button"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/hero/hero-dithering",
+    "title": "Hero Dithering",
+    "slug": "hero-dithering",
+    "kind": "section",
+    "category": "hero",
+    "source": "cult-ui",
+    "tags": [
+      "hero",
+      "shader",
+      "dithering",
+      "background",
+      "animated",
+      "paper-design"
+    ],
+    "keywords": [
+      "paper design shaders",
+      "Dithering shader",
+      "split-layout hero",
+      "responsive shader",
+      "tech stack badges"
+    ],
+    "dependencies": [
+      "@paper-design/shaders-react"
+    ],
+    "externalDependencies": [
+      "badge",
+      "button"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/hero/hero-heatmap",
+    "title": "Hero Heatmap",
+    "slug": "hero-heatmap",
+    "kind": "section",
+    "category": "hero",
+    "source": "cult-ui",
+    "tags": [
+      "hero",
+      "shader",
+      "heatmap",
+      "background",
+      "animated",
+      "paper-design"
+    ],
+    "keywords": [
+      "paper design shaders",
+      "Heatmap shader",
+      "image-driven shader",
+      "split-layout hero",
+      "tech stack badges"
+    ],
+    "dependencies": [
+      "@paper-design/shaders-react"
+    ],
+    "externalDependencies": [
+      "badge",
+      "button"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/hero/hero-liquid-metal",
+    "title": "Hero Liquid Metal",
+    "slug": "hero-liquid-metal",
+    "kind": "section",
+    "category": "hero",
+    "source": "cult-ui",
+    "tags": [
+      "hero",
+      "shader",
+      "liquid-metal",
+      "metal",
+      "background",
+      "animated",
+      "paper-design"
+    ],
+    "keywords": [
+      "paper design shaders",
+      "LiquidMetal shader",
+      "image-driven shader",
+      "split-layout hero",
+      "metal tint"
+    ],
+    "dependencies": [
+      "@paper-design/shaders-react"
+    ],
+    "externalDependencies": [
+      "badge",
+      "button"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/hero/hero-static-radial-gradient",
+    "title": "Hero Static Radial Gradient",
+    "slug": "hero-static-radial-gradient",
+    "kind": "section",
+    "category": "hero",
+    "source": "cult-ui",
+    "tags": [
+      "hero",
+      "shader",
+      "gradient",
+      "radial",
+      "background",
+      "paper-design"
+    ],
+    "keywords": [
+      "paper design shaders",
+      "StaticRadialGradient shader",
+      "split-layout hero",
+      "grain",
+      "static gradient"
+    ],
+    "dependencies": [
+      "@paper-design/shaders-react"
+    ],
+    "externalDependencies": [
+      "badge",
+      "button"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/input/color-picker",
+    "title": "Color Picker",
+    "slug": "color-picker",
+    "kind": "component",
+    "category": "input",
+    "source": "cult-ui",
+    "tags": [
+      "input",
+      "color",
+      "picker",
+      "hsl",
+      "motion"
+    ],
+    "keywords": [
+      "ColorPicker",
+      "HSL",
+      "hue slider",
+      "color presets",
+      "hex/hsl input",
+      "onChange"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/input/popover-form",
+    "title": "Popover Form",
+    "slug": "popover-form",
+    "kind": "component",
+    "category": "input",
+    "source": "cult-ui",
+    "tags": [
+      "input",
+      "form",
+      "popover",
+      "success-state",
+      "animated",
+      "motion",
+      "compound"
+    ],
+    "keywords": [
+      "PopoverForm",
+      "showSuccess",
+      "successChild",
+      "openChild",
+      "AnimatePresence",
+      "form popover"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/input/sortable-list",
+    "title": "Sortable List",
+    "slug": "sortable-list",
+    "kind": "component",
+    "category": "input",
+    "source": "cult-ui",
+    "tags": [
+      "input",
+      "list",
+      "drag-and-drop",
+      "reorder",
+      "animated",
+      "motion"
+    ],
+    "keywords": [
+      "SortableList",
+      "Reorder.Group",
+      "Reorder.Item",
+      "Item",
+      "onReorder",
+      "renderItem"
+    ],
+    "dependencies": [
+      "motion",
+      "react-use-measure"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/media/hover-video-player",
+    "title": "Hover Video Player",
+    "slug": "hover-video-player",
+    "kind": "component",
+    "category": "media",
+    "source": "cult-ui",
+    "tags": [
+      "media",
+      "video",
+      "hover",
+      "preview",
+      "motion"
+    ],
+    "keywords": [
+      "play on hover",
+      "thumbnail",
+      "paused overlay",
+      "playback range",
+      "vimeo",
+      "HoverVideoPlayer"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/media/tweet-grid",
+    "title": "Tweet Grid",
+    "slug": "tweet-grid",
+    "kind": "component",
+    "category": "media",
+    "source": "cult-ui",
+    "tags": [
+      "media",
+      "tweets",
+      "grid",
+      "masonry",
+      "columns",
+      "cva"
+    ],
+    "keywords": [
+      "TweetGrid",
+      "columns 1-5",
+      "spacing",
+      "masonry columns",
+      "tweets: string[]"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "cult-ui/media/youtube-video-player",
+    "title": "Youtube Video Player",
+    "slug": "youtube-video-player",
+    "kind": "component",
+    "category": "media",
+    "source": "cult-ui",
+    "tags": [
+      "media",
+      "video",
+      "youtube",
+      "embed",
+      "expandable",
+      "motion"
+    ],
+    "keywords": [
+      "youtube iframe embed",
+      "custom controls",
+      "layoutId expand",
+      "thumbnail",
+      "YouTubePlayer"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [
+      "button"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/navigation/direction-aware-tabs",
+    "title": "Direction Aware Tabs",
+    "slug": "direction-aware-tabs",
+    "kind": "component",
+    "category": "navigation",
+    "source": "cult-ui",
+    "tags": [
+      "navigation",
+      "tabs",
+      "animated",
+      "direction-aware",
+      "motion"
+    ],
+    "keywords": [
+      "direction-aware animation",
+      "active bubble",
+      "react-use-measure",
+      "tabs",
+      "Tab[]"
+    ],
+    "dependencies": [
+      "motion",
+      "react-use-measure"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/navigation/dock",
+    "title": "Dock",
+    "slug": "dock",
+    "kind": "component",
+    "category": "navigation",
+    "source": "cult-ui",
+    "tags": [
+      "navigation",
+      "dock",
+      "macos",
+      "hover",
+      "magnify",
+      "motion"
+    ],
+    "keywords": [
+      "useSpring",
+      "useTransform",
+      "useMousePosition",
+      "magnification",
+      "dock",
+      "DockCard"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/navigation/dynamic-island",
+    "title": "Dynamic Island",
+    "slug": "dynamic-island",
+    "kind": "component",
+    "category": "navigation",
+    "source": "cult-ui",
+    "tags": [
+      "navigation",
+      "dynamic-island",
+      "ios",
+      "expandable",
+      "motion"
+    ],
+    "keywords": [
+      "SizePresets",
+      "DynamicIslandProvider",
+      "expandable content",
+      "size presets",
+      "motion"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/navigation/onboarding",
+    "title": "Onboarding",
+    "slug": "onboarding",
+    "kind": "component",
+    "category": "navigation",
+    "source": "cult-ui",
+    "tags": [
+      "navigation",
+      "onboarding",
+      "steps",
+      "compound",
+      "carousel",
+      "cva"
+    ],
+    "keywords": [
+      "Onboarding",
+      "StepIndicator",
+      "FeatureCarousel",
+      "ChoiceGroup",
+      "TipsList",
+      "useOnboarding",
+      "dots/pills"
+    ],
+    "dependencies": [
+      "@radix-ui/react-use-controllable-state",
+      "class-variance-authority"
+    ],
+    "externalDependencies": [
+      "button"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/navigation/toolbar-expandable",
+    "title": "Toolbar Expandable",
+    "slug": "toolbar-expandable",
+    "kind": "component",
+    "category": "navigation",
+    "source": "cult-ui",
+    "tags": [
+      "navigation",
+      "toolbar",
+      "expandable",
+      "steps",
+      "scroll-area",
+      "motion"
+    ],
+    "keywords": [
+      "step-based navigation",
+      "scroll-area",
+      "expandable toolbar",
+      "DynamicStep",
+      "badge"
+    ],
+    "dependencies": [
+      "motion",
+      "@radix-ui/react-scroll-area"
+    ],
+    "externalDependencies": [
+      "badge"
+    ],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/panel/family-drawer",
+    "title": "Family Drawer",
+    "slug": "family-drawer",
+    "kind": "component",
+    "category": "panel",
+    "source": "cult-ui",
+    "tags": [
+      "panel",
+      "drawer",
+      "multi-view",
+      "vaul",
+      "animated",
+      "motion"
+    ],
+    "keywords": [
+      "vaul Drawer",
+      "multi-view",
+      "view navigation",
+      "useMeasure",
+      "AnimatePresence popLayout",
+      "ViewsRegistry"
+    ],
+    "dependencies": [
+      "motion",
+      "react-use-measure",
+      "vaul",
+      "@radix-ui/react-slot"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/panel/floating-panel",
+    "title": "Floating Panel",
+    "slug": "floating-panel",
+    "kind": "component",
+    "category": "panel",
+    "source": "cult-ui",
+    "tags": [
+      "panel",
+      "floating",
+      "backdrop-blur",
+      "animated",
+      "motion",
+      "compound"
+    ],
+    "keywords": [
+      "AnimatePresence",
+      "MotionConfig",
+      "Variants",
+      "backdrop blur",
+      "position-aware",
+      "FloatingPanelRoot"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/panel/popover",
+    "title": "Popover",
+    "slug": "popover",
+    "kind": "component",
+    "category": "panel",
+    "source": "cult-ui",
+    "tags": [
+      "panel",
+      "popover",
+      "form",
+      "animated",
+      "motion",
+      "compound"
+    ],
+    "keywords": [
+      "AnimatePresence",
+      "MotionConfig",
+      "compound popover",
+      "form support",
+      "PopoverForm"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/panel/side-panel",
+    "title": "Side Panel",
+    "slug": "side-panel",
+    "kind": "component",
+    "category": "panel",
+    "source": "cult-ui",
+    "tags": [
+      "panel",
+      "side",
+      "sliding",
+      "resizable",
+      "motion"
+    ],
+    "keywords": [
+      "sliding panel",
+      "useMeasure",
+      "AnimatePresence popLayout",
+      "MotionConfig",
+      "forwardRef"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/poll/choice-poll",
+    "title": "Choice Poll",
+    "slug": "choice-poll",
+    "kind": "component",
+    "category": "poll",
+    "source": "cult-ui",
+    "tags": [
+      "poll",
+      "vote",
+      "selection",
+      "results",
+      "compound"
+    ],
+    "keywords": [
+      "useControllableState",
+      "single/multiple selection",
+      "results",
+      "keyboard navigation",
+      "ChoicePoll"
+    ],
+    "dependencies": [
+      "@radix-ui/react-use-controllable-state",
+      "lucide-react"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/poll/feature-poll",
+    "title": "Feature Poll",
+    "slug": "feature-poll",
+    "kind": "component",
+    "category": "poll",
+    "source": "cult-ui",
+    "tags": [
+      "poll",
+      "vote",
+      "selection",
+      "results",
+      "compound"
+    ],
+    "keywords": [
+      "useControllableState",
+      "single/multiple selection",
+      "results",
+      "keyboard navigation",
+      "FeaturePoll"
+    ],
+    "dependencies": [
+      "@radix-ui/react-use-controllable-state",
+      "lucide-react"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/poll/feature-voting",
+    "title": "Feature Voting",
+    "slug": "feature-voting",
+    "kind": "component",
+    "category": "poll",
+    "source": "cult-ui",
+    "tags": [
+      "poll",
+      "voting",
+      "upvote",
+      "sorting",
+      "compound"
+    ],
+    "keywords": [
+      "useControllableState",
+      "up-vote",
+      "sort by votes",
+      "FeatureVotingValue",
+      "FeatureVoting"
+    ],
+    "dependencies": [
+      "@radix-ui/react-use-controllable-state"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/poll/poll-widget",
+    "title": "Poll Widget",
+    "slug": "poll-widget",
+    "kind": "component",
+    "category": "poll",
+    "source": "cult-ui",
+    "tags": [
+      "poll",
+      "widget",
+      "popover",
+      "dialog",
+      "animated",
+      "motion"
+    ],
+    "keywords": [
+      "inline/popover/dialog modes",
+      "useControllableState",
+      "results",
+      "animations",
+      "cva"
+    ],
+    "dependencies": [
+      "@radix-ui/react-use-controllable-state",
+      "class-variance-authority",
+      "lucide-react",
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/poll/vote-tally",
+    "title": "Vote Tally",
+    "slug": "vote-tally",
+    "kind": "component",
+    "category": "poll",
+    "source": "cult-ui",
+    "tags": [
+      "poll",
+      "voting",
+      "upvote",
+      "sorting",
+      "compound"
+    ],
+    "keywords": [
+      "useControllableState",
+      "up-vote",
+      "sort by votes",
+      "controlled/uncontrolled",
+      "VoteTally"
+    ],
+    "dependencies": [
+      "@radix-ui/react-use-controllable-state"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/text/gradient-heading",
+    "title": "Gradient Heading",
+    "slug": "gradient-heading",
+    "kind": "component",
+    "category": "text",
+    "source": "cult-ui",
+    "tags": [
+      "text",
+      "heading",
+      "gradient",
+      "typography",
+      "cva"
+    ],
+    "keywords": [
+      "bg-clip-text",
+      "text-transparent",
+      "CVA variants",
+      "radix slot",
+      "asChild"
+    ],
+    "dependencies": [
+      "@radix-ui/react-slot"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "beginner"
+  },
+  {
+    "id": "cult-ui/text/pixel-heading-character",
+    "title": "Pixel Heading (Per-Character)",
+    "slug": "pixel-heading-character",
+    "kind": "component",
+    "category": "text",
+    "source": "cult-ui",
+    "tags": [
+      "text",
+      "heading",
+      "pixel-font",
+      "geist",
+      "animated",
+      "typography"
+    ],
+    "keywords": [
+      "PixelHeading",
+      "PixelHeadingMode",
+      "geist pixel font",
+      "per-character",
+      "uniform/multi/wave/random"
+    ],
+    "dependencies": [
+      "geist"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "advanced"
+  },
+  {
+    "id": "cult-ui/text/pixel-heading-word",
+    "title": "Pixel Heading (Whole-Word)",
+    "slug": "pixel-heading-word",
+    "kind": "component",
+    "category": "text",
+    "source": "cult-ui",
+    "tags": [
+      "text",
+      "heading",
+      "pixel-font",
+      "geist",
+      "hover",
+      "typography"
+    ],
+    "keywords": [
+      "PixelHeading",
+      "swap mode",
+      "cycle mode",
+      "geist pixel font",
+      "whole-word",
+      "initialFont/hoverFont"
+    ],
+    "dependencies": [
+      "geist"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/text/pixel-paragraph-words",
+    "title": "Pixel Paragraph (Pixel Words)",
+    "slug": "pixel-paragraph-words",
+    "kind": "component",
+    "category": "text",
+    "source": "cult-ui",
+    "tags": [
+      "text",
+      "paragraph",
+      "pixel-font",
+      "geist",
+      "hover",
+      "typography"
+    ],
+    "keywords": [
+      "PixelParagraph",
+      "Segment plain/pixel",
+      "geist pixel font",
+      "highlighted words",
+      "swap/cycle"
+    ],
+    "dependencies": [
+      "geist"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/text/pixel-paragraph-words-inverse",
+    "title": "Pixel Paragraph (Inverse — Plain Words)",
+    "slug": "pixel-paragraph-words-inverse",
+    "kind": "component",
+    "category": "text",
+    "source": "cult-ui",
+    "tags": [
+      "text",
+      "paragraph",
+      "pixel-font",
+      "geist",
+      "hover",
+      "typography",
+      "inverse"
+    ],
+    "keywords": [
+      "PixelParagraphInverse",
+      "PlainFont sans/mono",
+      "Segment pixel/plain",
+      "geist pixel font",
+      "inverse highlight"
+    ],
+    "dependencies": [
+      "geist"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/text/text-animate",
+    "title": "Text Animate",
+    "slug": "text-animate",
+    "kind": "animation",
+    "category": "text",
+    "source": "cult-ui",
+    "tags": [
+      "text",
+      "animation",
+      "reveal",
+      "motion",
+      "heading"
+    ],
+    "keywords": [
+      "motion variants",
+      "per-character animation",
+      "stagger",
+      "whipInUp",
+      "text reveal"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/text/text-gif",
+    "title": "Text Gif",
+    "slug": "text-gif",
+    "kind": "component",
+    "category": "text",
+    "source": "cult-ui",
+    "tags": [
+      "text",
+      "gif",
+      "mask",
+      "animated",
+      "typography"
+    ],
+    "keywords": [
+      "background-clip: text",
+      "gif mask",
+      "fallback color",
+      "CVA variants"
+    ],
+    "dependencies": [],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "cult-ui/text/typewriter",
+    "title": "Typewriter",
+    "slug": "typewriter",
+    "kind": "animation",
+    "category": "text",
+    "source": "cult-ui",
+    "tags": [
+      "text",
+      "typewriter",
+      "typing",
+      "animation",
+      "motion",
+      "cursor"
+    ],
+    "keywords": [
+      "useMotionValue",
+      "useTransform",
+      "animate tween",
+      "blinking cursor",
+      "text cycling"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "externalDependencies": [],
+    "confidence": "reviewed",
+    "difficulty": "intermediate"
+  }
+]

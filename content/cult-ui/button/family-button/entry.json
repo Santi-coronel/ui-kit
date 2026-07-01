@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/button/family-button",
+  "slug": "family-button",
+  "title": "Family Button",
+  "aliases": ["apple family button", "expandable button"],
+  "kind": "component",
+  "category": "button",
+  "tags": ["button", "expandable", "menu", "animated", "apple"],
+  "keywords": ["expandable button", "apple family style", "shared layout", "motion/react", "spring"],
+
+  "summary": "Botón expandible estilo Apple Family: un botón circular compacto (4rem) que al hacer click se expande suavemente a un contenedor mayor (200x250) revelando contenido, con morphing de layout vía motion/react.",
+  "visualDescription": "Botón circular de 4rem que muestra un símbolo + (colapsado) y al expandirse muta a un contenedor de 200x250px revelando su contenido; el ícono rota a X. Animación spring (damping 25, stiffness 400) con fade-in escalonado del contenido.",
+  "intent": "Acción expandible (menú/acciones contextuales) con una transición fluida tipo Apple.",
+  "useCases": ["menú de acciones flotante", "FAB expandible", "panel de acciones contextual"],
+
+  "techniques": [
+    { "name": "Morphing de layout compartido", "explanation": "Usa layoutRoot/layout de motion/react para morfear ancho/alto entre estados con continuidad visual." },
+    { "name": "Animación spring", "explanation": "Transiciones spring (damping 25, stiffness 400) y rotación del ícono (+/-360, +/-180)." },
+    { "name": "Revelado escalonado", "explanation": "Fade-in del contenido hijo con delay (~0.3s)." }
+  ],
+  "keyConcepts": ["expandable", "apple family style", "shared layout animation", "spring motion"],
+  "anatomy": [
+    { "part": "Trigger circular (4rem)", "role": "botón compacto con ícono +/X" },
+    { "part": "Contenedor expandido (200x250)", "role": "revela el children al abrir" }
+  ],
+  "implementationOutline": [
+    "Instalar lucide-react y motion/react; usar la utilidad cn (@/lib/utils).",
+    "Crear un trigger circular (4rem) con ícono + / X según estado.",
+    "Al togglear, morfear a un contenedor (200x250) con layout/layoutRoot de motion/react.",
+    "Animar con spring (damping 25, stiffness 400) y rotación del ícono.",
+    "Renderizar children dentro del contenedor con fade-in escalonado (~0.3s)."
+  ],
+  "customizationPoints": [
+    { "name": "children", "type": "ReactNode", "description": "Contenido revelado dentro del contenedor expandido" }
+  ],
+  "variations": [],
+  "gotchas": ["Las dimensiones (4rem -> 200x250) están fijadas en el componente; ajustarlas requiere tocar el morph."],
+  "performanceNotes": "Animación de layout con motion/react (spring); recomendable layoutRoot para morphing estable.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "lucide-react", "role": "utility", "why": "Íconos + / X del trigger." },
+    { "name": "motion/react", "role": "animation", "why": "Morphing de layout y animación spring de expansión." }
+  ],
+  "externalDependencies": [
+    { "type": "internal", "source": "workspace", "name": "@/lib/utils" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un botón expandible estilo Apple Family: trigger circular de 4rem con ícono +/X que al click se expande a un contenedor 200x250 revelando children, con morphing de layout y spring (damping 25, stiffness 400) usando motion/react." },
+    { "id": "variant", "intent": "variant", "text": "Hacé que se expanda hacia arriba en vez de en su lugar, manteniendo el morphing." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de animación de expansión (variants/transition de motion/react)." },
+    { "id": "remix", "intent": "remix", "text": "Combiná este botón expandible con un texture-button como trigger." }
+  ],
+  "artifacts": [
+    { "path": "source/family-button.tsx", "role": "component", "language": "tsx", "description": "Componente del botón (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Family Button", "url": "https://www.cult-ui.com/docs/components/family-button" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/button/texture-button",
+      "cult-ui/button/bg-animate-button",
+      "cult-ui/button/metal-button",
+      "cult-ui/button/neumorph-button"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/family-button",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-27",
+    "upstreamRef": "registry r/family-button.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/media/hover-video-player",
+  "slug": "hover-video-player",
+  "title": "Hover Video Player",
+  "aliases": ["hover to play video", "preview video on hover"],
+  "kind": "component",
+  "category": "media",
+  "tags": ["media", "video", "hover", "preview", "motion"],
+  "keywords": ["play on hover", "thumbnail", "paused overlay", "playback range", "vimeo", "HoverVideoPlayer"],
+
+  "summary": "Reproductor de video que reproduce al hacer hover, con animaciones suaves (registry: 'Video player component that plays on hover with smooth animations').",
+  "visualDescription": "Muestra un thumbnail (o overlay de pausa) y, al hacer hover, reproduce el <video>; soporta overlays de hover/pausa/carga, rango de reproducción y recortes (crop).",
+  "intent": "Preview de video que arranca al pasar el mouse.",
+  "useCases": ["preview de video en grilla", "tarjeta con video on-hover", "galería de clips"],
+
+  "techniques": [
+    { "name": "Reproducción en hover", "explanation": "Reproduce el <video> en hover (con playbackStartDelay) y muestra overlays según el estado (hover/paused/loading)." },
+    { "name": "Rango de reproducción y crop", "explanation": "playbackRangeStart/End acotan el clip; cropTop/cropBottom recortan el frame." },
+    { "name": "Soporte Vimeo", "explanation": "isVimeo permite usar una fuente de Vimeo." }
+  ],
+  "keyConcepts": ["play on hover", "paused/loading overlays", "playback range", "vimeo"],
+  "anatomy": [
+    { "part": "HoverVideoPlayer", "role": "wrapper que controla el <video> y los overlays" },
+    { "part": "<video>", "role": "elemento de video reproducido en hover" }
+  ],
+  "implementationOutline": [
+    "Mostrar thumbnailSrc / pausedOverlay en reposo.",
+    "Al onHoverStart, tras playbackStartDelay, reproducir el <video> (muted/loop/preload).",
+    "Mostrar loadingOverlay mientras carga y hoverOverlay en hover.",
+    "Acotar con playbackRangeStart/End y recortar con cropTop/cropBottom.",
+    "Al onHoverEnd, pausar (restartOnPaused / unloadVideoOnPaused según flags)."
+  ],
+  "customizationPoints": [
+    { "name": "videoSrc", "type": "string", "description": "Fuente del video (requerido)" },
+    { "name": "thumbnailSrc", "type": "string", "description": "Imagen previa" },
+    { "name": "hoverOverlay / pausedOverlay / loadingOverlay", "type": "ReactNode", "description": "Overlays por estado" },
+    { "name": "playbackStartDelay", "type": "number", "description": "Delay antes de reproducir en hover" },
+    { "name": "playbackRangeStart / playbackRangeEnd", "type": "number", "description": "Rango de reproducción" },
+    { "name": "restartOnPaused / unloadVideoOnPaused", "type": "boolean", "description": "Comportamiento al pausar" },
+    { "name": "muted / loop / preload", "type": "boolean / 'auto'|'metadata'|'none'", "description": "Opciones del <video>" },
+    { "name": "enableControls", "type": "boolean", "description": "Muestra controles" },
+    { "name": "cropTop / cropBottom", "type": "number", "description": "Recorte del frame" },
+    { "name": "isVimeo", "type": "boolean", "description": "Usar fuente de Vimeo" },
+    { "name": "onHoverStart / onHoverEnd", "type": "() => void", "description": "Callbacks de hover" }
+  ],
+  "variations": [],
+  "gotchas": ["Autoplay en hover requiere muted en la mayoría de los navegadores."],
+  "performanceNotes": "unloadVideoOnPaused libera el video al pausar; preload controla la carga.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Transiciones suaves de overlays/estado." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un HoverVideoPlayer que muestre un thumbnail y reproduzca un <video> al hacer hover (playbackStartDelay), con overlays de hover/paused/loading, rango de reproducción (playbackRangeStart/End), crop (cropTop/cropBottom), muted/loop/preload, soporte Vimeo (isVimeo) y callbacks onHoverStart/onHoverEnd." },
+    { "id": "variant", "intent": "variant", "text": "Hacé que reproduzca también con tap en mobile." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de play/pause en hover con playbackStartDelay." },
+    { "id": "convert", "intent": "convert", "text": "Adaptalo para reproducir un HLS stream." }
+  ],
+  "artifacts": [
+    { "path": "source/hover-video-player.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Hover Video Player", "url": "https://www.cult-ui.com/docs/components/hover-video-player" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/media/youtube-video-player",
+      "cult-ui/background/bg-media"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/hover-video-player",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/hover-video-player.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

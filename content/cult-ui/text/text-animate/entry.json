@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/text/text-animate",
+  "slug": "text-animate",
+  "title": "Text Animate",
+  "aliases": ["animated text", "text reveal"],
+  "kind": "animation",
+  "category": "text",
+  "tags": ["text", "animation", "reveal", "motion", "heading"],
+  "keywords": ["motion variants", "per-character animation", "stagger", "whipInUp", "text reveal"],
+
+  "summary": "Componente de heading (<h2>) que revela texto con animación carácter por carácter (palabra→carácter en 'rollIn'/'whipIn') usando motion; ofrece 8 tipos de animación.",
+  "visualDescription": "El texto aparece animado según el tipo: fade/pop/shift/roll/whip; la mayoría anima carácter por carácter, con spring o easing con overshoot.",
+  "intent": "Animar la aparición de un título o heading.",
+  "useCases": ["títulos animados", "hero headings", "reveals de texto"],
+
+  "techniques": [
+    { "name": "Animación por carácter con motion", "explanation": "Divide el texto y anima cada carácter (o palabra→carácter en rollIn/whipIn) con variants de motion." },
+    { "name": "Tipos de animación", "explanation": "8 presets: fadeIn, fadeInUp, popIn, shiftInUp, rollIn, whipIn, whipInUp, calmInUp." }
+  ],
+  "keyConcepts": ["motion variants", "stagger por carácter", "spring/easing", "by-character animation"],
+  "anatomy": [
+    { "part": "<h2> animado", "role": "contenedor del texto" },
+    { "part": "spans por carácter/palabra", "role": "unidades animadas" }
+  ],
+  "implementationOutline": [
+    "Recibir text y type.",
+    "Para rollIn/whipIn dividir en palabras y luego en caracteres; para el resto, en caracteres.",
+    "Definir variants de motion por tipo (spring / easing con overshoot).",
+    "Aplicar stagger (delay / duration) a la aparición.",
+    "Renderizar como <h2> con HTMLMotionProps."
+  ],
+  "customizationPoints": [
+    { "name": "type", "type": "enum", "description": "fadeIn | fadeInUp | popIn | shiftInUp | rollIn | whipIn | whipInUp | calmInUp", "default": "whipInUp" },
+    { "name": "text", "type": "string", "description": "Texto a animar (requerido)" },
+    { "name": "delay", "type": "number", "description": "Delay inicial" },
+    { "name": "duration", "type": "number", "description": "Duración" }
+  ],
+  "variations": [
+    { "name": "8 tipos", "description": "fadeIn, fadeInUp, popIn, shiftInUp, rollIn, whipIn, whipInUp, calmInUp" }
+  ],
+  "gotchas": [],
+  "performanceNotes": "Animación con motion; el costo escala con la cantidad de caracteres animados.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Animaciones por carácter/palabra (variants, spring/easing)." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un componente <h2> que revele su texto carácter por carácter con motion, con 8 tipos de animación (fadeIn, fadeInUp, popIn, shiftInUp, rollIn, whipIn, whipInUp, calmInUp) y props text/type/delay/duration." },
+    { "id": "variant", "intent": "variant", "text": "Agregá un tipo 'blurIn' que combine blur + fade por carácter." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el mapa de variants de motion por tipo de animación." },
+    { "id": "convert", "intent": "convert", "text": "Convertí la animación a CSS keyframes manteniendo el reveal por carácter." }
+  ],
+  "artifacts": [
+    { "path": "source/text-animate.tsx", "role": "component", "language": "tsx", "description": "Código fuente real del componente (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Text Animate", "url": "https://www.cult-ui.com/docs/components/text-animate" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/text/typewriter",
+      "cult-ui/text/gradient-heading",
+      "cult-ui/text/text-gif"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/text-animate",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/text-animate.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

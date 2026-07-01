@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/disclosure/expandable-screen",
+  "slug": "expandable-screen",
+  "title": "Expandable Screen",
+  "aliases": ["full-screen expandable", "morphing screen"],
+  "kind": "component",
+  "category": "disclosure",
+  "tags": ["disclosure", "expandable", "full-screen", "morph", "layoutId", "motion", "compound"],
+  "keywords": ["ExpandableScreen", "shared layoutId", "morphing animation", "ExpandableScreenTrigger", "full-screen"],
+
+  "summary": "Componente expandible a pantalla completa con animaciones de morphing usando shared layout IDs para transiciones suaves (registry: 'A full-screen expandable component with morphing animations using shared layout IDs for smooth transitions').",
+  "visualDescription": "Un disparador (tarjeta/botón) que, al activarse, se transforma (morph) a una vista a pantalla completa compartiendo un layoutId con Motion; se cierra con un ícono X.",
+  "intent": "Expandir un elemento a pantalla completa con una transición de morphing fluida.",
+  "useCases": ["tarjeta que abre a full-screen", "detalle inmersivo", "transición hero → vista completa"],
+
+  "techniques": [
+    { "name": "Shared layoutId (morph)", "explanation": "Trigger y Content comparten el mismo layoutId; Motion interpola el layout entre ambos para el morphing." },
+    { "name": "Compound + context", "explanation": "ExpandableScreen provee contexto (isExpanded, expand, collapse, layoutId, radios, duración) a sus subcomponentes." }
+  ],
+  "keyConcepts": ["shared layoutId", "morph transition", "compound components", "full-screen"],
+  "anatomy": [
+    { "part": "ExpandableScreen", "role": "root que provee el contexto y el layoutId" },
+    { "part": "ExpandableScreenTrigger", "role": "estado contraído; capa de fondo con el layoutId compartido" },
+    { "part": "ExpandableScreenContent", "role": "estado expandido (full-screen) con el mismo layoutId; cierra con X (lucide-react)" },
+    { "part": "ExpandableScreenBackground", "role": "capa de fondo del morphing" }
+  ],
+  "implementationOutline": [
+    "ExpandableScreen define un layoutId (default 'expandable-card') y el estado en contexto.",
+    "ExpandableScreenTrigger renderiza el estado contraído con una capa motion (layoutId).",
+    "ExpandableScreenContent renderiza el estado full-screen con el mismo layoutId para el morph.",
+    "Cerrar con el ícono X (lucide-react); animationDuration controla la transición."
+  ],
+  "customizationPoints": [
+    { "name": "layoutId", "type": "string", "description": "ID de layout compartido para el morphing", "default": "expandable-card" },
+    { "name": "triggerRadius / contentRadius", "type": "string/number", "description": "Radios de borde en cada estado" },
+    { "name": "animationDuration", "type": "number", "description": "Duración de la transición de morph" }
+  ],
+  "variations": [],
+  "gotchas": ["El morphing depende de que Trigger y Content compartan exactamente el mismo layoutId."],
+  "performanceNotes": "Layout animation (morph) con Motion; costo moderado.",
+  "difficulty": "advanced",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "Layout animation con shared layoutId para el morphing." },
+    { "name": "lucide-react", "role": "utility", "why": "Ícono X para cerrar la vista expandida." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un ExpandableScreen compound (Trigger/Content/Background) que use un shared layoutId (default 'expandable-card') para morphear de tarjeta a pantalla completa con Motion; estado en contexto (isExpanded/expand/collapse), animationDuration y radios configurables, cierre con X (lucide-react)." },
+    { "id": "variant", "intent": "variant", "text": "Agregá gestos: cerrar deslizando hacia abajo." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo el patrón de morph con shared layoutId." },
+    { "id": "convert", "intent": "convert", "text": "Convertilo en un modal centrado (sin full-screen)." }
+  ],
+  "artifacts": [
+    { "path": "source/expandable-screen.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Expandable Screen", "url": "https://www.cult-ui.com/docs/components/expandable-screen" }
+  ],
+  "relations": {
+    "relatedEntries": ["cult-ui/disclosure/expandable", "cult-ui/disclosure/intro-disclosure"]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/expandable-screen",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-30",
+    "upstreamRef": "registry r/expandable-screen.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

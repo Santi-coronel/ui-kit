@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/panel/popover",
+  "slug": "popover",
+  "title": "Popover",
+  "aliases": ["animated popover", "form popover"],
+  "kind": "component",
+  "category": "panel",
+  "tags": ["panel", "popover", "form", "animated", "motion", "compound"],
+  "keywords": ["AnimatePresence", "MotionConfig", "compound popover", "form support", "PopoverForm"],
+
+  "summary": "Popover animado con soporte de formulario y transiciones suaves (registry: 'Animated popover component with form support and smooth transitions').",
+  "visualDescription": "Un popover que aparece con transición (motion); incluye partes compuestas para formulario: label, textarea, footer, botones de submit/close.",
+  "intent": "Popover con un formulario corto (p. ej. nota/feedback) y animación.",
+  "useCases": ["popover de feedback/nota", "mini-formulario flotante", "acciones contextuales"],
+
+  "techniques": [
+    { "name": "Animación con motion", "explanation": "AnimatePresence + MotionConfig + motion para abrir/cerrar el contenido." },
+    { "name": "Compound components", "explanation": "Root/Trigger/Content + Form/Label/Textarea/Footer/Close/Submit/Header/Body/Button." }
+  ],
+  "keyConcepts": ["AnimatePresence", "MotionConfig", "compound popover", "form"],
+  "anatomy": [
+    { "part": "PopoverRoot / Trigger / Content", "role": "estructura base del popover" },
+    { "part": "PopoverForm", "role": "formulario (onSubmit(note))" },
+    { "part": "PopoverLabel / Textarea / Footer", "role": "campos del formulario" },
+    { "part": "PopoverCloseButton / SubmitButton", "role": "acciones" }
+  ],
+  "implementationOutline": [
+    "Manejar open/close por contexto en PopoverRoot.",
+    "Animar PopoverContent con AnimatePresence + MotionConfig (motion).",
+    "Componer un formulario con PopoverForm (onSubmit), Label, Textarea, Footer.",
+    "Agregar PopoverCloseButton / PopoverSubmitButton."
+  ],
+  "customizationPoints": [
+    { "name": "onSubmit", "type": "(note: string) => void", "description": "Callback del PopoverForm" },
+    { "name": "className", "type": "string", "description": "Override por subcomponente" }
+  ],
+  "variations": [],
+  "gotchas": [],
+  "performanceNotes": "Animaciones con motion; costo bajo.",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion", "role": "animation", "why": "AnimatePresence/MotionConfig/motion para las transiciones." }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá un Popover compound (Root/Trigger/Content) animado con AnimatePresence + MotionConfig (motion), con soporte de formulario: PopoverForm (onSubmit(note)), Label, Textarea, Footer y botones Close/Submit." },
+    { "id": "variant", "intent": "variant", "text": "Agregá una variante sin formulario, solo contenido informativo." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo PopoverForm con su onSubmit y los botones." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá motion por transiciones CSS manteniendo la API compound." }
+  ],
+  "artifacts": [
+    { "path": "source/popover.tsx", "role": "component", "language": "tsx", "description": "Código fuente real (capturado verbatim del registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Popover", "url": "https://www.cult-ui.com/docs/components/popover" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/panel/floating-panel",
+      "cult-ui/panel/side-panel",
+      "cult-ui/panel/family-drawer"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/popover",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-29",
+    "upstreamRef": "registry r/popover.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}

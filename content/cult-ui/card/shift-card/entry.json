@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cult-ui/card/shift-card",
+  "slug": "shift-card",
+  "title": "Shift Card",
+  "aliases": ["hover shift card", "expandable card"],
+  "kind": "component",
+  "category": "card",
+  "tags": ["card", "hover", "animated", "expandable", "motion"],
+  "keywords": ["AnimatePresence", "height animation", "hover state", "content swap", "motion/react"],
+
+  "summary": "Card con visibilidad de contenido condicional según hover: en hover escala levemente (1.02x), expande una sección inferior por animación de altura (38px → 194px) e intercambia secciones con AnimatePresence (motion/react).",
+  "visualDescription": "Tarjeta con tres zonas: header superior, contenido medio visible en reposo, y sección inferior expandible que aparece en hover. En hover la card escala 1.02x y la zona inferior crece de 38px a 194px con transiciones de opacidad.",
+  "intent": "Card interactiva que revela contenido adicional al hacer hover.",
+  "useCases": ["tarjeta de producto con detalle on-hover", "card de feature expandible", "preview con reveal"],
+
+  "techniques": [
+    { "name": "Animación de altura en hover", "explanation": "La sección inferior anima su altura (38→194px) al hacer hover/tap." },
+    { "name": "Swap de contenido con AnimatePresence", "explanation": "Las secciones intercambian visibilidad con entrada/salida suaves." },
+    { "name": "Scale on hover", "explanation": "La card escala 1.02x en hover." }
+  ],
+  "keyConcepts": ["hover state", "AnimatePresence", "height animation", "content swap"],
+  "anatomy": [
+    { "part": "Top header", "role": "zona superior siempre visible" },
+    { "part": "Middle content", "role": "contenido visible cuando NO hay hover" },
+    { "part": "Top animate content", "role": "contenido que aparece en hover" },
+    { "part": "Bottom expandable", "role": "sección que crece en hover (38→194px)" }
+  ],
+  "implementationOutline": [
+    "Mantener un estado isHovered para la card.",
+    "Definir top header, middle (visible en reposo), topAnimateContent (visible en hover) y bottom expandable.",
+    "Con motion/react, animar la altura de la sección inferior (38→194px) y un scale 1.02x en hover.",
+    "Usar AnimatePresence para intercambiar middle/topAnimate con transición de opacidad.",
+    "Aceptar slots por props (topContent, middleContent, topAnimateContent, bottomContent)."
+  ],
+  "customizationPoints": [
+    { "name": "topContent", "type": "ReactNode", "description": "Cabecera" },
+    { "name": "middleContent", "type": "ReactNode", "description": "Contenido en reposo" },
+    { "name": "topAnimateContent", "type": "ReactNode", "description": "Contenido en hover" },
+    { "name": "bottomContent", "type": "ReactNode", "description": "Contenido de la sección expandible" }
+  ],
+  "variations": [],
+  "gotchas": ["Las alturas (38px / 194px) están fijadas en el componente."],
+  "performanceNotes": "Animación con motion/react (altura/opacidad/scale).",
+  "difficulty": "intermediate",
+
+  "framework": ["react"],
+  "languages": ["tsx"],
+  "stylingStack": ["tailwind", "motion"],
+  "dependencies": [
+    { "name": "motion/react", "role": "animation", "why": "Animación de altura, scale y AnimatePresence para el swap de contenido." }
+  ],
+  "externalDependencies": [
+    { "type": "internal", "source": "workspace", "name": "@/lib/utils" }
+  ],
+
+  "prompts": [
+    { "id": "recreate", "intent": "recreate", "text": "Creá una card que en hover escale 1.02x y expanda una sección inferior por animación de altura (38px a 194px), intercambiando contenido medio/hover con AnimatePresence (motion/react); acepta slots topContent/middleContent/topAnimateContent/bottomContent." },
+    { "id": "variant", "intent": "variant", "text": "Hacé que la expansión sea por click (toggle) en vez de hover." },
+    { "id": "extract", "intent": "extract", "text": "Extraé solo la lógica de animación de altura de la sección inferior." },
+    { "id": "convert", "intent": "convert", "text": "Reemplazá motion/react por transiciones CSS manteniendo el reveal." }
+  ],
+  "artifacts": [
+    { "path": "source/shift-card.tsx", "role": "component", "language": "tsx", "description": "Componente de la card (placeholder; capturar desde el registry)." }
+  ],
+  "references": [
+    { "title": "Cult UI — Shift Card", "url": "https://www.cult-ui.com/docs/components/shift-card" }
+  ],
+  "relations": {
+    "relatedEntries": [
+      "cult-ui/card/texture-card",
+      "cult-ui/card/minimal-card",
+      "cult-ui/card/cutout-card"
+    ]
+  },
+
+  "provenance": {
+    "source": "cult-ui",
+    "sourceUrl": "https://www.cult-ui.com/docs/components/shift-card",
+    "license": "MIT",
+    "attribution": "Cult UI",
+    "capturedAt": "2026-06-28",
+    "upstreamRef": "registry r/shift-card.json @2026-06"
+  },
+  "confidence": "reviewed",
+  "ingestedBy": "agent:claude-code"
+}
