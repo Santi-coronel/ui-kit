@@ -127,6 +127,24 @@ El chunk `code` proviene del `source/` real (ventanas de 40 líneas; extensiones
 
 ---
 
+## Uso como Agent Skill
+
+Este repositorio también es una **[Agent Skill](https://code.claude.com/docs/en/skills)**: el
+archivo [`SKILL.md`](./SKILL.md) en la raíz le enseña a Claude Code (y a otros agentes
+compatibles) cómo y cuándo usar los componentes de Cult UI de esta KB.
+
+Para instalarla en cualquier proyecto:
+
+```bash
+npx skills add Santi-coronel/ui-kit
+```
+
+Con la skill instalada, al pedirle UI al agente (botones, heros, fondos animados, etc.) éste
+consultará esta KB, copiará el source verbatim del componente adecuado e instalará sus
+dependencias reales — en lugar de inventar componentes genéricos de Tailwind.
+
+---
+
 ## Instalación
 
 ```bash
@@ -268,7 +286,7 @@ Ideas futuras (aún **no** implementadas):
 - [ ] **MCP Server** — exponer la KB (`search`, `get_entry`, `related_entries`, `search_by_dependency`, …) a través de MCP.
 - [ ] **Búsqueda híbrida** — combinar recuperación semántica (embeddings) con léxica (catalog/keywords).
 - [ ] **Generación automática de ejemplos** — poblar `examples/` a partir del source y los prompts.
-- [ ] **Integración con Claude Code**.
+- [x] **Integración con Claude Code** — vía [`SKILL.md`](./SKILL.md) (`npx skills add Santi-coronel/ui-kit`).
 - [ ] **Integración con Cursor**.
 - [ ] **Integración con OpenAI Codex**.
 
